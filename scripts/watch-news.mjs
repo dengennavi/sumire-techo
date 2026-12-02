@@ -2,7 +2,7 @@
 // 使い方:
 //   node scripts/watch-news.mjs --seed     今あるお知らせを「既読」にするだけ（送らない）
 //   node scripts/watch-news.mjs --dry-run  送る文面を表示するだけ
-//   LINE_CHANNEL_ID=... LINE_CHANNEL_SECRET=... node scripts/watch-news.mjs  本番（GitHub Actions から1時間ごと）
+//   LINE_CHANNEL_ID=... LINE_CHANNEL_SECRET=... node scripts/watch-news.mjs  本番（GitHub Actions から20分ごと）
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { NEWS_URL, parseNews, isTicketNews, buildMessage } from './news-parse.mjs';
@@ -16,9 +16,12 @@ async function loadSeen() {
   try { return JSON.parse(await readFile(STATE, 'utf8')); } catch { return null; }
 }
 
-async function saveSeen(ids) {
+async function saveSeen(ids, prev) {
+  const sorted = [...new Set(ids)].sort();
+  // 中身が変わらないときは書かない（20分ごとに動くので、無駄なコミットを出さない）
+  if (prev && JSON.stringify(sorted) === JSON.stringify([...new Set(prev)].sort())) return;
   await mkdir(dirname(STATE.pathname), { recursive: true });
-  await writeFile(STATE, JSON.stringify({ updated: new Date().toISOString(), seen: [...ids].sort() }, null, 1) + '\n');
+  await writeFile(STATE, JSON.stringify({ updated: new Date().toISOString(), seen: sorted }, null, 1) + '\n');
 }
 
 // 鍵：LINE_CHANNEL_ID と LINE_CHANNEL_SECRET から15分だけ使える鍵をその都度作る（長期トークンがあればそれを使う）
@@ -84,4 +87,4 @@ if (fresh.length) {
   }
 }
 
-if (!dryRun) await saveSeen([...seen, ...all.map((it) => it.id)]);
+if (!dryRun) await saveSeen([...seen, ...all.map((it) => it.id)], state.seen);

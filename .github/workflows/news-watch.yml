@@ -1,31 +1,44 @@
 name: 宝塚チケットのお知らせをLINEへ
+# GitHubの定時実行は間引かれて1日2〜3回しか動かなかった（2026-11-27〜12-01 実測）。
+# そこで1回の実行の中で20分ごとに約5時間半見続け、終わる前に次の実行を自分で起動する。
+# 定時実行は、つながりが切れたときの予備として残す。
 on:
   schedule:
-    - cron: '17 * * * *'   # 1時間ごと（UTC。毎時17分）
+    - cron: '17 */3 * * *'
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: news-watch
   cancel-in-progress: false
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: 公式ニュースを確認してLINEに送る
+      - name: 20分ごとに公式ニュースを確認してLINEに送る
         env:
           LINE_CHANNEL_ID: ${{ secrets.LINE_CHANNEL_ID }}
           LINE_CHANNEL_SECRET: ${{ secrets.LINE_CHANNEL_SECRET }}
-        run: node scripts/watch-news.mjs
-      - name: 既読の記録を保存
-        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add data/news-seen.json
-          git diff --cached --quiet || (git commit -m "お知らせの既読を更新" && git push)
+          end=$(( $(date +%s) + 330*60 ))
+          while :; do
+            git pull -q --rebase origin main || true
+            node scripts/watch-news.mjs || echo "::warning::確認に失敗（次の回でやり直す）"
+            git add data/news-seen.json
+            git diff --cached --quiet || (git commit -q -m "お知らせの既読を更新" && git push -q origin HEAD:main) || echo "::warning::既読の保存に失敗"
+            [ $(( $(date +%s) + 20*60 )) -lt $end ] || break
+            sleep 1200
+          done
+      - name: 次の実行を起動
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run news-watch.yml --ref main
