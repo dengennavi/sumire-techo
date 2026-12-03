@@ -72,6 +72,8 @@ test('締切の文面：その日が締切のものだけ。無い日は送ら�
   assert.match(text, /23:00まで/);
   assert.doesNotMatch(text, /The London Way/);
   assert.match(text, /https:\/\/example\/cal/);
+  assert.match(text, /当落日・入金期限は友の会のマイページで必ずご確認ください/);
+  assert.match(buildDeadlineMessage('2026-12-16', evs, 'https://example/cal'), /当落日・入金期限は共通ID＋のマイページで/);
   assert.equal(deadlinesOn('2026-12-16', evs).length, 1);
 });
 
