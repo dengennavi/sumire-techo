@@ -54,3 +54,16 @@ https://dengennavi.github.io/sumire-techo/#calc
 https://line.me/R/ti/p/@454lqgkx
 #宝塚 #タカラット
 ```
+
+## 12/3(木) 20時　締切お知らせ・カレンダー・リッチメニューの告知　【予約済み 12/3】
+```
+宝塚の抽選、申込の締切を逃したことありませんか？
+
+すみれ手帖のLINEで
+・公式に抽選・先行販売のお知らせが出たらすぐ通知
+・締切の日の朝にお知らせ
+・申込開始・締切・当落のカレンダー
+
+を始めました。無料です（非公式）
+https://dengennavi.github.io/sumire-techo/calendar.html
+```
