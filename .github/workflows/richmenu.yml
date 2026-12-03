@@ -1,0 +1,20 @@
+name: LINEのリッチメニューを設定
+# 手動でだけ動かす（Actions の画面、または gh workflow run richmenu.yml）
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  set:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: リッチメニューを作って全員の既定にする
+        env:
+          LINE_CHANNEL_ID: ${{ secrets.LINE_CHANNEL_ID }}
+          LINE_CHANNEL_SECRET: ${{ secrets.LINE_CHANNEL_SECRET }}
+        run: node scripts/richmenu.mjs
