@@ -31,6 +31,12 @@
 <div id="list"><p class="muted">読み込み中…</p></div>
 
 <div class="card">
+<b>公式リセールは仲間で見張る</b>
+<p class="small muted" style="margin:4px 0 10px">公式リセールは、出品されたチケットが購入画面に出る時間がランダム。時間帯を分けた当番表をつくって、見つけたらワンタップでLINEへ。</p>
+<a class="btn ghost" href="watch.html">見張り当番表をつくる</a>
+</div>
+
+<div class="card">
 <b>締切の日の朝、LINEでお知らせします</b>
 <p class="small muted" style="margin:4px 0 10px">申込締切の日の朝8時ごろに1通だけ。抽選・先行販売のお知らせが公式に出たときも、いちばんに知らせます（無料・ブロックでいつでも停止）。</p>
 <a class="btn" href="https://line.me/R/ti/p/@454lqgkx">LINEで友だち追加</a>
@@ -41,6 +47,7 @@
 <li>載せているのは、公式ニュースのページに書いてある日時だけです。</li>
 <li>宝塚友の会の<b>当落発表日・入金期限</b>は公式ニュースに載っていないため、ここには出ません。会員サービス（マイページ）の「チケット先行販売のお知らせ」でご確認ください。</li>
 <li>共通ID＋の「当落」は、公式ページの<b>照会期間の開始日時</b>です。</li>
+<li>「公式リセール開始」は、公式の記載（一般前売開始日の3日後から、ご観劇日の前日まで）から計算した日付です。</li>
 </ul>
 <p class="muted small">本ページは個人が運営する非公式のまとめで、宝塚歌劇団・阪急電鉄とは関係ありません。申込の前に、必ずリンク先の公式ページで日時・条件をご確認ください。</p>
 </main>
@@ -70,6 +77,8 @@
     if (e.apply?.end) rows.push({ at: e.apply.end, k: '申込締切', e, end: true });
     if (e.result) rows.push({ at: e.result, k: '当落発表', e });
     if (e.sale) rows.push({ at: e.sale, k: '一般前売 発売', e });
+    // 公式リセール：一般前売開始日の3日後から（公式の記載）
+    if (e.sale) { const d = new Date(Date.parse(e.sale.slice(0, 10) + 'T00:00:00Z') + 3 * 864e5).toISOString().slice(0, 10); rows.push({ at: d, k: '公式リセール開始', e, resale: true }); }
   }
   const upcoming = rows.filter((r) => r.at.slice(0, 10) >= today).sort((a, b) => (a.at < b.at ? -1 : 1));
   if (!upcoming.length) {
@@ -88,7 +97,7 @@
       html += `<div class="day">${x.getUTCMonth() + 1}月${x.getUTCDate()}日（${W[x.getUTCDay()]}）<span class="rel">${rel}</span></div>`;
     }
     const time = r.at.length > 10 ? r.at.slice(11, 16) + (r.end ? 'まで' : '〜') : '';
-    html += `<a class="ev" href="${esc(r.e.url)}" rel="nofollow">`
+    html += `<a class="ev" href="${r.resale ? 'watch.html' : esc(r.e.url)}" rel="nofollow">`
       + `<span class="k${r.end ? ' end' : ''}">${r.k}</span><span class="s">${esc(time)}</span>`
       + `<div class="t"><span class="dot ${esc(r.e.troupe)}"></span>${esc(r.e.troupe)} ${esc(r.e.show ?? r.e.title)}</div>`
       + `<div class="s">${esc(r.e.channel)}${r.e.venue ? '・' + esc(r.e.venue) : ''}</div></a>`;

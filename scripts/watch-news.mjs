@@ -71,7 +71,8 @@ if (!dryRun) await saveSeen([...seen, ...all.map((it) => it.id)], state.seen);
 async function updateSchedule(items) {
   let sch;
   try { sch = JSON.parse(await readFile(SCHEDULE, 'utf8')); } catch { sch = { events: [], skipped: [] }; }
-  const known = new Set([...sch.events.map((e) => e.id), ...(sch.skipped ?? [])]);
+  // run（公演期間）を取る前に保存した分は、1回だけ取り直す
+  const known = new Set([...sch.events.filter((e) => 'run' in e).map((e) => e.id), ...(sch.skipped ?? [])]);
   const todo = items.filter((it) => isTicketNews(it) && !known.has(it.id));
   let changed = false;
   for (const it of todo) {

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseSchedule, channelOf, toIso, buildDeadlineMessage, deadlinesOn, upsert, jstDate } from '../scripts/schedule-parse.mjs';
+import { parseSchedule, channelOf, toIso, buildDeadlineMessage, deadlinesOn, upsert, jstDate, resaleWindow } from '../scripts/schedule-parse.mjs';
 
 // 公式ページの作りを最小限まねた見本（本文の書き方は実際のページに合わせている）
 const page = (body) => `<html><body><nav>ニュース</nav><p>Tweet</p><div class="txt">${body}</div><footer><p>サイトマップ</p></footer></body></html>`;
@@ -49,7 +49,7 @@ test('一般前売：文中の販売開始を取る', () => {
 test('日付が書いていなければ空のまま、missing に残す（推測しない）', () => {
   const ev = parseSchedule(tomo, page('<p>詳細は後日お知らせします。</p>'));
   assert.equal(ev.apply, null);
-  assert.deepEqual(ev.missing, ['applyStart', 'applyEnd']);
+  assert.deepEqual(ev.missing, ['run', 'applyStart', 'applyEnd']);
 });
 
 test('（追）や案内だけのお知らせは対象外', () => {
@@ -86,4 +86,24 @@ test('同じお知らせは上書きして重複させない', () => {
 
 test('日本時間の日付：UTC 23:30 は翌日', () => {
   assert.equal(jstDate(new Date('2026-12-04T23:30:00Z')), '2026-12-05');
+});
+
+test('公演期間：見出しの行から取る（年が無い終わりは始まりの年）', () => {
+  const ev = parseSchedule(tomo, tomoHtml);
+  assert.deepEqual(ev.run, { start: '2027-02-13', end: '2027-03-28' });
+});
+
+test('公演期間：一般前売は本文中の（〜）から取る', () => {
+  const ev = parseSchedule(general, generalHtml);
+  assert.deepEqual(ev.run, { start: '2026-12-12', end: '2027-01-24' });
+});
+
+test('公演期間：年が無い終わりの月が始まりより前なら翌年', () => {
+  const ev = parseSchedule(idplus, page('<p>公演期間：12月19日（土）〜2月7日（日）</p><dl><dt>申込期間</dt><dd>11月6日（金）10:00～11月7日（土）23:00</dd></dl>'));
+  assert.deepEqual(ev.run, { start: '2026-12-19', end: '2027-02-07' });
+});
+
+test('公式リセール：一般前売開始日の3日後から、公演最終日の前日まで。発売日が無ければ出さない', () => {
+  assert.deepEqual(resaleWindow(parseSchedule(general, generalHtml)), { start: '2026-11-24', end: '2027-01-23' });
+  assert.equal(resaleWindow(parseSchedule(tomo, tomoHtml)), null);
 });

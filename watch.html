@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宝塚 公式リセール 見張り当番表（仲間で時間帯を分けて見張る）｜すみれ手帖</title>
+<meta name="description" content="宝塚歌劇の公式リセールは、出品されたチケットが購入画面に出る時間がランダム。仲間で時間帯を分けて見張る当番表をつくり、見つけたらワンタップでLINEに知らせます。無料・登録不要。">
+<meta name="theme-color" content="#7b4fc9">
+<link rel="canonical" href="https://dengennavi.github.io/sumire-techo/watch.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:title" content="宝塚 公式リセール 見張り当番表">
+<meta property="og:description" content="仲間で時間帯を分けて公式リセールを見張る。見つけたらワンタップでLINEへ。">
+<meta property="og:image" content="https://dengennavi.github.io/sumire-techo/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<style>
+select,input[type=date],input[type=text]{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:16px}
+.slots{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center}
+.slots label{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row{display:flex;gap:8px;margin-top:10px}
+.row .btn{flex:1}
+.found{background:#d64545;color:#fff;font-size:20px;min-height:64px}
+.found:active{transform:scale(.98)}
+.info{margin:8px 0 0;font-size:14px}
+.info b{color:var(--accent-ink)}
+.ok{color:var(--muted);font-size:13px;min-height:1.4em;margin:6px 0 0}
+</style>
+</head>
+<body style="padding-bottom:24px"><main>
+<p><a href="./">← すみれ手帖</a>｜<a href="calendar.html">抽選カレンダー</a></p>
+<h1>公式リセール 見張り当番表</h1>
+<p class="muted small">公式リセールは、出品されたチケットが購入画面に出るまでの時間がランダムです（公式FAQ）。1人でずっと見るより、仲間で時間帯を分けて見張るほうが見つけやすくなります。</p>
+
+<div class="card">
+<b>1. 公演を選ぶ</b>
+<select id="show" style="margin-top:8px"><option>読み込み中…</option></select>
+<div id="info" class="info"></div>
+<label class="small muted" style="display:block;margin-top:12px">観たい日（任意）</label>
+<input type="date" id="day">
+</div>
+
+<div class="card">
+<b>2. 当番を決めて、仲間のLINEに送る</b>
+<p class="small muted" style="margin:4px 0 10px">名前を入れた時間帯だけ送ります。入力はこの端末にだけ保存されます。</p>
+<div class="slots" id="slots"></div>
+<div class="row">
+<a class="btn" id="sendPlan" href="#">LINEで当番表を送る</a>
+<button class="btn ghost sm" id="copyPlan" type="button">コピー</button>
+</div>
+<p class="ok" id="okPlan"></p>
+</div>
+
+<div class="card">
+<b>3. 見つけたら</b>
+<p class="small muted" style="margin:4px 0 10px">公演名と見つけた時刻を入れて、仲間のLINEにすぐ送れます。</p>
+<a class="btn found" id="sendFound" href="#">出てた！をLINEで送る</a>
+<div class="row"><button class="btn ghost sm" id="copyFound" type="button" style="flex:1">文をコピー（PCのLINEはこちら）</button></div>
+<p class="ok" id="okFound"></p>
+<p class="small" style="margin:8px 0 0"><a href="https://kageki.hankyu.co.jp/ticket/" rel="nofollow">宝塚歌劇Webチケットサービス（公式）を開く</a></p>
+</div>
+
+<h2>公式リセールのきまり（公式FAQより）</h2>
+<ul class="small">
+<li>買えるのは<b>一般前売開始日の3日後から、ご観劇日の前日23:59まで</b>。</li>
+<li>値段は<b>定価</b>で、購入する側の手数料はかかりません。</li>
+<li>出品されてから購入画面に出るまでの時間は<b>ランダム</b>です。</li>
+<li>「宝塚友の会 チケット先行販売」で買われて出品されたチケットは、<b>友の会会員だけ</b>が購入できます。</li>
+<li>購入には宝塚歌劇Webチケットサービス（宝塚歌劇共通ID）へのログインが必要です。</li>
+</ul>
+
+<div class="card">
+<b>抽選・先行販売の締切もLINEでお知らせ</b>
+<p class="small muted" style="margin:4px 0 10px">公式に抽選・先行販売のお知らせが出たらすぐ、締切の日は朝に1通。無料・ブロックでいつでも停止。</p>
+<a class="btn ghost" href="https://line.me/R/ti/p/@454lqgkx">LINEで友だち追加</a>
+</div>
+<p class="muted small">本ページは個人が運営する非公式のツールで、宝塚歌劇団・阪急電鉄とは関係ありません。すみれ手帖が公式サイトを自動で見に行くことはありません。購入の条件は必ず公式ページでご確認ください。</p>
+</main>
+<script type="module">
+import { resaleWindow } from './scripts/schedule-parse.mjs';
+const $ = (s) => document.querySelector(s);
+const W = '日月火水木金土';
+const SITE = 'https://dengennavi.github.io/sumire-techo/watch.html';
+const SLOTS = ['7〜10時', '10〜13時', '13〜16時', '16〜19時', '19〜22時', '22〜24時'];
+const jst = (d = new Date()) => new Date(d.getTime() + 9 * 3600e3).toISOString().slice(0, 10);
+const md = (day) => { const x = new Date(day + 'T00:00:00Z'); return `${x.getUTCMonth() + 1}/${x.getUTCDate()}（${W[x.getUTCDay()]}）`; };
+const today = jst();
+const store = JSON.parse(localStorage.getItem('sumire-watch') || '{}');
+const save = () => localStorage.setItem('sumire-watch', JSON.stringify(store));
+
+let shows = [];
+try {
+  const data = await (await fetch('data/schedule.json', { cache: 'no-cache' })).json();
+  // 同じ組・劇場・演目のお知らせを1公演にまとめる
+  const map = new Map();
+  for (const e of data.events) {
+    if (!e.troupe || !e.show) continue;
+    const key = `${e.troupe}|${e.venue ?? ''}|${e.show}`;
+    const s = map.get(key) ?? { key, troupe: e.troupe, venue: e.venue, show: e.show, run: null, resale: null };
+    if (e.run?.end && (!s.run || e.run.end > s.run.end)) s.run = e.run;
+    const r = resaleWindow(e);
+    if (r) s.resale = r;
+    map.set(key, s);
+  }
+  shows = [...map.values()]
+    .map((s) => (s.resale && !s.resale.end && s.run?.end ? { ...s, resale: { ...s.resale, end: new Date(Date.parse(s.run.end + 'T00:00:00Z') - 864e5).toISOString().slice(0, 10) } } : s))
+    .filter((s) => !s.run?.end || s.run.end >= today)
+    .sort((a, b) => ((a.run?.start ?? '9') < (b.run?.start ?? '9') ? -1 : 1));
+} catch {}
+
+const sel = $('#show');
+sel.innerHTML = shows.length
+  ? shows.map((s, i) => `<option value="${i}">${s.troupe} ${s.show}${s.venue ? '（' + s.venue + '）' : ''}</option>`).join('')
+  : '<option>公演の情報を読み込めませんでした</option>';
+if (store.last != null && shows[store.last]) sel.value = store.last;
+
+$('#slots').innerHTML = SLOTS.map((t, i) => `<label for="s${i}">${t}</label><input type="text" id="s${i}" placeholder="名前" maxlength="20">`).join('');
+
+const cur = () => shows[+sel.value];
+const label = (s) => `${s.troupe}${s.show}${s.venue ? ' ' + s.venue : ''}`;
+
+function render() {
+  const s = cur();
+  if (!s) return;
+  store.last = sel.value; save();
+  const st = store[s.key] ?? {};
+  $('#day').value = st.day ?? '';
+  SLOTS.forEach((_, i) => { $('#s' + i).value = st.names?.[i] ?? ''; });
+  let html = '';
+  if (s.run) html += `公演期間：${md(s.run.start)}〜${s.run.end ? md(s.run.end) : ''}<br>`;
+  if (s.resale) {
+    const now = today >= s.resale.start && (!s.resale.end || today <= s.resale.end);
+    html += `公式リセール：<b>${md(s.resale.start)}から${s.resale.end ? '、' + md(s.resale.end) + 'まで' : ''}</b>${now ? '（<b>今、購入できる期間</b>）' : ''}<br><span class="muted">各公演日の前日23:59まで</span>`;
+  } else if (s.run && s.run.start <= today) {
+    html += '公式リセール：<b>公演中</b>です。一般前売の発売日がこちらでは取れていないため、期間は表示できません。購入画面でご確認ください（<span class="muted">ご観劇日の前日23:59まで</span>）';
+  } else {
+    html += '公式リセール：一般前売の発売日が公式に出たら表示します（<span class="muted">一般前売開始日の3日後から</span>）';
+  }
+  $('#info').innerHTML = html;
+  update();
+}
+
+function planText() {
+  const s = cur();
+  const st = store[s.key] ?? {};
+  const rows = SLOTS.map((t, i) => (st.names?.[i] ? `${t}　${st.names[i]}` : null)).filter(Boolean);
+  return [
+    `【見張り当番】${label(s)}`,
+    st.day ? `観たい日：${md(st.day)}` : null,
+    s.resale ? `公式リセール：${md(s.resale.start)}〜${s.resale.end ? md(s.resale.end) : ''}（公演日の前日23:59まで）` : null,
+    '',
+    ...(rows.length ? rows : ['（まだ当番が決まっていません）']),
+    '',
+    '見つけたら「出てた！」で知らせてね',
+    SITE,
+  ].filter((x) => x !== null).join('\n');
+}
+
+function foundText() {
+  const s = cur();
+  const st = store[s.key] ?? {};
+  const d = new Date(Date.now() + 9 * 3600e3);
+  const hm = `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
+  return [
+    `【出てた！】公式リセール ${hm}`,
+    label(s),
+    st.day ? `観たい日：${md(st.day)}` : null,
+    'Webチケットサービスのリセール購入画面を見て！',
+    'https://kageki.hankyu.co.jp/ticket/',
+  ].filter(Boolean).join('\n');
+}
+
+const lineShare = (t) => 'https://line.me/R/share?text=' + encodeURIComponent(t);
+function update() {
+  if (!cur()) return;
+  $('#sendPlan').href = lineShare(planText());
+  $('#sendFound').href = lineShare(foundText());
+}
+function keep() {
+  const s = cur();
+  if (!s) return;
+  store[s.key] = { day: $('#day').value || null, names: SLOTS.map((_, i) => $('#s' + i).value.trim()) };
+  save(); update();
+}
+async function copy(text, el) {
+  try { await navigator.clipboard.writeText(text); el.textContent = 'コピーしました。LINEのトークに貼り付けてください'; }
+  catch { el.textContent = 'コピーできませんでした。長押しで選んでコピーしてください：\n' + text; }
+}
+
+sel.addEventListener('change', render);
+$('#day').addEventListener('change', keep);
+$('#slots').addEventListener('input', keep);
+// 「出てた！」は押した瞬間の時刻を入れる
+$('#sendFound').addEventListener('click', () => { $('#sendFound').href = lineShare(foundText()); });
+$('#copyPlan').addEventListener('click', () => copy(planText(), $('#okPlan')));
+$('#copyFound').addEventListener('click', () => copy(foundText(), $('#okFound')));
+render();
+</script>
+</body></html>

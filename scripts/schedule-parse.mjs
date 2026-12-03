@@ -66,6 +66,7 @@ export function parseSchedule(item, html) {
     apply: null,  // { start, end } 申込期間
     result: null, // 当落発表（照会開始）
     sale: null,   // 一般前売の販売開始
+    run: null,    // { start, end } 公演期間（日付だけ）。公式リセールは公演日の前日まで
     missing: [],
   };
   // 見出しの行の後ろ、無ければ次の行から日付を読む
@@ -75,6 +76,20 @@ export function parseSchedule(item, html) {
     const rest = L[i].replace(re, '').replace(/^[：:\s]+/, '');
     return /\d/.test(rest) ? rest : (L[i + 1] ?? null);
   };
+  // 公演期間：「公演期間：2027年2月13日（土）～3月28日（日）」または本文中の「（2026年12月12日〜2027年1月24日）」
+  const runLine = after(/^公演期間/) ?? (L.find((x) => /（\d{4}年\d{1,2}月\d{1,2}日[〜～~]/.test(x)) || '').replace(/^[\s\S]*?（(\d{4}年[^）]*)）[\s\S]*$/, '$1');
+  if (runLine && /\d/.test(runLine)) {
+    const [a, b] = runLine.split(/[～〜~]/);
+    const st = a && toIso(a, y, mo);
+    if (st) {
+      const sy = +st.slice(0, 4), sm = +st.slice(5, 7);
+      const en = b ? toIso(b, sy, sm) : null;
+      // 終わりが始まりより前になったら翌年（年の無い「12月19日〜2月7日」など。toIso で補えなかった分だけ）
+      const fixEnd = en && en.slice(0, 10) < st.slice(0, 10) ? (+en.slice(0, 4) + 1) + en.slice(4) : en;
+      ev.run = { start: st.slice(0, 10), end: fixEnd ? fixEnd.slice(0, 10) : null };
+    }
+  }
+  if (!ev.run) ev.missing.push('run');
   if (channel === '一般前売') {
     const l = L.find((x) => /より販売を開始/.test(x));
     if (l) ev.sale = toIso(l.replace(/^[\s\S]*の前売券は、/, ''), y, mo);
@@ -128,4 +143,13 @@ export function buildDeadlineMessage(day, events, calendarUrl) {
   lines.push('ほかの予定（申込開始・当落など）はカレンダーで', calendarUrl, '');
   lines.push('日時は公式ページの記載を元にしています。申込前に必ずリンク先で確かめてください（すみれ手帖は非公式です）');
   return lines.join('\n').slice(0, 4900);
+}
+
+const addDays = (day, n) => new Date(Date.parse(day + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+
+// 公式リセールの購入期間（公式の記載：一般前売開始日の3日後から、ご観劇日の前日まで）
+// 一般前売の発売日がわかる公演だけ出す。終わりは公演期間の最終日の前日（その日の公演分まで）
+export function resaleWindow(ev) {
+  if (!ev.sale) return null;
+  return { start: addDays(ev.sale.slice(0, 10), 3), end: ev.run?.end ? addDays(ev.run.end, -1) : null };
 }
