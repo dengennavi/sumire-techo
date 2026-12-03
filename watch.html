@@ -21,6 +21,18 @@ select,input[type=date],input[type=text]{width:100%;min-height:44px;padding:8px 
 .info{margin:8px 0 0;font-size:14px}
 .info b{color:var(--accent-ink)}
 .ok{color:var(--muted);font-size:13px;min-height:1.4em;margin:6px 0 0}
+.daytabs{display:flex;gap:6px;margin:10px 0}
+.daytabs button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.daytabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.bslot{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.bslot .tm{font-weight:700;width:5.5em;font-variant-numeric:tabular-nums}
+.bslot .nm{flex:1;font-size:14px}
+.bslot .nm.none{color:#d64545;font-weight:700}
+.bslot button{min-height:36px;padding:4px 12px;border-radius:10px;border:0;background:var(--soft);color:var(--accent-ink);font-weight:700}
+.bslot button.in{background:var(--accent);color:var(--on-accent)}
+.flist{list-style:none;padding:0;margin:8px 0 0}
+.flist li{padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.flist li.mine{font-weight:700;color:#d64545}
 </style>
 </head>
 <body style="padding-bottom:24px"><main>
@@ -36,6 +48,17 @@ select,input[type=date],input[type=text]{width:100%;min-height:44px;padding:8px 
 <input type="date" id="day">
 </div>
 
+<div class="card" id="board" hidden>
+<b>みんなの見張り</b>
+<p class="small muted" style="margin:4px 0 8px">すみれ手帖を使っている人みんなで、時間帯を分けて見張ります。空いている時間（<span style="color:#d64545;font-weight:700">赤</span>）に入ってもらえると助かります。ニックネームはみんなに見えます（本名は書かないでください）。</p>
+<input type="text" id="nick" placeholder="ニックネーム（20文字まで）" maxlength="20">
+<div class="daytabs" id="days"></div>
+<div id="bslots"></div>
+<p class="ok" id="okBoard"></p>
+<b class="small">最近の「出てた！」（6時間以内・全公演）</b>
+<ul class="flist" id="flist"><li class="muted">まだありません</li></ul>
+</div>
+
 <div class="card">
 <b>2. 当番を決めて、仲間のLINEに送る</b>
 <p class="small muted" style="margin:4px 0 10px">名前を入れた時間帯だけ送ります。入力はこの端末にだけ保存されます。</p>
@@ -49,7 +72,7 @@ select,input[type=date],input[type=text]{width:100%;min-height:44px;padding:8px 
 
 <div class="card">
 <b>3. 見つけたら</b>
-<p class="small muted" style="margin:4px 0 10px">公演名と見つけた時刻を入れて、仲間のLINEにすぐ送れます。</p>
+<p class="small muted" style="margin:4px 0 10px">公演名と見つけた時刻を入れて、仲間のLINEにすぐ送れます。<span id="foundBoardNote" hidden>「みんなの見張り」にも同時に出ます。</span></p>
 <a class="btn found" id="sendFound" href="#">出てた！をLINEで送る</a>
 <div class="row"><button class="btn ghost sm" id="copyFound" type="button" style="flex:1">文をコピー（PCのLINEはこちら）</button></div>
 <p class="ok" id="okFound"></p>
@@ -74,6 +97,7 @@ select,input[type=date],input[type=text]{width:100%;min-height:44px;padding:8px 
 </main>
 <script type="module">
 import { resaleWindow } from './scripts/schedule-parse.mjs';
+import { CONFIG } from './config.js';
 const $ = (s) => document.querySelector(s);
 const W = '日月火水木金土';
 const SITE = 'https://dengennavi.github.io/sumire-techo/watch.html';
@@ -183,13 +207,97 @@ async function copy(text, el) {
   catch { el.textContent = 'コピーできませんでした。長押しで選んでコピーしてください：\n' + text; }
 }
 
-sel.addEventListener('change', render);
+// ---------- みんなの見張り（gas/watch-board.gs） ----------
+const BOARD = CONFIG.boardUrl;
+const addDay = (n) => jst(new Date(Date.now() + n * 864e5));
+let bday = addDay(0);
+let board = null;
+// 読み：JSONP（Apps Script の公式に書いてある、ブラウザから呼ぶ方法）
+function jsonp(params) {
+  return new Promise((ok, ng) => {
+    const cb = 'sumireBoard' + Math.random().toString(36).slice(2);
+    const sc = document.createElement('script');
+    const done = () => { delete window[cb]; sc.remove(); clearTimeout(timer); };
+    const timer = setTimeout(() => { done(); ng(new Error('timeout')); }, 15000);
+    window[cb] = (d) => { done(); ok(d); };
+    sc.onerror = () => { done(); ng(new Error('load')); };
+    sc.src = BOARD + '?' + new URLSearchParams({ ...params, callback: cb });
+    document.head.appendChild(sc);
+  });
+}
+// 書き：返事は読めない送り方（no-cors）。送ったあと読み直して反映を確かめる
+async function post(body) {
+  await fetch(BOARD, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+}
+const nick = () => $('#nick').value.trim();
+const hmOf = (ms) => { const d = new Date(ms + 9 * 3600e3); return `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`; };
+const escB = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function drawBoard() {
+  const s = cur();
+  $('#days').innerHTML = [0, 1, 2].map((n) => { const d = addDay(n); return `<button type="button" data-day="${d}" aria-pressed="${d === bday}">${['今日', '明日', 'あさって'][n]} ${md(d).replace(/（.）/, '')}</button>`; }).join('');
+  if (!board) { $('#bslots').innerHTML = '<p class="muted small">読み込み中…</p>'; return; }
+  const rows = board.shifts?.[bday] ?? [];
+  const me = nick();
+  $('#bslots').innerHTML = SLOTS.map((t, i) => {
+    const names = rows[i] ?? [];
+    const inIt = me && names.includes(me);
+    return `<div class="bslot"><span class="tm">${t}</span><span class="nm${names.length ? '' : ' none'}">${names.length ? names.map(escB).join('・') : 'だれもいない'}</span><button type="button" data-slot="${i}" class="${inIt ? 'in' : ''}">${inIt ? '抜ける' : '入る'}</button></div>`;
+  }).join('');
+  const label2 = (k) => { const [tr, ve, sh] = k.split('|'); return `${tr}${sh}${ve ? ' ' + ve : ''}`; };
+  $('#flist').innerHTML = board.found?.length
+    ? board.found.map((f) => `<li class="${s && f.k === s.key ? 'mine' : ''}">${hmOf(f.t)}　${escB(label2(f.k))}（${escB(f.n)}）</li>`).join('')
+    : '<li class="muted">まだありません</li>';
+}
+async function loadBoard() {
+  const s = cur();
+  if (!BOARD || !s) return;
+  try { board = await jsonp({ action: 'view', show: s.key }); $('#okBoard').textContent = ''; }
+  catch { $('#okBoard').textContent = 'みんなの見張りを読み込めませんでした。時間をおいて開き直してください'; }
+  drawBoard();
+}
+if (BOARD) {
+  $('#board').hidden = false;
+  $('#foundBoardNote').hidden = false;
+  $('#nick').value = store.nick ?? '';
+  // 名前が変わっても一覧は作り直さない（作り直すと、入力のすぐ後に押した「入る」が空振りする）。ボタンの表示だけ変える
+  $('#nick').addEventListener('change', () => {
+    store.nick = nick(); save();
+    const rows = board?.shifts?.[bday] ?? [];
+    document.querySelectorAll('#bslots [data-slot]').forEach((b) => {
+      const inIt = !!nick() && (rows[+b.dataset.slot] ?? []).includes(nick());
+      b.className = inIt ? 'in' : ''; b.textContent = inIt ? '抜ける' : '入る';
+    });
+  });
+  $('#days').addEventListener('click', (e) => { const d = e.target.closest('[data-day]')?.dataset.day; if (d) { bday = d; drawBoard(); } });
+  $('#bslots').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-slot]');
+    if (!b) return;
+    if (!nick()) { $('#okBoard').textContent = '先にニックネームを入れてください'; $('#nick').focus(); return; }
+    store.nick = nick(); save();
+    b.disabled = true; $('#okBoard').textContent = '送っています…';
+    try { await post({ action: 'shift', show: cur().key, day: bday, slot: +b.dataset.slot, name: nick() }); } catch {}
+    await loadBoard();
+    const inNow = (board?.shifts?.[bday]?.[+b.dataset.slot] ?? []).includes(nick());
+    $('#okBoard').textContent = inNow ? `${SLOTS[+b.dataset.slot]}の当番に入りました` : '外れました（満員のときは入れません）';
+  });
+  setInterval(() => { if (!document.hidden) loadBoard(); }, 60000);
+}
+
+sel.addEventListener('change', () => { render(); board = null; loadBoard(); });
 $('#day').addEventListener('change', keep);
 $('#slots').addEventListener('input', keep);
 // 「出てた！」は押した瞬間の時刻を入れる
-$('#sendFound').addEventListener('click', () => { $('#sendFound').href = lineShare(foundText()); });
+$('#sendFound').addEventListener('click', () => {
+  $('#sendFound').href = lineShare(foundText());
+  if (BOARD && cur()) {
+    post({ action: 'found', show: cur().key, name: nick() || store.nick || '' }).catch(() => {});
+    $('#okFound').textContent = '「みんなの見張り」にも出しました';
+    setTimeout(loadBoard, 2000);
+  }
+});
 $('#copyPlan').addEventListener('click', () => copy(planText(), $('#okPlan')));
 $('#copyFound').addEventListener('click', () => copy(foundText(), $('#okFound')));
 render();
+loadBoard();
 </script>
 </body></html>
