@@ -1,0 +1,1729 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//sumire-techo//takarazuka-calendar//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:宝塚 抽選・先行販売（すみれ手帖）
+X-WR-TIMEZONE:Asia/Tokyo
+X-WR-CALDESC:宝塚友の会・共通ID＋・一般前売の申込開始・
+ 締切・当落。非公式のまとめです。申込の前に必ず公
+ 式ページでご確認ください。 https://dengennavi.github.io/sumir
+ e-techo/calendar.html
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:24beccd47d615b221723@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261106T010000Z
+DTEND:20261106T013000Z
+SUMMARY:申込開始 10:00〜｜花組『エリザベート－愛と死の
+ 輪舞－』 共通ID＋ 先行
+DESCRIPTION:共通ID＋ 先行・東京宝塚劇場\n公演 2026-12-19〜20
+ 27-02-07\n公式: https://kageki.hankyu.co.jp/news/20261013_002.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261013_002.html
+END:VEVENT
+BEGIN:VEVENT
+UID:0bb8b7691d0aa7a9d6dc@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261107T140000Z
+DTEND:20261107T143000Z
+SUMMARY:【締切 23:00まで】花組『エリザベート－愛と死の
+ 輪舞－』 共通ID＋ 先行
+DESCRIPTION:共通ID＋ 先行・東京宝塚劇場\n公演 2026-12-19〜20
+ 27-02-07\n公式: https://kageki.hankyu.co.jp/news/20261013_002.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261013_002.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】花組『エリザベート－愛と死
+ の輪舞－』 共通ID＋ 先行
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e38b9c259e08bb612b30@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261110T010000Z
+DTEND:20261110T013000Z
+SUMMARY:当落発表｜花組『エリザベート－愛と死の輪舞－
+ 』 共通ID＋ 先行
+DESCRIPTION:共通ID＋ 先行・東京宝塚劇場\n公演 2026-12-19〜20
+ 27-02-07\n公式: https://kageki.hankyu.co.jp/news/20261013_002.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261013_002.html
+END:VEVENT
+BEGIN:VEVENT
+UID:f1bc1294fe8f00645f80@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261121T010000Z
+DTEND:20261121T013000Z
+SUMMARY:一般前売 発売 10:00〜｜月組『天穹のアルテミス』
+ 『Belle Époque』
+DESCRIPTION:一般前売・宝塚大劇場\n公演 2026-12-12〜2027-01-24\
+ n公式: https://kageki.hankyu.co.jp/news/20261120_001.html\n\nすみれ
+ 手帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.ht
+ ml
+URL:https://kageki.hankyu.co.jp/news/20261120_001.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売 10:00〜｜月組『天穹のアルテミ
+ ス』『Belle Époque』
+TRIGGER:-PT0H10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:5fca9add61c74c47fd15@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261215T010000Z
+DTEND:20261215T013000Z
+SUMMARY:申込開始 10:00〜｜宙組『The London Way』『Ivresse Vague
+ 』 共通ID＋ 先行
+DESCRIPTION:共通ID＋ 先行・宝塚大劇場\n公演 2027-01-30〜2027-
+ 03-14\n公式: https://kageki.hankyu.co.jp/news/20261201_001.html\n\nす
+ みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
+ dar.html
+URL:https://kageki.hankyu.co.jp/news/20261201_001.html
+END:VEVENT
+BEGIN:VEVENT
+UID:090b2022a38dd043a01c@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261216T140000Z
+DTEND:20261216T143000Z
+SUMMARY:【締切 23:00まで】宙組『The London Way』『Ivresse Vague
+ 』 共通ID＋ 先行
+DESCRIPTION:共通ID＋ 先行・宝塚大劇場\n公演 2027-01-30〜2027-
+ 03-14\n公式: https://kageki.hankyu.co.jp/news/20261201_001.html\n\nす
+ みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
+ dar.html
+URL:https://kageki.hankyu.co.jp/news/20261201_001.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】宙組『The London Way』『Ivresse Va
+ gue』 共通ID＋ 先行
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b88bcc7233152c36aa1@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261219T010000Z
+DTEND:20261219T013000Z
+SUMMARY:当落発表｜宙組『The London Way』『Ivresse Vague』 共通
+ ID＋ 先行
+DESCRIPTION:共通ID＋ 先行・宝塚大劇場\n公演 2027-01-30〜2027-
+ 03-14\n公式: https://kageki.hankyu.co.jp/news/20261201_001.html\n\nす
+ みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
+ dar.html
+URL:https://kageki.hankyu.co.jp/news/20261201_001.html
+END:VEVENT
+BEGIN:VEVENT
+UID:514a9dbdbde01f4faecf@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261204T010000Z
+DTEND:20261204T013000Z
+SUMMARY:申込開始 10:00〜｜星組『大奥』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・東京国際フォーラム ホールC\n
+ 公演 2027-02-07〜2027-02-19\n公式: https://kageki.hankyu.co.jp/news/2
+ 0261202_002.html\n\nすみれ手帖（非公式）https://dengennavi.githu
+ b.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/news/20261202_002.html
+END:VEVENT
+BEGIN:VEVENT
+UID:d76c97f70005be750803@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261205T140000Z
+DTEND:20261205T143000Z
+SUMMARY:【締切 23:00まで】星組『大奥』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・東京国際フォーラム ホールC\n
+ 公演 2027-02-07〜2027-02-19\n公式: https://kageki.hankyu.co.jp/news/2
+ 0261202_002.html\n\nすみれ手帖（非公式）https://dengennavi.githu
+ b.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/news/20261202_002.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】星組『大奥』 友の会 第2抽選
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:3fb8025a4125599603ab@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+TRANSP:TRANSPARENT
+SUMMARY:当落発表｜星組『大奥』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・東京国際フォーラム ホールC\n
+ 公演 2027-02-07〜2027-02-19\n公式: https://kageki.hankyu.co.jp/news/2
+ 0261202_002.html\n\nすみれ手帖（非公式）https://dengennavi.githu
+ b.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/news/20261202_002.html
+END:VEVENT
+BEGIN:VEVENT
+UID:b742a25b9c8e7c92fe31@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261204T010000Z
+DTEND:20261204T013000Z
+SUMMARY:申込開始 10:00〜｜宙組『The London Way』『Ivresse Vague
+ 』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・宝塚大劇場\n公演 2027-01-30〜202
+ 7-03-14\n公式: https://kageki.hankyu.co.jp/news/20261202_003.html\n\nす
+ みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
+ dar.html
+URL:https://kageki.hankyu.co.jp/news/20261202_003.html
+END:VEVENT
+BEGIN:VEVENT
+UID:92b7f32cb32482d41304@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261205T140000Z
+DTEND:20261205T143000Z
+SUMMARY:【締切 23:00まで】宙組『The London Way』『Ivresse Vague
+ 』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・宝塚大劇場\n公演 2027-01-30〜202
+ 7-03-14\n公式: https://kageki.hankyu.co.jp/news/20261202_003.html\n\nす
+ みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
+ dar.html
+URL:https://kageki.hankyu.co.jp/news/20261202_003.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】宙組『The London Way』『Ivresse Va
+ gue』 友の会 第2抽選
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:7afd697534ed4255d4ff@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261205T010000Z
+DTEND:20261205T013000Z
+SUMMARY:申込開始 10:00〜｜月組『天穹のアルテミス』『Bell
+ e Époque』 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/news/20261202_004.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261202_004.html
+END:VEVENT
+BEGIN:VEVENT
+UID:6469fe1ddc493278dd72@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261206T140000Z
+DTEND:20261206T143000Z
+SUMMARY:【締切 23:00まで】月組『天穹のアルテミス』『Bell
+ e Époque』 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/news/20261202_004.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261202_004.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】月組『天穹のアルテミス』『
+ Belle Époque』 友の会 第1抽選
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ce9a1613170754e62a95@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+TRANSP:TRANSPARENT
+SUMMARY:当落発表｜月組『天穹のアルテミス』『Belle Époque
+ 』 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/news/20261202_004.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261202_004.html
+END:VEVENT
+BEGIN:VEVENT
+UID:fddba00d566b9c934e0c@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+TRANSP:TRANSPARENT
+SUMMARY:一般前売 発売（予定）｜花組『Ave Mare!』－SEAから
+ の輝き－
+DESCRIPTION:一般前売・Kanadevia Hall\n公演 2027-04-11〜2027-04-17\n
+ 公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※友の会
+ の公式スケジュール（PDF）からの予定です。時刻は公
+ 式のお知らせが出たら載ります。\n\nすみれ手帖（非公
+ 式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売（予定）｜花組『Ave Mare!』－SEA
+ からの輝き－
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e9ad295a6c94c068f8b6@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜花組『Ave Mare!』－SEAからの輝
+ き－ 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・Kanadevia Hall\n公演 2027-04-11〜2027
+ -04-17\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:7250bef3628ea5b2f4c6@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）花組『Ave Mare!』－SEAからの輝き
+ － 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・Kanadevia Hall\n公演 2027-04-11〜2027
+ -04-17\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）花組『Ave Mare!』－SEAからの輝
+ き－ 友の会 第1抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:9d337504f99770903b14@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270218
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜花組『Ave Mare!』－SEAからの輝
+ き－ 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・Kanadevia Hall\n公演 2027-04-11〜2027
+ -04-17\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:b6ffb122a4ce78cc256f@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜花組『Ave Mare!』－SEAからの輝
+ き－ 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・Kanadevia Hall\n公演 2027-04-11〜2027
+ -04-17\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:5652a5643b94af89da3a@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）花組『Ave Mare!』－SEAからの輝き
+ － 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・Kanadevia Hall\n公演 2027-04-11〜2027
+ -04-17\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）花組『Ave Mare!』－SEAからの輝
+ き－ 友の会 第2抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:60a4c2213b08cc106f20@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜花組『Ave Mare!』－SEAからの輝
+ き－ 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・Kanadevia Hall\n公演 2027-04-11〜2027
+ -04-17\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:f78714493f6a5b71d7b5@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜宝塚音楽学校『宝塚音楽学校 
+ 第113期生 文化祭』 友の会 抽選
+DESCRIPTION:友の会 抽選・宝塚バウホール\n公演 2027-02-19〜2
+ 027-02-21\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
+ 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:f64360ceea1ffe3cb79f@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）宝塚音楽学校『宝塚音楽学校 第
+ 113期生 文化祭』 友の会 抽選
+DESCRIPTION:友の会 抽選・宝塚バウホール\n公演 2027-02-19〜2
+ 027-02-21\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
+ 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）宝塚音楽学校『宝塚音楽学校
+  第113期生 文化祭』 友の会 抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a4976cf3fe28aa3e6e0d@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜宝塚音楽学校『宝塚音楽学校 
+ 第113期生 文化祭』 友の会 抽選
+DESCRIPTION:友の会 抽選・宝塚バウホール\n公演 2027-02-19〜2
+ 027-02-21\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
+ 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:9ce19573d9c6915f91e3@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜宙組『トークスペシャル in 宝
+ 塚』宙組 友の会 抽選
+DESCRIPTION:友の会 抽選・宝塚ホテル\n公演 2027-02-09〜2027-02
+ -09\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※友
+ の会の公式スケジュール（PDF）からの予定です。時刻
+ は公式のお知らせが出たら載ります。\n\nすみれ手帖（
+ 非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:ae25b813ebdae908b3d2@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）宙組『トークスペシャル in 宝塚
+ 』宙組 友の会 抽選
+DESCRIPTION:友の会 抽選・宝塚ホテル\n公演 2027-02-09〜2027-02
+ -09\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※友
+ の会の公式スケジュール（PDF）からの予定です。時刻
+ は公式のお知らせが出たら載ります。\n\nすみれ手帖（
+ 非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）宙組『トークスペシャル in 
+ 宝塚』宙組 友の会 抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fd5d1d6eb0511f90cba9@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜宙組『トークスペシャル in 宝
+ 塚』宙組 友の会 抽選
+DESCRIPTION:友の会 抽選・宝塚ホテル\n公演 2027-02-09〜2027-02
+ -09\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※友
+ の会の公式スケジュール（PDF）からの予定です。時刻
+ は公式のお知らせが出たら載ります。\n\nすみれ手帖（
+ 非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:e6c6917c36456c56fe4a@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜月組『トークスペシャル in 宝
+ 塚』月組 友の会 抽選
+DESCRIPTION:友の会 抽選・宝塚ホテル\n公演 2027-01-12〜2027-01
+ -12\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※友
+ の会の公式スケジュール（PDF）からの予定です。時刻
+ は公式のお知らせが出たら載ります。\n\nすみれ手帖（
+ 非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:aa577ae03d23f5aac242@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）月組『トークスペシャル in 宝塚
+ 』月組 友の会 抽選
+DESCRIPTION:友の会 抽選・宝塚ホテル\n公演 2027-01-12〜2027-01
+ -12\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※友
+ の会の公式スケジュール（PDF）からの予定です。時刻
+ は公式のお知らせが出たら載ります。\n\nすみれ手帖（
+ 非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）月組『トークスペシャル in 
+ 宝塚』月組 友の会 抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:9fee85eb992078a751fb@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜月組『トークスペシャル in 宝
+ 塚』月組 友の会 抽選
+DESCRIPTION:友の会 抽選・宝塚ホテル\n公演 2027-01-12〜2027-01
+ -12\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※友
+ の会の公式スケジュール（PDF）からの予定です。時刻
+ は公式のお知らせが出たら載ります。\n\nすみれ手帖（
+ 非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:4a8668294d346fc7a636@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+TRANSP:TRANSPARENT
+SUMMARY:一般前売 発売（予定）｜星組『あぶない刑事』『
+ PURE LOVE!!』－清らかなる愛の軌跡－
+DESCRIPTION:一般前売・宝塚大劇場\n公演 2027-05-08〜2027-06-20\
+ n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※友の
+ 会の公式スケジュール（PDF）からの予定です。時刻は
+ 公式のお知らせが出たら載ります。\n\nすみれ手帖（非
+ 公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売（予定）｜星組『あぶない刑事
+ 』『PURE LOVE!!』－清らかなる愛の軌跡－
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:503a31a3ed555eb0d493@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜星組『あぶない刑事』『PURE LO
+ VE!!』－清らかなる愛の軌跡－ 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・宝塚大劇場\n公演 2027-05-08〜202
+ 7-06-20\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:96c6591981c76d6b4942@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）星組『あぶない刑事』『PURE LOVE!
+ !』－清らかなる愛の軌跡－ 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・宝塚大劇場\n公演 2027-05-08〜202
+ 7-06-20\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）星組『あぶない刑事』『PURE L
+ OVE!!』－清らかなる愛の軌跡－ 友の会 第1抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:0ea84b98c0ebe042775e@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270303
+DTEND;VALUE=DATE:20270304
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜星組『あぶない刑事』『PURE LO
+ VE!!』－清らかなる愛の軌跡－ 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・宝塚大劇場\n公演 2027-05-08〜202
+ 7-06-20\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:0fb875f7452de6805a6f@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜星組『あぶない刑事』『PURE LO
+ VE!!』－清らかなる愛の軌跡－ 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・宝塚大劇場\n公演 2027-05-08〜202
+ 7-06-20\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:646c8d07f71e239a12bc@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）星組『あぶない刑事』『PURE LOVE!
+ !』－清らかなる愛の軌跡－ 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・宝塚大劇場\n公演 2027-05-08〜202
+ 7-06-20\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）星組『あぶない刑事』『PURE L
+ OVE!!』－清らかなる愛の軌跡－ 友の会 第2抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:74e7eb8a394310aa0fa2@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜星組『あぶない刑事』『PURE LO
+ VE!!』－清らかなる愛の軌跡－ 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・宝塚大劇場\n公演 2027-05-08〜202
+ 7-06-20\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:0f4ba94a472ef9fdb9d2@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜星組『あぶない刑事』『PURE LO
+ VE!!』－清らかなる愛の軌跡－ 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・宝塚大劇場\n公演 2027-05-08〜202
+ 7-06-20\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:3b12a045741f9316b195@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）星組『あぶない刑事』『PURE LOVE!
+ !』－清らかなる愛の軌跡－ 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・宝塚大劇場\n公演 2027-05-08〜202
+ 7-06-20\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）星組『あぶない刑事』『PURE L
+ OVE!!』－清らかなる愛の軌跡－ 友の会 第3抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:577a61bc266d05633ed5@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜星組『あぶない刑事』『PURE LO
+ VE!!』－清らかなる愛の軌跡－ 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・宝塚大劇場\n公演 2027-05-08〜202
+ 7-06-20\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:d1703b08b248df5a314b@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+TRANSP:TRANSPARENT
+SUMMARY:一般前売 発売（予定）｜雪組『陽炎のごとく』－
+ 長州青春譜－『Buena Vista!!』
+DESCRIPTION:一般前売・宝塚大劇場\n公演 2027-03-20〜2027-05-02\
+ n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※友の
+ 会の公式スケジュール（PDF）からの予定です。時刻は
+ 公式のお知らせが出たら載ります。\n\nすみれ手帖（非
+ 公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売（予定）｜雪組『陽炎のごとく
+ 』－長州青春譜－『Buena Vista!!』
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:4b82e95e8b32baae4e03@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜雪組『陽炎のごとく』－長州
+ 青春譜－『Buena Vista!!』 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・宝塚大劇場\n公演 2027-03-20〜202
+ 7-05-02\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:8a3d85a8e4073e5bae78@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）雪組『陽炎のごとく』－長州青
+ 春譜－『Buena Vista!!』 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・宝塚大劇場\n公演 2027-03-20〜202
+ 7-05-02\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）雪組『陽炎のごとく』－長州
+ 青春譜－『Buena Vista!!』 友の会 第1抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:966d078b5fc2746e3f8a@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜雪組『陽炎のごとく』－長州
+ 青春譜－『Buena Vista!!』 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・宝塚大劇場\n公演 2027-03-20〜202
+ 7-05-02\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:19c8ece8842170077bfc@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜雪組『陽炎のごとく』－長州
+ 青春譜－『Buena Vista!!』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・宝塚大劇場\n公演 2027-03-20〜202
+ 7-05-02\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:2d85e44a7ab3e547c914@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）雪組『陽炎のごとく』－長州青
+ 春譜－『Buena Vista!!』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・宝塚大劇場\n公演 2027-03-20〜202
+ 7-05-02\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）雪組『陽炎のごとく』－長州
+ 青春譜－『Buena Vista!!』 友の会 第2抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dd829ea54b2fbb62662e@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜雪組『陽炎のごとく』－長州
+ 青春譜－『Buena Vista!!』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・宝塚大劇場\n公演 2027-03-20〜202
+ 7-05-02\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:798cb0c346dfab600ba4@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜雪組『陽炎のごとく』－長州
+ 青春譜－『Buena Vista!!』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・宝塚大劇場\n公演 2027-03-20〜202
+ 7-05-02\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:34da924fb8b67fbd8dd9@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）雪組『陽炎のごとく』－長州青
+ 春譜－『Buena Vista!!』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・宝塚大劇場\n公演 2027-03-20〜202
+ 7-05-02\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）雪組『陽炎のごとく』－長州
+ 青春譜－『Buena Vista!!』 友の会 第3抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d41c3cabf4e8a4238b30@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜雪組『陽炎のごとく』－長州
+ 青春譜－『Buena Vista!!』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・宝塚大劇場\n公演 2027-03-20〜202
+ 7-05-02\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。時
+ 刻は公式のお知らせが出たら載ります。\n\nすみれ手帖
+ （非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:16b0cd3b2cf7fcf5141e@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+TRANSP:TRANSPARENT
+SUMMARY:一般前売 発売（予定）｜花組『にぎたつの海に月
+ 出づ』
+DESCRIPTION:一般前売・日本青年館ホール\n公演 2027-04-05〜20
+ 27-04-14\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
+ 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売（予定）｜花組『にぎたつの海
+ に月出づ』
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:835990465780c6cc717e@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜花組『にぎたつの海に月出づ
+ 』 友の会 抽選
+DESCRIPTION:友の会 抽選・日本青年館ホール\n公演 2027-04-05
+ 〜2027-04-14\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pd
+ f\n※友の会の公式スケジュール（PDF）からの予定です
+ 。時刻は公式のお知らせが出たら載ります。\n\nすみれ
+ 手帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.ht
+ ml
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:fcd4b6eb475a01a6ba77@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）花組『にぎたつの海に月出づ』 
+ 友の会 抽選
+DESCRIPTION:友の会 抽選・日本青年館ホール\n公演 2027-04-05
+ 〜2027-04-14\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pd
+ f\n※友の会の公式スケジュール（PDF）からの予定です
+ 。時刻は公式のお知らせが出たら載ります。\n\nすみれ
+ 手帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.ht
+ ml
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）花組『にぎたつの海に月出づ
+ 』 友の会 抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d872f9377032cfaf3167@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜花組『にぎたつの海に月出づ
+ 』 友の会 抽選
+DESCRIPTION:友の会 抽選・日本青年館ホール\n公演 2027-04-05
+ 〜2027-04-14\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pd
+ f\n※友の会の公式スケジュール（PDF）からの予定です
+ 。時刻は公式のお知らせが出たら載ります。\n\nすみれ
+ 手帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.ht
+ ml
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:8dbf1b2035e914c3dbcd@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜花組『ステージトーク in 東京
+ 』花組 友の会 抽選
+DESCRIPTION:友の会 抽選・日経ホール\n公演 2027-01-21〜2027-01
+ -21\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※友
+ の会の公式スケジュール（PDF）からの予定です。時刻
+ は公式のお知らせが出たら載ります。\n\nすみれ手帖（
+ 非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:a31e6a69006aabbf1053@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）花組『ステージトーク in 東京』
+ 花組 友の会 抽選
+DESCRIPTION:友の会 抽選・日経ホール\n公演 2027-01-21〜2027-01
+ -21\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※友
+ の会の公式スケジュール（PDF）からの予定です。時刻
+ は公式のお知らせが出たら載ります。\n\nすみれ手帖（
+ 非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）花組『ステージトーク in 東
+ 京』花組 友の会 抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:904f6d53b7f6d43c70d9@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜花組『ステージトーク in 東京
+ 』花組 友の会 抽選
+DESCRIPTION:友の会 抽選・日経ホール\n公演 2027-01-21〜2027-01
+ -21\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※友
+ の会の公式スケジュール（PDF）からの予定です。時刻
+ は公式のお知らせが出たら載ります。\n\nすみれ手帖（
+ 非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:f212e5fc2d46ac63defd@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+TRANSP:TRANSPARENT
+SUMMARY:一般前売 発売（予定）｜星組『大奥』
+DESCRIPTION:一般前売・東京国際フォーラム\n公演 2027-02-07
+ 〜2027-02-19\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pd
+ f\n※友の会の公式スケジュール（PDF）からの予定です
+ 。時刻は公式のお知らせが出たら載ります。\n\nすみれ
+ 手帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.ht
+ ml
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売（予定）｜星組『大奥』
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:5b1f20690a8c8fb53021@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261129
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜星組『大奥』 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・東京国際フォーラム\n公演 2027
+ -02-07〜2027-02-19\n公式: https://kageki.hankyu.co.jp/friends/pdf/sched
+ ule.pdf\n※友の会の公式スケジュール（PDF）からの予定
+ です。時刻は公式のお知らせが出たら載ります。\n\nす
+ みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
+ dar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:baccc2d5ad6333224392@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）星組『大奥』 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・東京国際フォーラム\n公演 2027
+ -02-07〜2027-02-19\n公式: https://kageki.hankyu.co.jp/friends/pdf/sched
+ ule.pdf\n※友の会の公式スケジュール（PDF）からの予定
+ です。時刻は公式のお知らせが出たら載ります。\n\nす
+ みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
+ dar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）星組『大奥』 友の会 第1抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:064771eac3a6d4d0e5b3@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261203
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜星組『大奥』 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・東京国際フォーラム\n公演 2027
+ -02-07〜2027-02-19\n公式: https://kageki.hankyu.co.jp/friends/pdf/sched
+ ule.pdf\n※友の会の公式スケジュール（PDF）からの予定
+ です。時刻は公式のお知らせが出たら載ります。\n\nす
+ みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
+ dar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:2f61cab4a40144a68d8a@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+TRANSP:TRANSPARENT
+SUMMARY:一般前売 発売（予定）｜宙組『The London Way』『Ivre
+ sse Vague』
+DESCRIPTION:一般前売・東京宝塚劇場\n公演 2027-04-03〜2027-05-
+ 16\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※友
+ の会の公式スケジュール（PDF）からの予定です。時刻
+ は公式のお知らせが出たら載ります。\n\nすみれ手帖（
+ 非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売（予定）｜宙組『The London Way』『
+ Ivresse Vague』
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:9114a1c42016830909d4@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜宙組『The London Way』『Ivresse Vag
+ ue』 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・東京宝塚劇場\n公演 2027-04-03〜
+ 2027-05-16\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
+ 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:854e83e32475e47eb53b@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）宙組『The London Way』『Ivresse Vague
+ 』 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・東京宝塚劇場\n公演 2027-04-03〜
+ 2027-05-16\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
+ 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）宙組『The London Way』『Ivresse Va
+ gue』 友の会 第1抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:b285ab45d0440f00deb8@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜宙組『The London Way』『Ivresse Vag
+ ue』 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・東京宝塚劇場\n公演 2027-04-03〜
+ 2027-05-16\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
+ 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:bba5d20df44c2efbbbb2@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜宙組『The London Way』『Ivresse Vag
+ ue』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・東京宝塚劇場\n公演 2027-04-03〜
+ 2027-05-16\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
+ 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:2ddc71b897c450dddc7e@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）宙組『The London Way』『Ivresse Vague
+ 』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・東京宝塚劇場\n公演 2027-04-03〜
+ 2027-05-16\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
+ 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）宙組『The London Way』『Ivresse Va
+ gue』 友の会 第2抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:65173f551efee7592a58@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜宙組『The London Way』『Ivresse Vag
+ ue』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・東京宝塚劇場\n公演 2027-04-03〜
+ 2027-05-16\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
+ 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:a9de683d81441762d4a7@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜宙組『The London Way』『Ivresse Vag
+ ue』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・東京宝塚劇場\n公演 2027-04-03〜
+ 2027-05-16\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
+ 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:88634c66a541f6fc93a0@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）宙組『The London Way』『Ivresse Vague
+ 』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・東京宝塚劇場\n公演 2027-04-03〜
+ 2027-05-16\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
+ 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）宙組『The London Way』『Ivresse Va
+ gue』 友の会 第3抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:7e6fd34113ce24d651a1@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜宙組『The London Way』『Ivresse Vag
+ ue』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・東京宝塚劇場\n公演 2027-04-03〜
+ 2027-05-16\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
+ 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:15e764f05397cab9ceaf@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+TRANSP:TRANSPARENT
+SUMMARY:一般前売 発売（予定）｜月組『天穹のアルテミス
+ 』『Belle Époque』
+DESCRIPTION:一般前売・東京宝塚劇場\n公演 2027-02-13〜2027-03-
+ 28\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※友
+ の会の公式スケジュール（PDF）からの予定です。時刻
+ は公式のお知らせが出たら載ります。\n\nすみれ手帖（
+ 非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売（予定）｜月組『天穹のアルテ
+ ミス』『Belle Époque』
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:91a843764a52f5b96905@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜月組『天穹のアルテミス』『B
+ elle Époque』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
+ 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:46a32314929effdce1a3@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）月組『天穹のアルテミス』『Bell
+ e Époque』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
+ 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）月組『天穹のアルテミス』『
+ Belle Époque』 友の会 第2抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:38a5fe218ccbc1f787a0@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜月組『天穹のアルテミス』『B
+ elle Époque』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
+ 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:0064ff400b2a224a20b9@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜月組『天穹のアルテミス』『B
+ elle Époque』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
+ 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:1f0babaddd01729c7a6e@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）月組『天穹のアルテミス』『Bell
+ e Époque』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
+ 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）月組『天穹のアルテミス』『
+ Belle Époque』 友の会 第3抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:b5a4905eac78bd3711e1@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜月組『天穹のアルテミス』『B
+ elle Époque』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
+ 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:ae51230a44a96f9e84c4@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+TRANSP:TRANSPARENT
+SUMMARY:一般前売 発売（予定）｜星組『I am Heathcliff』
+DESCRIPTION:一般前売・東京建物 Brillia HALL\n公演 2027-02-09〜2
+ 027-02-18\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
+ 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売（予定）｜星組『I am Heathcliff』
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cb606312192f6f80480b@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜星組『I am Heathcliff』 友の会 
+ 抽選
+DESCRIPTION:友の会 抽選・東京建物 Brillia HALL\n公演 2027-02-09
+ 〜2027-02-18\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pd
+ f\n※友の会の公式スケジュール（PDF）からの予定です
+ 。時刻は公式のお知らせが出たら載ります。\n\nすみれ
+ 手帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.ht
+ ml
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:26cf1a8f5603a9a3a860@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）星組『I am Heathcliff』 友の会 抽
+ 選
+DESCRIPTION:友の会 抽選・東京建物 Brillia HALL\n公演 2027-02-09
+ 〜2027-02-18\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pd
+ f\n※友の会の公式スケジュール（PDF）からの予定です
+ 。時刻は公式のお知らせが出たら載ります。\n\nすみれ
+ 手帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.ht
+ ml
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）星組『I am Heathcliff』 友の会 
+ 抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ac2a1db7b9ef799bbe7f@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜星組『I am Heathcliff』 友の会 
+ 抽選
+DESCRIPTION:友の会 抽選・東京建物 Brillia HALL\n公演 2027-02-09
+ 〜2027-02-18\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pd
+ f\n※友の会の公式スケジュール（PDF）からの予定です
+ 。時刻は公式のお知らせが出たら載ります。\n\nすみれ
+ 手帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.ht
+ ml
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:320d5dbe2cc7950a4390@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+TRANSP:TRANSPARENT
+SUMMARY:一般前売 発売（予定）｜星組『I am Heathcliff』
+DESCRIPTION:一般前売・梅田芸術劇場シアター･ドラマシテ
+ ィ\n公演 2027-02-25〜2027-03-06\n公式: https://kageki.hankyu.co.jp/f
+ riends/pdf/schedule.pdf\n※友の会の公式スケジュール（PDF）
+ からの予定です。時刻は公式のお知らせが出たら載り
+ ます。\n\nすみれ手帖（非公式）https://dengennavi.github.io/su
+ mire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売（予定）｜星組『I am Heathcliff』
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:7bd73362a470d3ae5a03@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜星組『I am Heathcliff』 友の会 
+ 抽選
+DESCRIPTION:友の会 抽選・梅田芸術劇場シアター･ドラマ
+ シティ\n公演 2027-02-25〜2027-03-06\n公式: https://kageki.hankyu.c
+ o.jp/friends/pdf/schedule.pdf\n※友の会の公式スケジュール（P
+ DF）からの予定です。時刻は公式のお知らせが出たら載
+ ります。\n\nすみれ手帖（非公式）https://dengennavi.github.io
+ /sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:f40befb809fed2f0e11b@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）星組『I am Heathcliff』 友の会 抽
+ 選
+DESCRIPTION:友の会 抽選・梅田芸術劇場シアター･ドラマ
+ シティ\n公演 2027-02-25〜2027-03-06\n公式: https://kageki.hankyu.c
+ o.jp/friends/pdf/schedule.pdf\n※友の会の公式スケジュール（P
+ DF）からの予定です。時刻は公式のお知らせが出たら載
+ ります。\n\nすみれ手帖（非公式）https://dengennavi.github.io
+ /sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）星組『I am Heathcliff』 友の会 
+ 抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fc1b6277700db8162815@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜星組『I am Heathcliff』 友の会 
+ 抽選
+DESCRIPTION:友の会 抽選・梅田芸術劇場シアター･ドラマ
+ シティ\n公演 2027-02-25〜2027-03-06\n公式: https://kageki.hankyu.c
+ o.jp/friends/pdf/schedule.pdf\n※友の会の公式スケジュール（P
+ DF）からの予定です。時刻は公式のお知らせが出たら載
+ ります。\n\nすみれ手帖（非公式）https://dengennavi.github.io
+ /sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:44dc9d731d888d6dc2c0@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+TRANSP:TRANSPARENT
+SUMMARY:一般前売 発売（予定）｜花組『にぎたつの海に月
+ 出づ』
+DESCRIPTION:一般前売・梅田芸術劇場シアター･ドラマシテ
+ ィ\n公演 2027-04-21〜2027-04-29\n公式: https://kageki.hankyu.co.jp/f
+ riends/pdf/schedule.pdf\n※友の会の公式スケジュール（PDF）
+ からの予定です。時刻は公式のお知らせが出たら載り
+ ます。\n\nすみれ手帖（非公式）https://dengennavi.github.io/su
+ mire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売（予定）｜花組『にぎたつの海
+ に月出づ』
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:691ca4793c086163ea98@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜花組『にぎたつの海に月出づ
+ 』 友の会 抽選
+DESCRIPTION:友の会 抽選・梅田芸術劇場シアター･ドラマ
+ シティ\n公演 2027-04-21〜2027-04-29\n公式: https://kageki.hankyu.c
+ o.jp/friends/pdf/schedule.pdf\n※友の会の公式スケジュール（P
+ DF）からの予定です。時刻は公式のお知らせが出たら載
+ ります。\n\nすみれ手帖（非公式）https://dengennavi.github.io
+ /sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:156849241128ab4424c8@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）花組『にぎたつの海に月出づ』 
+ 友の会 抽選
+DESCRIPTION:友の会 抽選・梅田芸術劇場シアター･ドラマ
+ シティ\n公演 2027-04-21〜2027-04-29\n公式: https://kageki.hankyu.c
+ o.jp/friends/pdf/schedule.pdf\n※友の会の公式スケジュール（P
+ DF）からの予定です。時刻は公式のお知らせが出たら載
+ ります。\n\nすみれ手帖（非公式）https://dengennavi.github.io
+ /sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）花組『にぎたつの海に月出づ
+ 』 友の会 抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fb6b970b2e4713ef3448@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜花組『にぎたつの海に月出づ
+ 』 友の会 抽選
+DESCRIPTION:友の会 抽選・梅田芸術劇場シアター･ドラマ
+ シティ\n公演 2027-04-21〜2027-04-29\n公式: https://kageki.hankyu.c
+ o.jp/friends/pdf/schedule.pdf\n※友の会の公式スケジュール（P
+ DF）からの予定です。時刻は公式のお知らせが出たら載
+ ります。\n\nすみれ手帖（非公式）https://dengennavi.github.io
+ /sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:6725649322225e875b89@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+TRANSP:TRANSPARENT
+SUMMARY:一般前売 発売（予定）｜星組『大奥』
+DESCRIPTION:一般前売・梅田芸術劇場メインホール\n公演 202
+ 7-02-27〜2027-03-07\n公式: https://kageki.hankyu.co.jp/friends/pdf/sche
+ dule.pdf\n※友の会の公式スケジュール（PDF）からの予定
+ です。時刻は公式のお知らせが出たら載ります。\n\nす
+ みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
+ dar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売（予定）｜星組『大奥』
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:171be8d282e4d20eda34@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜星組『大奥』 友の会 抽選
+DESCRIPTION:友の会 抽選・梅田芸術劇場メインホール\n公演
+  2027-02-27〜2027-03-07\n公式: https://kageki.hankyu.co.jp/friends/pdf/
+ schedule.pdf\n※友の会の公式スケジュール（PDF）からの予
+ 定です。時刻は公式のお知らせが出たら載ります。\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:6317da1395ad7a79f7a2@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）星組『大奥』 友の会 抽選
+DESCRIPTION:友の会 抽選・梅田芸術劇場メインホール\n公演
+  2027-02-27〜2027-03-07\n公式: https://kageki.hankyu.co.jp/friends/pdf/
+ schedule.pdf\n※友の会の公式スケジュール（PDF）からの予
+ 定です。時刻は公式のお知らせが出たら載ります。\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）星組『大奥』 友の会 抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:edd404da5748ab8c91cd@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜星組『大奥』 友の会 抽選
+DESCRIPTION:友の会 抽選・梅田芸術劇場メインホール\n公演
+  2027-02-27〜2027-03-07\n公式: https://kageki.hankyu.co.jp/friends/pdf/
+ schedule.pdf\n※友の会の公式スケジュール（PDF）からの予
+ 定です。時刻は公式のお知らせが出たら載ります。\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:268893dfa4240a9a6c1d@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+TRANSP:TRANSPARENT
+SUMMARY:一般前売 発売（予定）｜花組『Ave Mare!』－SEAから
+ の輝き－
+DESCRIPTION:一般前売・梅田芸術劇場メインホール\n公演 202
+ 7-04-24〜2027-04-29\n公式: https://kageki.hankyu.co.jp/friends/pdf/sche
+ dule.pdf\n※友の会の公式スケジュール（PDF）からの予定
+ です。時刻は公式のお知らせが出たら載ります。\n\nす
+ みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
+ dar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売（予定）｜花組『Ave Mare!』－SEA
+ からの輝き－
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6c71120bccac1dad3590@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜花組『Ave Mare!』－SEAからの輝
+ き－ 友の会 抽選
+DESCRIPTION:友の会 抽選・梅田芸術劇場メインホール\n公演
+  2027-04-24〜2027-04-29\n公式: https://kageki.hankyu.co.jp/friends/pdf/
+ schedule.pdf\n※友の会の公式スケジュール（PDF）からの予
+ 定です。時刻は公式のお知らせが出たら載ります。\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:91191717da6a0218d5bf@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）花組『Ave Mare!』－SEAからの輝き
+ － 友の会 抽選
+DESCRIPTION:友の会 抽選・梅田芸術劇場メインホール\n公演
+  2027-04-24〜2027-04-29\n公式: https://kageki.hankyu.co.jp/friends/pdf/
+ schedule.pdf\n※友の会の公式スケジュール（PDF）からの予
+ 定です。時刻は公式のお知らせが出たら載ります。\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）花組『Ave Mare!』－SEAからの輝
+ き－ 友の会 抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:41b041bc24d996b2e3b9@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270324
+DTEND;VALUE=DATE:20270325
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜花組『Ave Mare!』－SEAからの輝
+ き－ 友の会 抽選
+DESCRIPTION:友の会 抽選・梅田芸術劇場メインホール\n公演
+  2027-04-24〜2027-04-29\n公式: https://kageki.hankyu.co.jp/friends/pdf/
+ schedule.pdf\n※友の会の公式スケジュール（PDF）からの予
+ 定です。時刻は公式のお知らせが出たら載ります。\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+END:VCALENDAR

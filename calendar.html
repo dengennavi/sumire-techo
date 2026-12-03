@@ -29,6 +29,14 @@
 <h1>宝塚 チケット抽選・先行販売カレンダー</h1>
 <p class="muted small">公式のお知らせから自動で更新しています。<span id="updated"></span></p>
 
+<div class="card">
+<b>スマホのカレンダーに入れる</b>
+<p class="small muted" style="margin:4px 0 10px">一度登録すると、新しい日程も自動で増えます。申込締切の日は朝8時に通知が出るように設定しています（通知が出るかは、お使いのカレンダーアプリの設定によります）。</p>
+<a class="btn" href="webcal://dengennavi.github.io/sumire-techo/data/calendar.ics">iPhoneのカレンダーに登録</a>
+<p class="small muted" style="margin:10px 0 4px">Googleカレンダーは、パソコンで「他のカレンダーを追加」→「URLで追加」に、このURLを貼ってください。</p>
+<div style="display:flex;gap:6px;align-items:center"><input id="icsUrl" readonly value="https://dengennavi.github.io/sumire-techo/data/calendar.ics" style="flex:1;min-width:0;font-size:13px"><button class="btn ghost sm" id="icsCopy" type="button" style="white-space:nowrap">コピー</button></div>
+</div>
+
 <div id="list"><p class="muted">読み込み中…</p></div>
 
 <div class="card">
@@ -54,6 +62,11 @@
 <p class="muted small">本ページは個人が運営する非公式のまとめで、宝塚歌劇団・阪急電鉄とは関係ありません。申込の前に、必ずリンク先の公式ページで日時・条件をご確認ください。</p>
 </main>
 <script>
+document.getElementById('icsCopy').addEventListener('click', async (ev) => {
+  const v = document.getElementById('icsUrl');
+  try { await navigator.clipboard.writeText(v.value); } catch { v.select(); document.execCommand('copy'); }
+  ev.target.textContent = 'コピーしました';
+});
 (async () => {
   const list = document.getElementById('list');
   const W = '日月火水木金土';

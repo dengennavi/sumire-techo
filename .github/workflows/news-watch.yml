@@ -37,6 +37,7 @@ jobs:
             node scripts/watch-news.mjs || { fail=1; echo "::warning::確認・送信に失敗（次の回でやり直す）"; }
             node scripts/daily-deadline.mjs || { fail=1; echo "::warning::締切のお知らせに失敗"; }
             node scripts/friends-pdf.mjs || { fail=1; echo "::warning::友の会PDFの日程の取り込みに失敗"; }
+            node scripts/build-ics.mjs || { fail=1; echo "::warning::カレンダー登録用ファイルの更新に失敗"; }
             git add data/
             git diff --cached --quiet || (git commit -q -m "お知らせの既読を更新" && git push -q origin HEAD:main) || echo "::warning::既読の保存に失敗"
             [ $(( $(date +%s) + 20*60 )) -lt $end ] || break
