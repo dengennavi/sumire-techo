@@ -2,6 +2,7 @@ name: 見回りの見張り（止まったら知らせる）
 # 抽選お知らせの見回り（news-watch.yml）が止まっていたら起動し直し、止まっていた・失敗していたことを知らせる。
 # 知らせ方：issue「見回りの知らせ（すみれ手帖）」に @dengennavi 付きで書く ＋ この回を「失敗」で終える
 #  （定時実行の失敗は、ワークフローを作った人に GitHub から通知が届く。公式の説明より）
+# 起動：GitHub の定時実行は何時間も動かないことがあるので、GAS（gas/watchdog-kick.gs）から1時間ごとに起動する。下の schedule は予備
 # テスト：gh workflow run watchdog.yml -f test=true （知らせだけ出して起動し直しはしない）
 on:
   schedule:
