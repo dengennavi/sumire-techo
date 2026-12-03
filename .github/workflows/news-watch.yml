@@ -29,15 +29,18 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           end=$(( $(date +%s) + 330*60 ))
+          fail=0
           while :; do
             git pull -q --rebase origin main || true
-            node scripts/watch-news.mjs || echo "::warning::確認に失敗（次の回でやり直す）"
-            node scripts/daily-deadline.mjs || echo "::warning::締切のお知らせに失敗"
+            node scripts/watch-news.mjs || { fail=1; echo "::warning::確認・送信に失敗（次の回でやり直す）"; }
+            node scripts/daily-deadline.mjs || { fail=1; echo "::warning::締切のお知らせに失敗"; }
             git add data/
             git diff --cached --quiet || (git commit -q -m "お知らせの既読を更新" && git push -q origin HEAD:main) || echo "::warning::既読の保存に失敗"
             [ $(( $(date +%s) + 20*60 )) -lt $end ] || break
             sleep 1200
           done
+          # 1回でも失敗していたら、この回を「失敗」で終える（見張り役 watchdog.yml が見つけて知らせる）
+          [ "$fail" = 0 ]
       - name: 次の実行を起動
         if: always()
         env:

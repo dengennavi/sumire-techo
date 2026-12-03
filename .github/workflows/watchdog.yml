@@ -1,0 +1,60 @@
+name: 見回りの見張り（止まったら知らせる）
+# 抽選お知らせの見回り（news-watch.yml）が止まっていたら起動し直し、止まっていた・失敗していたことを知らせる。
+# 知らせ方：issue「見回りの知らせ（すみれ手帖）」に @dengennavi 付きで書く ＋ この回を「失敗」で終える
+#  （定時実行の失敗は、ワークフローを作った人に GitHub から通知が届く。公式の説明より）
+# テスト：gh workflow run watchdog.yml -f test=true （知らせだけ出して起動し直しはしない）
+on:
+  schedule:
+    - cron: '47 * * * *'
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'テストの知らせを出す'
+        type: boolean
+        default: false
+permissions:
+  actions: write
+  issues: write
+  contents: read
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: 見回りの状態を確かめる
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEST: ${{ inputs.test }}
+          TITLE: 見回りの知らせ（すみれ手帖）
+        run: |
+          if [ "$TEST" = "true" ]; then
+            res='{"restart":false,"problems":["テストです。この知らせが届いていれば、見回りが止まったときの知らせも届きます。"],"failedRunIds":[]}'
+          else
+            res=$(gh run list -w news-watch.yml -L 10 --json status,conclusion,createdAt,updatedAt,databaseId | node scripts/watchdog.mjs)
+          fi
+          echo "判断: $res"
+          if [ "$(echo "$res" | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>console.log(JSON.parse(d).restart))')" = "true" ]; then
+            gh workflow run news-watch.yml --ref main
+            echo "見回りを起動し直した"
+          fi
+          num=$(gh issue list --state open --limit 50 --json number,title -q ".[] | select(.title == \"$TITLE\") | .number" | head -1)
+          existing=""
+          [ -n "$num" ] && existing=$(gh issue view "$num" --json body,comments -q '.body, .comments[].body')
+          # 同じ失敗の回を何度も知らせない
+          msg=$(RES="$res" EXISTING="$existing" node -e '
+            const r = JSON.parse(process.env.RES); const ex = process.env.EXISTING || "";
+            const lines = r.problems.filter((p) => { const m = p.match(/番号 (\d+)/); return !m || !ex.includes("番号 " + m[1]); });
+            console.log(lines.map((l) => "- " + l).join("\n"));')
+          if [ -z "$msg" ]; then echo "知らせることはない"; exit 0; fi
+          body=$(printf '@dengennavi\n\n%s\n\n見回りの記録: %s/%s/actions/workflows/news-watch.yml\n（見張り役が自動で書いています）' "$msg" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY")
+          if [ -n "$num" ]; then gh issue comment "$num" --body "$body"; else gh issue create --title "$TITLE" --body "$body"; fi
+          echo "$msg"
+          # 定時実行の失敗は作った人に通知されるので、知らせたいときはこの回を失敗にする
+          exit 1
