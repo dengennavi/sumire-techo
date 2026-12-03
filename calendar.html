@@ -16,6 +16,7 @@
 .ev{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:6px 0;color:var(--ink);text-decoration:none}
 .ev .k{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px;background:var(--soft);color:var(--accent-ink)}
 .ev .k.end{background:#fde8e8;color:#a52a2a}
+.ev .k.plan{background:transparent;border:1px dashed var(--line);color:var(--muted);font-weight:400}
 @media (prefers-color-scheme:dark){.ev .k.end{background:#3a1f22;color:#f3a3a3}}
 .ev .t{font-weight:700}
 .ev .s{font-size:13px;color:var(--muted)}
@@ -44,8 +45,9 @@
 
 <h2>このカレンダーについて</h2>
 <ul class="small">
-<li>載せているのは、公式ニュースのページに書いてある日時だけです。</li>
-<li>宝塚友の会の<b>当落発表日・入金期限</b>は公式ニュースに載っていないため、ここには出ません。会員サービス（マイページ）の「チケット先行販売のお知らせ」でご確認ください。</li>
+<li>載せているのは、公式ニュースのページと、宝塚友の会の公式スケジュール（PDF・毎月更新）に書いてある日時だけです。</li>
+<li>公式ニュースがまだ出ていない回は、友の会の公式スケジュールから<b>「予定」</b>として載せています。時刻は書かれていないため、公式ニュースが出たら時刻つきの日程に置き換わります。</li>
+<li>宝塚友の会の<b>当落（結果照会）</b>は、友の会の公式スケジュールに載っている回だけ出します。<b>入金期限</b>は載っていないため、会員サービス（マイページ）の「チケット先行販売のお知らせ」でご確認ください。</li>
 <li>共通ID＋の「当落」は、公式ページの<b>照会期間の開始日時</b>です。</li>
 <li>「公式リセール開始」は、公式の記載（一般前売開始日の3日後から、ご観劇日の前日まで）から計算した日付です。</li>
 </ul>
@@ -62,6 +64,11 @@
   try {
     const r = await fetch('data/schedule.json', { cache: 'no-cache' });
     data = await r.json();
+    // 宝塚友の会の公式スケジュール（PDF）から取った、ニュースが出る前の回（「予定」）。読めなくてもカレンダーは出す
+    try {
+      const [pr, mod] = await Promise.all([fetch('data/friends-plan.json', { cache: 'no-cache' }), import('./scripts/friends-pdf-parse.mjs')]);
+      if (pr.ok) data.events = mod.mergePlanned(data.events, (await pr.json()).events ?? []);
+    } catch {}
   } catch {
     list.innerHTML = '<p class="muted">読み込めませんでした。時間をおいて開き直してください。</p>';
     return;
@@ -98,9 +105,9 @@
     }
     const time = r.at.length > 10 ? r.at.slice(11, 16) + (r.end ? 'まで' : '〜') : '';
     html += `<a class="ev" href="${r.resale ? 'watch.html' : esc(r.e.url)}" rel="nofollow">`
-      + `<span class="k${r.end ? ' end' : ''}">${r.k}</span><span class="s">${esc(time)}</span>`
+      + `<span class="k${r.end ? ' end' : ''}">${r.k}</span>${r.e.planned ? '<span class="k plan">予定</span>' : ''}<span class="s">${esc(time)}</span>`
       + `<div class="t"><span class="dot ${esc(r.e.troupe)}"></span>${esc(r.e.troupe)} ${esc(r.e.show ?? r.e.title)}</div>`
-      + `<div class="s">${esc(r.e.channel)}${r.e.venue ? '・' + esc(r.e.venue) : ''}</div></a>`;
+      + `<div class="s">${esc(r.e.channel)}${r.e.venue ? '・' + esc(r.e.venue) : ''}${r.e.planned ? '<br>友の会の公式スケジュール（PDF）より。時刻は公式のお知らせが出たら載ります' : ''}</div></a>`;
   }
   list.innerHTML = html;
 })();

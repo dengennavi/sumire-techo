@@ -1,0 +1,694 @@
+{
+ "updated": "2026-12-03T15:40:58.362Z",
+ "etag": "\"6b0e1c66-300a15\"",
+ "issued": "2026-12-01",
+ "source": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+ "events": [
+  {
+   "troupe": "月組",
+   "venue": "東京宝塚劇場",
+   "show": "『天穹のアルテミス』『Belle Époque』",
+   "run": {
+    "start": "2027-02-13",
+    "end": "2027-03-28"
+   },
+   "channel": "友の会 第1抽選",
+   "apply": {
+    "start": "2026-12-05",
+    "end": "2026-12-06"
+   },
+   "result": "2026-12-09",
+   "sale": null,
+   "id": "friends-pdf:東京宝塚劇場:月組:友の会 第1抽選:2026-12-05",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "月組",
+   "venue": "東京宝塚劇場",
+   "show": "『天穹のアルテミス』『Belle Époque』",
+   "run": {
+    "start": "2027-02-13",
+    "end": "2027-03-28"
+   },
+   "channel": "友の会 第2抽選",
+   "apply": {
+    "start": "2026-12-11",
+    "end": "2026-12-12"
+   },
+   "result": "2026-12-15",
+   "sale": null,
+   "id": "friends-pdf:東京宝塚劇場:月組:友の会 第2抽選:2026-12-11",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "月組",
+   "venue": "東京宝塚劇場",
+   "show": "『天穹のアルテミス』『Belle Époque』",
+   "run": {
+    "start": "2027-02-13",
+    "end": "2027-03-28"
+   },
+   "channel": "友の会 第3抽選",
+   "apply": {
+    "start": "2026-12-16",
+    "end": "2026-12-17"
+   },
+   "result": "2026-12-20",
+   "sale": null,
+   "id": "friends-pdf:東京宝塚劇場:月組:友の会 第3抽選:2026-12-16",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "月組",
+   "venue": "東京宝塚劇場",
+   "show": "『天穹のアルテミス』『Belle Époque』",
+   "run": {
+    "start": "2027-02-13",
+    "end": "2027-03-28"
+   },
+   "channel": "一般前売",
+   "apply": null,
+   "result": null,
+   "sale": "2027-01-17",
+   "id": "friends-pdf:東京宝塚劇場:月組:一般前売:2027-01-17",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "宙組",
+   "venue": "東京宝塚劇場",
+   "show": "『The London Way』『Ivresse Vague』",
+   "run": {
+    "start": "2027-04-03",
+    "end": "2027-05-16"
+   },
+   "channel": "友の会 第1抽選",
+   "apply": {
+    "start": "2027-01-23",
+    "end": "2027-01-24"
+   },
+   "result": "2027-01-27",
+   "sale": null,
+   "id": "friends-pdf:東京宝塚劇場:宙組:友の会 第1抽選:2027-01-23",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "宙組",
+   "venue": "東京宝塚劇場",
+   "show": "『The London Way』『Ivresse Vague』",
+   "run": {
+    "start": "2027-04-03",
+    "end": "2027-05-16"
+   },
+   "channel": "友の会 第2抽選",
+   "apply": {
+    "start": "2027-01-29",
+    "end": "2027-01-30"
+   },
+   "result": "2027-02-02",
+   "sale": null,
+   "id": "friends-pdf:東京宝塚劇場:宙組:友の会 第2抽選:2027-01-29",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "宙組",
+   "venue": "東京宝塚劇場",
+   "show": "『The London Way』『Ivresse Vague』",
+   "run": {
+    "start": "2027-04-03",
+    "end": "2027-05-16"
+   },
+   "channel": "友の会 第3抽選",
+   "apply": {
+    "start": "2027-02-03",
+    "end": "2027-02-04"
+   },
+   "result": "2027-02-07",
+   "sale": null,
+   "id": "friends-pdf:東京宝塚劇場:宙組:友の会 第3抽選:2027-02-03",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "宙組",
+   "venue": "東京宝塚劇場",
+   "show": "『The London Way』『Ivresse Vague』",
+   "run": {
+    "start": "2027-04-03",
+    "end": "2027-05-16"
+   },
+   "channel": "一般前売",
+   "apply": null,
+   "result": null,
+   "sale": "2027-03-07",
+   "id": "friends-pdf:東京宝塚劇場:宙組:一般前売:2027-03-07",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "星組",
+   "venue": "東京国際フォーラム",
+   "show": "『大奥』",
+   "run": {
+    "start": "2027-02-07",
+    "end": "2027-02-19"
+   },
+   "channel": "友の会 第1抽選",
+   "apply": {
+    "start": "2026-11-28",
+    "end": "2026-11-29"
+   },
+   "result": "2026-12-02",
+   "sale": null,
+   "id": "friends-pdf:東京国際フォーラム:星組:友の会 第1抽選:2026-11-28",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "星組",
+   "venue": "東京国際フォーラム",
+   "show": "『大奥』",
+   "run": {
+    "start": "2027-02-07",
+    "end": "2027-02-19"
+   },
+   "channel": "友の会 第2抽選",
+   "apply": {
+    "start": "2026-12-04",
+    "end": "2026-12-05"
+   },
+   "result": "2026-12-08",
+   "sale": null,
+   "id": "friends-pdf:東京国際フォーラム:星組:友の会 第2抽選:2026-12-04",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "星組",
+   "venue": "東京国際フォーラム",
+   "show": "『大奥』",
+   "run": {
+    "start": "2027-02-07",
+    "end": "2027-02-19"
+   },
+   "channel": "一般前売",
+   "apply": null,
+   "result": null,
+   "sale": "2026-12-13",
+   "id": "friends-pdf:東京国際フォーラム:星組:一般前売:2026-12-13",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "花組",
+   "venue": "Kanadevia Hall",
+   "show": "『Ave Mare!』－SEAからの輝き－",
+   "run": {
+    "start": "2027-04-11",
+    "end": "2027-04-17"
+   },
+   "channel": "友の会 第1抽選",
+   "apply": {
+    "start": "2027-02-13",
+    "end": "2027-02-14"
+   },
+   "result": "2027-02-17",
+   "sale": null,
+   "id": "friends-pdf:Kanadevia Hall:花組:友の会 第1抽選:2027-02-13",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "花組",
+   "venue": "Kanadevia Hall",
+   "show": "『Ave Mare!』－SEAからの輝き－",
+   "run": {
+    "start": "2027-04-11",
+    "end": "2027-04-17"
+   },
+   "channel": "友の会 第2抽選",
+   "apply": {
+    "start": "2027-02-19",
+    "end": "2027-02-20"
+   },
+   "result": "2027-02-23",
+   "sale": null,
+   "id": "friends-pdf:Kanadevia Hall:花組:友の会 第2抽選:2027-02-19",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "花組",
+   "venue": "Kanadevia Hall",
+   "show": "『Ave Mare!』－SEAからの輝き－",
+   "run": {
+    "start": "2027-04-11",
+    "end": "2027-04-17"
+   },
+   "channel": "一般前売",
+   "apply": null,
+   "result": null,
+   "sale": "2027-03-14",
+   "id": "friends-pdf:Kanadevia Hall:花組:一般前売:2027-03-14",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "星組",
+   "venue": "梅田芸術劇場メインホール",
+   "show": "『大奥』",
+   "run": {
+    "start": "2027-02-27",
+    "end": "2027-03-07"
+   },
+   "channel": "友の会 抽選",
+   "apply": {
+    "start": "2027-01-09",
+    "end": "2027-01-10"
+   },
+   "result": "2027-01-13",
+   "sale": null,
+   "id": "friends-pdf:梅田芸術劇場メインホール:星組:友の会 抽選:2027-01-09",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "星組",
+   "venue": "梅田芸術劇場メインホール",
+   "show": "『大奥』",
+   "run": {
+    "start": "2027-02-27",
+    "end": "2027-03-07"
+   },
+   "channel": "一般前売",
+   "apply": null,
+   "result": null,
+   "sale": "2027-01-23",
+   "id": "friends-pdf:梅田芸術劇場メインホール:星組:一般前売:2027-01-23",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "花組",
+   "venue": "梅田芸術劇場メインホール",
+   "show": "『Ave Mare!』－SEAからの輝き－",
+   "run": {
+    "start": "2027-04-24",
+    "end": "2027-04-29"
+   },
+   "channel": "友の会 抽選",
+   "apply": {
+    "start": "2027-03-20",
+    "end": "2027-03-21"
+   },
+   "result": "2027-03-24",
+   "sale": null,
+   "id": "friends-pdf:梅田芸術劇場メインホール:花組:友の会 抽選:2027-03-20",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "花組",
+   "venue": "梅田芸術劇場メインホール",
+   "show": "『Ave Mare!』－SEAからの輝き－",
+   "run": {
+    "start": "2027-04-24",
+    "end": "2027-04-29"
+   },
+   "channel": "一般前売",
+   "apply": null,
+   "result": null,
+   "sale": "2027-04-03",
+   "id": "friends-pdf:梅田芸術劇場メインホール:花組:一般前売:2027-04-03",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "星組",
+   "venue": "梅田芸術劇場シアター･ドラマシティ",
+   "show": "『I am Heathcliff』",
+   "run": {
+    "start": "2027-02-25",
+    "end": "2027-03-06"
+   },
+   "channel": "友の会 抽選",
+   "apply": {
+    "start": "2026-12-12",
+    "end": "2026-12-13"
+   },
+   "result": "2026-12-16",
+   "sale": null,
+   "id": "friends-pdf:梅田芸術劇場シアター･ドラマシティ:星組:友の会 抽選:2026-12-12",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "星組",
+   "venue": "梅田芸術劇場シアター･ドラマシティ",
+   "show": "『I am Heathcliff』",
+   "run": {
+    "start": "2027-02-25",
+    "end": "2027-03-06"
+   },
+   "channel": "一般前売",
+   "apply": null,
+   "result": null,
+   "sale": "2026-12-26",
+   "id": "friends-pdf:梅田芸術劇場シアター･ドラマシティ:星組:一般前売:2026-12-26",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "花組",
+   "venue": "梅田芸術劇場シアター･ドラマシティ",
+   "show": "『にぎたつの海に月出づ』",
+   "run": {
+    "start": "2027-04-21",
+    "end": "2027-04-29"
+   },
+   "channel": "友の会 抽選",
+   "apply": {
+    "start": "2027-03-06",
+    "end": "2027-03-07"
+   },
+   "result": "2027-03-10",
+   "sale": null,
+   "id": "friends-pdf:梅田芸術劇場シアター･ドラマシティ:花組:友の会 抽選:2027-03-06",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "花組",
+   "venue": "梅田芸術劇場シアター･ドラマシティ",
+   "show": "『にぎたつの海に月出づ』",
+   "run": {
+    "start": "2027-04-21",
+    "end": "2027-04-29"
+   },
+   "channel": "一般前売",
+   "apply": null,
+   "result": null,
+   "sale": "2027-03-27",
+   "id": "friends-pdf:梅田芸術劇場シアター･ドラマシティ:花組:一般前売:2027-03-27",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "雪組",
+   "venue": "宝塚大劇場",
+   "show": "『陽炎のごとく』－長州青春譜－『Buena Vista!!』",
+   "run": {
+    "start": "2027-03-20",
+    "end": "2027-05-02"
+   },
+   "channel": "友の会 第1抽選",
+   "apply": {
+    "start": "2027-01-16",
+    "end": "2027-01-17"
+   },
+   "result": "2027-01-20",
+   "sale": null,
+   "id": "friends-pdf:宝塚大劇場:雪組:友の会 第1抽選:2027-01-16",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "雪組",
+   "venue": "宝塚大劇場",
+   "show": "『陽炎のごとく』－長州青春譜－『Buena Vista!!』",
+   "run": {
+    "start": "2027-03-20",
+    "end": "2027-05-02"
+   },
+   "channel": "友の会 第2抽選",
+   "apply": {
+    "start": "2027-01-22",
+    "end": "2027-01-23"
+   },
+   "result": "2027-01-26",
+   "sale": null,
+   "id": "friends-pdf:宝塚大劇場:雪組:友の会 第2抽選:2027-01-22",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "雪組",
+   "venue": "宝塚大劇場",
+   "show": "『陽炎のごとく』－長州青春譜－『Buena Vista!!』",
+   "run": {
+    "start": "2027-03-20",
+    "end": "2027-05-02"
+   },
+   "channel": "友の会 第3抽選",
+   "apply": {
+    "start": "2027-01-27",
+    "end": "2027-01-28"
+   },
+   "result": "2027-01-31",
+   "sale": null,
+   "id": "friends-pdf:宝塚大劇場:雪組:友の会 第3抽選:2027-01-27",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "雪組",
+   "venue": "宝塚大劇場",
+   "show": "『陽炎のごとく』－長州青春譜－『Buena Vista!!』",
+   "run": {
+    "start": "2027-03-20",
+    "end": "2027-05-02"
+   },
+   "channel": "一般前売",
+   "apply": null,
+   "result": null,
+   "sale": "2027-02-27",
+   "id": "friends-pdf:宝塚大劇場:雪組:一般前売:2027-02-27",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "星組",
+   "venue": "宝塚大劇場",
+   "show": "『あぶない刑事』『PURE LOVE!!』－清らかなる愛の軌跡－",
+   "run": {
+    "start": "2027-05-08",
+    "end": "2027-06-20"
+   },
+   "channel": "友の会 第1抽選",
+   "apply": {
+    "start": "2027-02-27",
+    "end": "2027-02-28"
+   },
+   "result": "2027-03-03",
+   "sale": null,
+   "id": "friends-pdf:宝塚大劇場:星組:友の会 第1抽選:2027-02-27",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "星組",
+   "venue": "宝塚大劇場",
+   "show": "『あぶない刑事』『PURE LOVE!!』－清らかなる愛の軌跡－",
+   "run": {
+    "start": "2027-05-08",
+    "end": "2027-06-20"
+   },
+   "channel": "友の会 第2抽選",
+   "apply": {
+    "start": "2027-03-05",
+    "end": "2027-03-06"
+   },
+   "result": "2027-03-09",
+   "sale": null,
+   "id": "friends-pdf:宝塚大劇場:星組:友の会 第2抽選:2027-03-05",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "星組",
+   "venue": "宝塚大劇場",
+   "show": "『あぶない刑事』『PURE LOVE!!』－清らかなる愛の軌跡－",
+   "run": {
+    "start": "2027-05-08",
+    "end": "2027-06-20"
+   },
+   "channel": "友の会 第3抽選",
+   "apply": {
+    "start": "2027-03-10",
+    "end": "2027-03-11"
+   },
+   "result": "2027-03-14",
+   "sale": null,
+   "id": "friends-pdf:宝塚大劇場:星組:友の会 第3抽選:2027-03-10",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "星組",
+   "venue": "宝塚大劇場",
+   "show": "『あぶない刑事』『PURE LOVE!!』－清らかなる愛の軌跡－",
+   "run": {
+    "start": "2027-05-08",
+    "end": "2027-06-20"
+   },
+   "channel": "一般前売",
+   "apply": null,
+   "result": null,
+   "sale": "2027-04-10",
+   "id": "friends-pdf:宝塚大劇場:星組:一般前売:2027-04-10",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "月組",
+   "venue": "宝塚ホテル",
+   "show": "『トークスペシャル in 宝塚』月組",
+   "run": {
+    "start": "2027-01-12",
+    "end": "2027-01-12"
+   },
+   "channel": "友の会 抽選",
+   "apply": {
+    "start": "2026-12-12",
+    "end": "2026-12-13"
+   },
+   "result": "2026-12-16",
+   "sale": null,
+   "id": "friends-pdf:宝塚ホテル:月組:友の会 抽選:2026-12-12",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "宙組",
+   "venue": "宝塚ホテル",
+   "show": "『トークスペシャル in 宝塚』宙組",
+   "run": {
+    "start": "2027-02-09",
+    "end": "2027-02-09"
+   },
+   "channel": "友の会 抽選",
+   "apply": {
+    "start": "2027-01-02",
+    "end": "2027-01-03"
+   },
+   "result": "2027-01-06",
+   "sale": null,
+   "id": "friends-pdf:宝塚ホテル:宙組:友の会 抽選:2027-01-02",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "宝塚音楽学校",
+   "venue": "宝塚バウホール",
+   "show": "『宝塚音楽学校 第113期生 文化祭』",
+   "run": {
+    "start": "2027-02-19",
+    "end": "2027-02-21"
+   },
+   "channel": "友の会 抽選",
+   "apply": {
+    "start": "2027-01-09",
+    "end": "2027-01-10"
+   },
+   "result": "2027-01-13",
+   "sale": null,
+   "id": "friends-pdf:宝塚バウホール:宝塚音楽学校:友の会 抽選:2027-01-09",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "星組",
+   "venue": "東京建物 Brillia HALL",
+   "show": "『I am Heathcliff』",
+   "run": {
+    "start": "2027-02-09",
+    "end": "2027-02-18"
+   },
+   "channel": "友の会 抽選",
+   "apply": {
+    "start": "2026-12-19",
+    "end": "2026-12-20"
+   },
+   "result": "2026-12-23",
+   "sale": null,
+   "id": "friends-pdf:東京建物 Brillia HALL:星組:友の会 抽選:2026-12-19",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "星組",
+   "venue": "東京建物 Brillia HALL",
+   "show": "『I am Heathcliff』",
+   "run": {
+    "start": "2027-02-09",
+    "end": "2027-02-18"
+   },
+   "channel": "一般前売",
+   "apply": null,
+   "result": null,
+   "sale": "2027-01-03",
+   "id": "friends-pdf:東京建物 Brillia HALL:星組:一般前売:2027-01-03",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "花組",
+   "venue": "日本青年館ホール",
+   "show": "『にぎたつの海に月出づ』",
+   "run": {
+    "start": "2027-04-05",
+    "end": "2027-04-14"
+   },
+   "channel": "友の会 抽選",
+   "apply": {
+    "start": "2027-02-06",
+    "end": "2027-02-07"
+   },
+   "result": "2027-02-10",
+   "sale": null,
+   "id": "friends-pdf:日本青年館ホール:花組:友の会 抽選:2027-02-06",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "花組",
+   "venue": "日本青年館ホール",
+   "show": "『にぎたつの海に月出づ』",
+   "run": {
+    "start": "2027-04-05",
+    "end": "2027-04-14"
+   },
+   "channel": "一般前売",
+   "apply": null,
+   "result": null,
+   "sale": "2027-02-28",
+   "id": "friends-pdf:日本青年館ホール:花組:一般前売:2027-02-28",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  },
+  {
+   "troupe": "花組",
+   "venue": "日経ホール",
+   "show": "『ステージトーク in 東京』花組",
+   "run": {
+    "start": "2027-01-21",
+    "end": "2027-01-21"
+   },
+   "channel": "友の会 抽選",
+   "apply": {
+    "start": "2026-12-19",
+    "end": "2026-12-20"
+   },
+   "result": "2026-12-23",
+   "sale": null,
+   "id": "friends-pdf:日経ホール:花組:友の会 抽選:2026-12-19",
+   "url": "https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf",
+   "planned": true
+  }
+ ]
+}

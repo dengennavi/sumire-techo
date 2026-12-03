@@ -1,1 +1,1 @@
-{"name":"sumire-techo","private":true,"type":"module","scripts":{"test":"node --test test/*.test.mjs"}}
+{"name":"sumire-techo","private":true,"type":"module","scripts":{"test":"node --test test/*.test.mjs"},"dependencies":{"pdfjs-dist":"^6.5.438"}}
