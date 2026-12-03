@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宝塚 チケット抽選・先行販売カレンダー（申込開始・締切・当落）｜すみれ手帖</title>
+<meta name="description" content="宝塚友の会の抽選、宝塚歌劇共通ID＋の先行販売、一般前売の申込開始・締切・当落発表を日付順にまとめたカレンダー。公式のお知らせから自動で更新します。">
+<meta name="theme-color" content="#7b4fc9">
+<link rel="canonical" href="https://dengennavi.github.io/sumire-techo/calendar.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:title" content="宝塚 チケット抽選・先行販売カレンダー">
+<meta property="og:description" content="友の会・共通ID＋・一般前売の申込開始・締切・当落を日付順に。">
+<meta property="og:image" content="https://dengennavi.github.io/sumire-techo/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<style>
+.day{margin:18px 0 6px;font-weight:700;display:flex;gap:8px;align-items:baseline}
+.day .rel{font-size:13px;font-weight:700;color:var(--accent-ink);background:var(--soft);border-radius:999px;padding:1px 8px}
+.ev{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:6px 0;color:var(--ink);text-decoration:none}
+.ev .k{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px;background:var(--soft);color:var(--accent-ink)}
+.ev .k.end{background:#fde8e8;color:#a52a2a}
+@media (prefers-color-scheme:dark){.ev .k.end{background:#3a1f22;color:#f3a3a3}}
+.ev .t{font-weight:700}
+.ev .s{font-size:13px;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px;background:var(--muted)}
+.dot.花組{background:#d6478a}.dot.月組{background:#f2c500}.dot.雪組{background:#2a9a66}.dot.星組{background:#2f6fd6}.dot.宙組{background:#7b4fc9}
+</style>
+</head>
+<body style="padding-bottom:24px"><main>
+<p><a href="./">← すみれ手帖（試算ツール）</a></p>
+<h1>宝塚 チケット抽選・先行販売カレンダー</h1>
+<p class="muted small">公式のお知らせから自動で更新しています。<span id="updated"></span></p>
+
+<div id="list"><p class="muted">読み込み中…</p></div>
+
+<div class="card">
+<b>締切の日の朝、LINEでお知らせします</b>
+<p class="small muted" style="margin:4px 0 10px">申込締切の日の朝8時ごろに1通だけ。抽選・先行販売のお知らせが公式に出たときも、いちばんに知らせます（無料・ブロックでいつでも停止）。</p>
+<a class="btn" href="https://line.me/R/ti/p/@454lqgkx">LINEで友だち追加</a>
+</div>
+
+<h2>このカレンダーについて</h2>
+<ul class="small">
+<li>載せているのは、公式ニュースのページに書いてある日時だけです。</li>
+<li>宝塚友の会の<b>当落発表日・入金期限</b>は公式ニュースに載っていないため、ここには出ません。会員サービス（マイページ）の「チケット先行販売のお知らせ」でご確認ください。</li>
+<li>共通ID＋の「当落」は、公式ページの<b>照会期間の開始日時</b>です。</li>
+</ul>
+<p class="muted small">本ページは個人が運営する非公式のまとめで、宝塚歌劇団・阪急電鉄とは関係ありません。申込の前に、必ずリンク先の公式ページで日時・条件をご確認ください。</p>
+</main>
+<script>
+(async () => {
+  const list = document.getElementById('list');
+  const W = '日月火水木金土';
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const jst = (d) => new Date(d.getTime() + 9 * 3600e3).toISOString().slice(0, 10);
+  const today = jst(new Date());
+  let data;
+  try {
+    const r = await fetch('data/schedule.json', { cache: 'no-cache' });
+    data = await r.json();
+  } catch {
+    list.innerHTML = '<p class="muted">読み込めませんでした。時間をおいて開き直してください。</p>';
+    return;
+  }
+  if (data.updated) {
+    const u = new Date(data.updated);
+    document.getElementById('updated').textContent = `最終確認：${u.getMonth() + 1}/${u.getDate()} ${String(u.getHours()).padStart(2, '0')}:${String(u.getMinutes()).padStart(2, '0')}`;
+  }
+  // 1つのお知らせから「申込開始・申込締切・当落・発売」の行を作る
+  const rows = [];
+  for (const e of data.events) {
+    if (e.apply?.start) rows.push({ at: e.apply.start, k: '申込開始', e });
+    if (e.apply?.end) rows.push({ at: e.apply.end, k: '申込締切', e, end: true });
+    if (e.result) rows.push({ at: e.result, k: '当落発表', e });
+    if (e.sale) rows.push({ at: e.sale, k: '一般前売 発売', e });
+  }
+  const upcoming = rows.filter((r) => r.at.slice(0, 10) >= today).sort((a, b) => (a.at < b.at ? -1 : 1));
+  if (!upcoming.length) {
+    list.innerHTML = '<p class="muted">これからの予定は、今のところありません。公式のお知らせが出たら自動で追加されます。</p>';
+    return;
+  }
+  const diff = (d) => Math.round((Date.parse(d + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 864e5);
+  let html = '', cur = '';
+  for (const r of upcoming) {
+    const d = r.at.slice(0, 10);
+    if (d !== cur) {
+      cur = d;
+      const x = new Date(d + 'T00:00:00Z');
+      const n = diff(d);
+      const rel = n === 0 ? '今日' : n === 1 ? '明日' : `${n}日後`;
+      html += `<div class="day">${x.getUTCMonth() + 1}月${x.getUTCDate()}日（${W[x.getUTCDay()]}）<span class="rel">${rel}</span></div>`;
+    }
+    const time = r.at.length > 10 ? r.at.slice(11, 16) + (r.end ? 'まで' : '〜') : '';
+    html += `<a class="ev" href="${esc(r.e.url)}" rel="nofollow">`
+      + `<span class="k${r.end ? ' end' : ''}">${r.k}</span><span class="s">${esc(time)}</span>`
+      + `<div class="t"><span class="dot ${esc(r.e.troupe)}"></span>${esc(r.e.troupe)} ${esc(r.e.show ?? r.e.title)}</div>`
+      + `<div class="s">${esc(r.e.channel)}${r.e.venue ? '・' + esc(r.e.venue) : ''}</div></a>`;
+  }
+  list.innerHTML = html;
+})();
+</script>
+</body></html>

@@ -6,8 +6,12 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { NEWS_URL, parseNews, isTicketNews, buildMessage } from './news-parse.mjs';
+import { channelOf, parseSchedule, upsert } from './schedule-parse.mjs';
+import { getToken, broadcast } from './line-api.mjs';
 
 const STATE = new URL('../data/news-seen.json', import.meta.url);
+const SCHEDULE = new URL('../data/schedule.json', import.meta.url);
+const UA = { 'User-Agent': 'sumire-techo-news-watch (+https://dengennavi.github.io/sumire-techo/)' };
 const args = new Set(process.argv.slice(2));
 const seed = args.has('--seed');
 const dryRun = args.has('--dry-run');
@@ -24,32 +28,7 @@ async function saveSeen(ids, prev) {
   await writeFile(STATE, JSON.stringify({ updated: new Date().toISOString(), seen: sorted }, null, 1) + '\n');
 }
 
-// 鍵：LINE_CHANNEL_ID と LINE_CHANNEL_SECRET から15分だけ使える鍵をその都度作る（長期トークンがあればそれを使う）
-let token = process.env.LINE_CHANNEL_ACCESS_TOKEN;
-async function getToken() {
-  if (token) return token;
-  const { LINE_CHANNEL_ID: id, LINE_CHANNEL_SECRET: secret } = process.env;
-  if (!id || !secret) return null;
-  const res = await fetch('https://api.line.me/oauth2/v3/token', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ grant_type: 'client_credentials', client_id: id, client_secret: secret }),
-  });
-  if (!res.ok) throw new Error(`LINE token ${res.status}: ${await res.text()}`);
-  return (token = (await res.json()).access_token);
-}
-
-async function line(path, init = {}) {
-  const res = await fetch('https://api.line.me' + path, {
-    ...init,
-    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', ...init.headers },
-  });
-  const text = await res.text();
-  if (!res.ok) throw new Error(`LINE ${path} ${res.status}: ${text}`);
-  return text ? JSON.parse(text) : {};
-}
-
-const res = await fetch(NEWS_URL, { headers: { 'User-Agent': 'sumire-techo-news-watch (+https://dengennavi.github.io/sumire-techo/)' } });
+const res = await fetch(NEWS_URL, { headers: UA });
 if (!res.ok) throw new Error(`news ${res.status}`);
 const all = parseNews(await res.text());
 if (all.length < 10) throw new Error(`お知らせが${all.length}件しか取れない。公式ページの作りが変わった可能性`);
@@ -58,6 +37,8 @@ const state = await loadSeen();
 const seen = new Set(state?.seen ?? []);
 const fresh = all.filter((it) => !seen.has(it.id) && isTicketNews(it));
 console.log(`取得${all.length}件 / 新しいチケットのお知らせ${fresh.length}件`);
+
+await updateSchedule(all);
 
 if (seed || !state) {
   await saveSeen(all.map((it) => it.id));
@@ -74,12 +55,8 @@ if (fresh.length) {
     console.log('LINEの鍵が未登録なので送らない');
     process.exit(0);
   }
-  const quota = await line('/v2/bot/message/quota');
-  const used = await line('/v2/bot/message/quota/consumption');
-  console.log(`今月の通数: ${used.totalUsage} / ${quota.value ?? '無制限'}`);
   try {
-    await line('/v2/bot/message/broadcast', { method: 'POST', body: JSON.stringify({ messages: [{ type: 'text', text }] }) });
-    console.log('LINEに送信した');
+    await broadcast(text);
   } catch (e) {
     // 上限超えなどで送れなくても、同じお知らせを毎時送り直さないよう既読にする
     console.error('送信できなかった: ' + e.message);
@@ -88,3 +65,27 @@ if (fresh.length) {
 }
 
 if (!dryRun) await saveSeen([...seen, ...all.map((it) => it.id)], state.seen);
+
+// 公演カレンダー：チケットのお知らせのうち、まだ日程を取っていないページを取りに行って data/schedule.json に入れる
+// （LINEで送るかどうかとは別。送れなかった回でもカレンダーは育つ）
+async function updateSchedule(items) {
+  let sch;
+  try { sch = JSON.parse(await readFile(SCHEDULE, 'utf8')); } catch { sch = { events: [], skipped: [] }; }
+  const known = new Set([...sch.events.map((e) => e.id), ...(sch.skipped ?? [])]);
+  const todo = items.filter((it) => isTicketNews(it) && !known.has(it.id));
+  let changed = false;
+  for (const it of todo) {
+    if (!channelOf(it.title)) { sch.skipped = [...new Set([...(sch.skipped ?? []), it.id])].sort(); changed = true; continue; }
+    const r = await fetch(it.url, { headers: UA });
+    if (!r.ok) { console.error(`日程ページ ${it.id} ${r.status}（次の回でやり直す）`); continue; }
+    const ev = parseSchedule(it, await r.text());
+    console.log(`日程: ${it.id} ${ev.channel} 申込${ev.apply?.start ?? ''}〜${ev.apply?.end ?? ''} 当落${ev.result ?? '-'} 発売${ev.sale ?? '-'}${ev.missing.length ? ' 取れず:' + ev.missing.join(',') : ''}`);
+    sch = upsert(sch, ev);
+    changed = true;
+    await new Promise((ok) => setTimeout(ok, 1000)); // 公式サイトに負担をかけない
+  }
+  if (changed && !dryRun) {
+    await mkdir(dirname(SCHEDULE.pathname), { recursive: true });
+    await writeFile(SCHEDULE, JSON.stringify({ updated: new Date().toISOString(), events: sch.events, skipped: sch.skipped ?? [] }, null, 1) + '\n');
+  }
+}
