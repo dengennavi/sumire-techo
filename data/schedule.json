@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T07:00:53.912Z",
+ "updated": "2026-12-04T08:04:07.262Z",
  "events": [
   {
    "id": "/news/20260818_003.html",
@@ -163,6 +163,24 @@
    "run": {
     "start": "2027-02-13",
     "end": "2027-03-28"
+   },
+   "missing": []
+  },
+  {
+   "id": "/news/20261204_001.html",
+   "url": "https://kageki.hankyu.co.jp/news/20261204_001.html",
+   "newsDate": "2026-12-04",
+   "title": "＜一般前売＞雪組 宝塚バウホール公演『Snowing!!』",
+   "troupe": "雪組",
+   "venue": "宝塚バウホール",
+   "show": "『Snowing!!』",
+   "channel": "一般前売",
+   "apply": null,
+   "result": null,
+   "sale": "2026-12-05",
+   "run": {
+    "start": "2027-01-05",
+    "end": "2027-01-21"
    },
    "missing": []
   }

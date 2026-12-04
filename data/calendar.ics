@@ -241,6 +241,24 @@ DESCRIPTION:友の会 第1抽選・東京宝塚劇場\n公演 2027-02-13〜
 URL:https://kageki.hankyu.co.jp/news/20261202_004.html
 END:VEVENT
 BEGIN:VEVENT
+UID:1120c110fff84230a798@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+TRANSP:TRANSPARENT
+SUMMARY:一般前売 発売｜雪組『Snowing!!』
+DESCRIPTION:一般前売・宝塚バウホール\n公演 2027-01-05〜2027-
+ 01-21\n公式: https://kageki.hankyu.co.jp/news/20261204_001.html\n\nす
+ みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
+ dar.html
+URL:https://kageki.hankyu.co.jp/news/20261204_001.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売｜雪組『Snowing!!』
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:fddba00d566b9c934e0c@sumire-techo
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20270314
