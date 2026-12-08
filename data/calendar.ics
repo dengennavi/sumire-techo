@@ -227,6 +227,83 @@ TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:b4ff1a7f7a68aa66182a@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261222T010000Z
+DTEND:20261222T013000Z
+SUMMARY:申込開始 10:00〜｜月組『天穹のアルテミス』『Bell
+ e Époque』 共通ID＋ 先行
+DESCRIPTION:共通ID＋ 先行・東京宝塚劇場\n公演 2027-02-13〜20
+ 27-03-28\n公式: https://kageki.hankyu.co.jp/news/20261208_004.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261208_004.html
+END:VEVENT
+BEGIN:VEVENT
+UID:7f07b89ea0d89e9a9a2e@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261223T140000Z
+DTEND:20261223T143000Z
+SUMMARY:【締切 23:00まで】月組『天穹のアルテミス』『Bell
+ e Époque』 共通ID＋ 先行
+DESCRIPTION:共通ID＋ 先行・東京宝塚劇場\n公演 2027-02-13〜20
+ 27-03-28\n公式: https://kageki.hankyu.co.jp/news/20261208_004.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261208_004.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】月組『天穹のアルテミス』『
+ Belle Époque』 共通ID＋ 先行
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:b9f786ba95ab78fcb630@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261226T010000Z
+DTEND:20261226T013000Z
+SUMMARY:当落発表｜月組『天穹のアルテミス』『Belle Époque
+ 』 共通ID＋ 先行
+DESCRIPTION:共通ID＋ 先行・東京宝塚劇場\n公演 2027-02-13〜20
+ 27-03-28\n公式: https://kageki.hankyu.co.jp/news/20261208_004.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261208_004.html
+END:VEVENT
+BEGIN:VEVENT
+UID:e855fbeea5c53812d55d@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261209T010000Z
+DTEND:20261209T013000Z
+SUMMARY:申込開始 10:00〜｜宙組『The London Way』『Ivresse Vague
+ 』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・宝塚大劇場\n公演 2027-01-30〜202
+ 7-03-14\n公式: https://kageki.hankyu.co.jp/news/20261208_005.html\n\nす
+ みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
+ dar.html
+URL:https://kageki.hankyu.co.jp/news/20261208_005.html
+END:VEVENT
+BEGIN:VEVENT
+UID:18681c294132d283dd78@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261210T140000Z
+DTEND:20261210T143000Z
+SUMMARY:【締切 23:00まで】宙組『The London Way』『Ivresse Vague
+ 』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・宝塚大劇場\n公演 2027-01-30〜202
+ 7-03-14\n公式: https://kageki.hankyu.co.jp/news/20261208_005.html\n\nす
+ みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
+ dar.html
+URL:https://kageki.hankyu.co.jp/news/20261208_005.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】宙組『The London Way』『Ivresse Va
+ gue』 友の会 第3抽選
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:fddba00d566b9c934e0c@sumire-techo
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20270314
