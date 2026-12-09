@@ -304,6 +304,127 @@ TRIGGER:-PT15H0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:99fd3a14b6f433bdf557@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261211T010000Z
+DTEND:20261211T013000Z
+SUMMARY:申込開始 10:00〜｜月組『天穹のアルテミス』『Bell
+ e Époque』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/news/20261209_002.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261209_002.html
+END:VEVENT
+BEGIN:VEVENT
+UID:5e1c8a378e0f0e921460@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261212T140000Z
+DTEND:20261212T143000Z
+SUMMARY:【締切 23:00まで】月組『天穹のアルテミス』『Bell
+ e Époque』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/news/20261209_002.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261209_002.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】月組『天穹のアルテミス』『
+ Belle Époque』 友の会 第2抽選
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b63091ee30c9396259a@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+TRANSP:TRANSPARENT
+SUMMARY:当落発表｜月組『天穹のアルテミス』『Belle Époque
+ 』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/news/20261209_002.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261209_002.html
+END:VEVENT
+BEGIN:VEVENT
+UID:d0a23cf3828e338c40c6@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261212T010000Z
+DTEND:20261212T013000Z
+SUMMARY:申込開始 10:00〜｜月組『トークスペシャルin宝塚
+ 』 友の会 先行
+DESCRIPTION:友の会 先行\n公式: https://kageki.hankyu.co.jp/news/2026
+ 1209_003.html\n\nすみれ手帖（非公式）https://dengennavi.github.i
+ o/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/news/20261209_003.html
+END:VEVENT
+BEGIN:VEVENT
+UID:3c9ff146bb70a3e20624@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261213T140000Z
+DTEND:20261213T143000Z
+SUMMARY:【締切 23:00まで】月組『トークスペシャルin宝塚
+ 』 友の会 先行
+DESCRIPTION:友の会 先行\n公式: https://kageki.hankyu.co.jp/news/2026
+ 1209_003.html\n\nすみれ手帖（非公式）https://dengennavi.github.i
+ o/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/news/20261209_003.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】月組『トークスペシャルin宝
+ 塚』 友の会 先行
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:4c4890e78417021a9236@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261212T010000Z
+DTEND:20261212T013000Z
+SUMMARY:申込開始 10:00〜｜星組『I am Heathcliff』 友の会 先
+ 行
+DESCRIPTION:友の会 先行・梅田芸術劇場シアター・ドラマ
+ シティ\n公演 2027-02-25〜2027-03-06\n公式: https://kageki.hankyu.c
+ o.jp/news/20261209_004.html\n\nすみれ手帖（非公式）https://denge
+ nnavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/news/20261209_004.html
+END:VEVENT
+BEGIN:VEVENT
+UID:449ebc662ffd74218915@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261213T140000Z
+DTEND:20261213T143000Z
+SUMMARY:【締切 23:00まで】星組『I am Heathcliff』 友の会 先
+ 行
+DESCRIPTION:友の会 先行・梅田芸術劇場シアター・ドラマ
+ シティ\n公演 2027-02-25〜2027-03-06\n公式: https://kageki.hankyu.c
+ o.jp/news/20261209_004.html\n\nすみれ手帖（非公式）https://denge
+ nnavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/news/20261209_004.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】星組『I am Heathcliff』 友の会 
+ 先行
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:8eef090bde3acd284601@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+TRANSP:TRANSPARENT
+SUMMARY:当落発表｜星組『I am Heathcliff』 友の会 先行
+DESCRIPTION:友の会 先行・梅田芸術劇場シアター・ドラマ
+ シティ\n公演 2027-02-25〜2027-03-06\n公式: https://kageki.hankyu.c
+ o.jp/news/20261209_004.html\n\nすみれ手帖（非公式）https://denge
+ nnavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/news/20261209_004.html
+END:VEVENT
+BEGIN:VEVENT
 UID:fddba00d566b9c934e0c@sumire-techo
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20270314
@@ -1319,57 +1440,6 @@ TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:91a843764a52f5b96905@sumire-techo
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-TRANSP:TRANSPARENT
-SUMMARY:申込開始（予定）｜月組『天穹のアルテミス』『B
- elle Époque』 友の会 第2抽選
-DESCRIPTION:友の会 第2抽選・東京宝塚劇場\n公演 2027-02-13〜
- 2027-03-28\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
- ※友の会の公式スケジュール（PDF）からの予定です。
- 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
- 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
-URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
-END:VEVENT
-BEGIN:VEVENT
-UID:46a32314929effdce1a3@sumire-techo
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:【締切】（予定）月組『天穹のアルテミス』『Bell
- e Époque』 友の会 第2抽選
-DESCRIPTION:友の会 第2抽選・東京宝塚劇場\n公演 2027-02-13〜
- 2027-03-28\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
- ※友の会の公式スケジュール（PDF）からの予定です。
- 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
- 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
-URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:【締切】（予定）月組『天穹のアルテミス』『
- Belle Époque』 友の会 第2抽選
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:38a5fe218ccbc1f787a0@sumire-techo
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261216
-TRANSP:TRANSPARENT
-SUMMARY:当落発表（予定）｜月組『天穹のアルテミス』『B
- elle Époque』 友の会 第2抽選
-DESCRIPTION:友の会 第2抽選・東京宝塚劇場\n公演 2027-02-13〜
- 2027-03-28\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
- ※友の会の公式スケジュール（PDF）からの予定です。
- 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
- 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
-URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
-END:VEVENT
-BEGIN:VEVENT
 UID:0064ff400b2a224a20b9@sumire-techo
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20261216
@@ -1512,60 +1582,6 @@ ACTION:DISPLAY
 DESCRIPTION:一般前売 発売（予定）｜星組『I am Heathcliff』
 TRIGGER:PT8H
 END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:7bd73362a470d3ae5a03@sumire-techo
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:申込開始（予定）｜星組『I am Heathcliff』 友の会 
- 抽選
-DESCRIPTION:友の会 抽選・梅田芸術劇場シアター･ドラマ
- シティ\n公演 2027-02-25〜2027-03-06\n公式: https://kageki.hankyu.c
- o.jp/friends/pdf/schedule.pdf\n※友の会の公式スケジュール（P
- DF）からの予定です。時刻は公式のお知らせが出たら載
- ります。\n\nすみれ手帖（非公式）https://dengennavi.github.io
- /sumire-techo/calendar.html
-URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
-END:VEVENT
-BEGIN:VEVENT
-UID:f40befb809fed2f0e11b@sumire-techo
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20261213
-DTEND;VALUE=DATE:20261214
-TRANSP:TRANSPARENT
-SUMMARY:【締切】（予定）星組『I am Heathcliff』 友の会 抽
- 選
-DESCRIPTION:友の会 抽選・梅田芸術劇場シアター･ドラマ
- シティ\n公演 2027-02-25〜2027-03-06\n公式: https://kageki.hankyu.c
- o.jp/friends/pdf/schedule.pdf\n※友の会の公式スケジュール（P
- DF）からの予定です。時刻は公式のお知らせが出たら載
- ります。\n\nすみれ手帖（非公式）https://dengennavi.github.io
- /sumire-techo/calendar.html
-URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:【締切】（予定）星組『I am Heathcliff』 友の会 
- 抽選
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:fc1b6277700db8162815@sumire-techo
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20261216
-DTEND;VALUE=DATE:20261217
-TRANSP:TRANSPARENT
-SUMMARY:当落発表（予定）｜星組『I am Heathcliff』 友の会 
- 抽選
-DESCRIPTION:友の会 抽選・梅田芸術劇場シアター･ドラマ
- シティ\n公演 2027-02-25〜2027-03-06\n公式: https://kageki.hankyu.c
- o.jp/friends/pdf/schedule.pdf\n※友の会の公式スケジュール（P
- DF）からの予定です。時刻は公式のお知らせが出たら載
- ります。\n\nすみれ手帖（非公式）https://dengennavi.github.io
- /sumire-techo/calendar.html
-URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:44dc9d731d888d6dc2c0@sumire-techo
