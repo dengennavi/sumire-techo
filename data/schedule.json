@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T01:02:31.217Z",
+ "updated": "2026-12-12T07:55:21.699Z",
  "events": [
   {
    "id": "/news/20260818_003.html",
@@ -285,6 +285,24 @@
    "run": {
     "start": "2027-02-25",
     "end": "2027-03-06"
+   },
+   "missing": []
+  },
+  {
+   "id": "/news/20261212_001.html",
+   "url": "https://kageki.hankyu.co.jp/news/20261212_001.html",
+   "newsDate": "2026-12-12",
+   "title": "＜一般前売＞星組 東京国際フォーラム ホールC公演『大奥』",
+   "troupe": "星組",
+   "venue": "東京国際フォーラム ホールC",
+   "show": "『大奥』",
+   "channel": "一般前売",
+   "apply": null,
+   "result": null,
+   "sale": "2026-12-13",
+   "run": {
+    "start": "2027-02-07",
+    "end": "2027-02-19"
    },
    "missing": []
   }

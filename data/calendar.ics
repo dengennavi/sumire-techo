@@ -412,6 +412,24 @@ DESCRIPTION:友の会 先行・梅田芸術劇場シアター・ドラマ
 URL:https://kageki.hankyu.co.jp/news/20261209_004.html
 END:VEVENT
 BEGIN:VEVENT
+UID:c5a26da41c845ba61cbf@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+TRANSP:TRANSPARENT
+SUMMARY:一般前売 発売｜星組『大奥』
+DESCRIPTION:一般前売・東京国際フォーラム ホールC\n公演 2
+ 027-02-07〜2027-02-19\n公式: https://kageki.hankyu.co.jp/news/20261212_
+ 001.html\n\nすみれ手帖（非公式）https://dengennavi.github.io/sum
+ ire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/news/20261212_001.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売｜星組『大奥』
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:fddba00d566b9c934e0c@sumire-techo
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20270314
@@ -1160,26 +1178,6 @@ DESCRIPTION:友の会 抽選・日経ホール\n公演 2027-01-21〜2027-01
  は公式のお知らせが出たら載ります。\n\nすみれ手帖（
  非公式）https://dengennavi.github.io/sumire-techo/calendar.html
 URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
-END:VEVENT
-BEGIN:VEVENT
-UID:f212e5fc2d46ac63defd@sumire-techo
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20261213
-DTEND;VALUE=DATE:20261214
-TRANSP:TRANSPARENT
-SUMMARY:一般前売 発売（予定）｜星組『大奥』
-DESCRIPTION:一般前売・東京国際フォーラム\n公演 2027-02-07
- 〜2027-02-19\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pd
- f\n※友の会の公式スケジュール（PDF）からの予定です
- 。時刻は公式のお知らせが出たら載ります。\n\nすみれ
- 手帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.ht
- ml
-URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:一般前売 発売（予定）｜星組『大奥』
-TRIGGER:PT8H
-END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:5b1f20690a8c8fb53021@sumire-techo
