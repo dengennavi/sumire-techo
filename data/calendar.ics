@@ -430,6 +430,52 @@ TRIGGER:PT8H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:bb868ad87d076934a687@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261216T010000Z
+DTEND:20261216T013000Z
+SUMMARY:申込開始 10:00〜｜月組『天穹のアルテミス』『Bell
+ e Époque』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/news/20261215_001.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261215_001.html
+END:VEVENT
+BEGIN:VEVENT
+UID:710ec794603b5a9c4410@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261217T140000Z
+DTEND:20261217T143000Z
+SUMMARY:【締切 23:00まで】月組『天穹のアルテミス』『Bell
+ e Époque』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/news/20261215_001.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261215_001.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】月組『天穹のアルテミス』『
+ Belle Époque』 友の会 第3抽選
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:29625848f0e81ea5f9ad@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+TRANSP:TRANSPARENT
+SUMMARY:当落発表｜月組『天穹のアルテミス』『Belle Époque
+ 』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/news/20261215_001.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261215_001.html
+END:VEVENT
+BEGIN:VEVENT
 UID:fddba00d566b9c934e0c@sumire-techo
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20270314
@@ -1423,57 +1469,6 @@ DESCRIPTION:一般前売 発売（予定）｜月組『天穹のアルテ
  ミス』『Belle Époque』
 TRIGGER:PT8H
 END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:0064ff400b2a224a20b9@sumire-techo
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20261216
-DTEND;VALUE=DATE:20261217
-TRANSP:TRANSPARENT
-SUMMARY:申込開始（予定）｜月組『天穹のアルテミス』『B
- elle Époque』 友の会 第3抽選
-DESCRIPTION:友の会 第3抽選・東京宝塚劇場\n公演 2027-02-13〜
- 2027-03-28\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
- ※友の会の公式スケジュール（PDF）からの予定です。
- 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
- 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
-URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
-END:VEVENT
-BEGIN:VEVENT
-UID:1f0babaddd01729c7a6e@sumire-techo
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20261217
-DTEND;VALUE=DATE:20261218
-TRANSP:TRANSPARENT
-SUMMARY:【締切】（予定）月組『天穹のアルテミス』『Bell
- e Époque』 友の会 第3抽選
-DESCRIPTION:友の会 第3抽選・東京宝塚劇場\n公演 2027-02-13〜
- 2027-03-28\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
- ※友の会の公式スケジュール（PDF）からの予定です。
- 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
- 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
-URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:【締切】（予定）月組『天穹のアルテミス』『
- Belle Époque』 友の会 第3抽選
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:b5a4905eac78bd3711e1@sumire-techo
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20261220
-DTEND;VALUE=DATE:20261221
-TRANSP:TRANSPARENT
-SUMMARY:当落発表（予定）｜月組『天穹のアルテミス』『B
- elle Époque』 友の会 第3抽選
-DESCRIPTION:友の会 第3抽選・東京宝塚劇場\n公演 2027-02-13〜
- 2027-03-28\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
- ※友の会の公式スケジュール（PDF）からの予定です。
- 時刻は公式のお知らせが出たら載ります。\n\nすみれ手
- 帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.html
-URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:ae51230a44a96f9e84c4@sumire-techo

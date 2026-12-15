@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T07:55:21.699Z",
+ "updated": "2026-12-15T01:06:07.054Z",
  "events": [
   {
    "id": "/news/20260818_003.html",
@@ -303,6 +303,27 @@
    "run": {
     "start": "2027-02-07",
     "end": "2027-02-19"
+   },
+   "missing": []
+  },
+  {
+   "id": "/news/20261215_001.html",
+   "url": "https://kageki.hankyu.co.jp/news/20261215_001.html",
+   "newsDate": "2026-12-15",
+   "title": "＜宝塚友の会 チケット先行販売「第3抽選方式」＞月組 東京宝塚劇場公演『天穹のアルテミス』『Belle Époque』",
+   "troupe": "月組",
+   "venue": "東京宝塚劇場",
+   "show": "『天穹のアルテミス』『Belle Époque』",
+   "channel": "友の会 第3抽選",
+   "apply": {
+    "start": "2026-12-16T10:00+09:00",
+    "end": "2026-12-17T23:00+09:00"
+   },
+   "result": null,
+   "sale": null,
+   "run": {
+    "start": "2027-02-13",
+    "end": "2027-03-28"
    },
    "missing": []
   }
