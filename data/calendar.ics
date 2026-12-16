@@ -476,6 +476,81 @@ DESCRIPTION:友の会 第3抽選・東京宝塚劇場\n公演 2027-02-13〜
 URL:https://kageki.hankyu.co.jp/news/20261215_001.html
 END:VEVENT
 BEGIN:VEVENT
+UID:fe8de66c50afe16d51d8@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261219T010000Z
+DTEND:20261219T013000Z
+SUMMARY:申込開始 10:00〜｜星組『I am Heathcliff』 友の会 先
+ 行
+DESCRIPTION:友の会 先行・東京建物 Brillia HALL（豊島区立芸
+ 術文化劇場）\n公演 2027-02-09〜2027-02-18\n公式: https://kageki
+ .hankyu.co.jp/news/20261216_001.html\n\nすみれ手帖（非公式）http
+ s://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/news/20261216_001.html
+END:VEVENT
+BEGIN:VEVENT
+UID:d8d7f483f9d8008e3f81@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261220T140000Z
+DTEND:20261220T143000Z
+SUMMARY:【締切 23:00まで】星組『I am Heathcliff』 友の会 先
+ 行
+DESCRIPTION:友の会 先行・東京建物 Brillia HALL（豊島区立芸
+ 術文化劇場）\n公演 2027-02-09〜2027-02-18\n公式: https://kageki
+ .hankyu.co.jp/news/20261216_001.html\n\nすみれ手帖（非公式）http
+ s://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/news/20261216_001.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】星組『I am Heathcliff』 友の会 
+ 先行
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:265fd1dbf1eb4f2f82f0@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+TRANSP:TRANSPARENT
+SUMMARY:当落発表｜星組『I am Heathcliff』 友の会 先行
+DESCRIPTION:友の会 先行・東京建物 Brillia HALL（豊島区立芸
+ 術文化劇場）\n公演 2027-02-09〜2027-02-18\n公式: https://kageki
+ .hankyu.co.jp/news/20261216_001.html\n\nすみれ手帖（非公式）http
+ s://dengennavi.github.io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/news/20261216_001.html
+END:VEVENT
+BEGIN:VEVENT
+UID:c6f3085ac606b9390cfe@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261219T010000Z
+DTEND:20261219T013000Z
+SUMMARY:申込開始 10:00〜｜花組『ステージトークin東京』 
+ 友の会 先行
+DESCRIPTION:友の会 先行\n公式: https://kageki.hankyu.co.jp/news/2026
+ 1216_002.html\n\nすみれ手帖（非公式）https://dengennavi.github.i
+ o/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/news/20261216_002.html
+END:VEVENT
+BEGIN:VEVENT
+UID:60a59128f4d59061372b@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261220T140000Z
+DTEND:20261220T143000Z
+SUMMARY:【締切 23:00まで】花組『ステージトークin東京』 
+ 友の会 先行
+DESCRIPTION:友の会 先行\n公式: https://kageki.hankyu.co.jp/news/2026
+ 1216_002.html\n\nすみれ手帖（非公式）https://dengennavi.github.i
+ o/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/news/20261216_002.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】花組『ステージトークin東京
+ 』 友の会 先行
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:fddba00d566b9c934e0c@sumire-techo
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20270314
@@ -1488,60 +1563,6 @@ ACTION:DISPLAY
 DESCRIPTION:一般前売 発売（予定）｜星組『I am Heathcliff』
 TRIGGER:PT8H
 END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:cb606312192f6f80480b@sumire-techo
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20261219
-DTEND;VALUE=DATE:20261220
-TRANSP:TRANSPARENT
-SUMMARY:申込開始（予定）｜星組『I am Heathcliff』 友の会 
- 抽選
-DESCRIPTION:友の会 抽選・東京建物 Brillia HALL\n公演 2027-02-09
- 〜2027-02-18\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pd
- f\n※友の会の公式スケジュール（PDF）からの予定です
- 。時刻は公式のお知らせが出たら載ります。\n\nすみれ
- 手帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.ht
- ml
-URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
-END:VEVENT
-BEGIN:VEVENT
-UID:26cf1a8f5603a9a3a860@sumire-techo
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20261220
-DTEND;VALUE=DATE:20261221
-TRANSP:TRANSPARENT
-SUMMARY:【締切】（予定）星組『I am Heathcliff』 友の会 抽
- 選
-DESCRIPTION:友の会 抽選・東京建物 Brillia HALL\n公演 2027-02-09
- 〜2027-02-18\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pd
- f\n※友の会の公式スケジュール（PDF）からの予定です
- 。時刻は公式のお知らせが出たら載ります。\n\nすみれ
- 手帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.ht
- ml
-URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:【締切】（予定）星組『I am Heathcliff』 友の会 
- 抽選
-TRIGGER:PT8H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ac2a1db7b9ef799bbe7f@sumire-techo
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-TRANSP:TRANSPARENT
-SUMMARY:当落発表（予定）｜星組『I am Heathcliff』 友の会 
- 抽選
-DESCRIPTION:友の会 抽選・東京建物 Brillia HALL\n公演 2027-02-09
- 〜2027-02-18\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pd
- f\n※友の会の公式スケジュール（PDF）からの予定です
- 。時刻は公式のお知らせが出たら載ります。\n\nすみれ
- 手帖（非公式）https://dengennavi.github.io/sumire-techo/calendar.ht
- ml
-URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:320d5dbe2cc7950a4390@sumire-techo

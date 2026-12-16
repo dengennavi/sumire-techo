@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T01:06:07.054Z",
+ "updated": "2026-12-16T01:10:09.590Z",
  "events": [
   {
    "id": "/news/20260818_003.html",
@@ -326,6 +326,47 @@
     "end": "2027-03-28"
    },
    "missing": []
+  },
+  {
+   "id": "/news/20261216_001.html",
+   "url": "https://kageki.hankyu.co.jp/news/20261216_001.html",
+   "newsDate": "2026-12-16",
+   "title": "＜宝塚友の会 チケット先行販売「抽選方式」＞星組 東京建物 Brillia HALL（豊島区立芸術文化劇場）公演『I am Heathcliff』",
+   "troupe": "星組",
+   "venue": "東京建物 Brillia HALL（豊島区立芸術文化劇場）",
+   "show": "『I am Heathcliff』",
+   "channel": "友の会 先行",
+   "apply": {
+    "start": "2026-12-19T10:00+09:00",
+    "end": "2026-12-20T23:00+09:00"
+   },
+   "result": null,
+   "sale": null,
+   "run": {
+    "start": "2027-02-09",
+    "end": "2027-02-18"
+   },
+   "missing": []
+  },
+  {
+   "id": "/news/20261216_002.html",
+   "url": "https://kageki.hankyu.co.jp/news/20261216_002.html",
+   "newsDate": "2026-12-16",
+   "title": "＜宝塚友の会 チケット先行販売「抽選方式」＞宝塚友の会 会員様限定 特別イベント『ステージトークin東京』花組",
+   "troupe": "花組",
+   "venue": null,
+   "show": "『ステージトークin東京』",
+   "channel": "友の会 先行",
+   "apply": {
+    "start": "2026-12-19T10:00+09:00",
+    "end": "2026-12-20T23:00+09:00"
+   },
+   "result": null,
+   "sale": null,
+   "run": null,
+   "missing": [
+    "run"
+   ]
   }
  ],
  "skipped": [
