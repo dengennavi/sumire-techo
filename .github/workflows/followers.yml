@@ -1,0 +1,20 @@
+name: LINEの友だちの数を見る
+# 手動でだけ動かす（Actions の画面、または gh workflow run followers.yml）。読むだけで、メッセージは送らない
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: 友だちの数を読む
+        env:
+          LINE_CHANNEL_ID: ${{ secrets.LINE_CHANNEL_ID }}
+          LINE_CHANNEL_SECRET: ${{ secrets.LINE_CHANNEL_SECRET }}
+        run: node scripts/followers.mjs
