@@ -1,20 +1,48 @@
 name: LINEの友だちの数を見る
-# 手動でだけ動かす（Actions の画面、または gh workflow run followers.yml）。読むだけで、メッセージは送らない
+# 読むだけで、メッセージは送らない。数は非公開の dengennavi/hq の reports/sumire-line-friends.txt に書き、
+# 7:05 の毎朝の確認（すみれ手帖・規約チェッカー）がそれを読んで報告に載せる。
+# 定時実行は遅れたり抜けたりするので、5:10 と 6:40（日本時間）の2回動かす（同じ日の行は置き換えるので2回でも重ならない）。
+# 手動：Actions の画面、または gh workflow run followers.yml
 on:
+  schedule:
+    - cron: '10 20 * * *'
+    - cron: '40 21 * * *'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: followers
+  cancel-in-progress: false
 jobs:
   count:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: dengennavi/hq
+          ssh-key: ${{ secrets.HQ_DEPLOY_KEY }}
+          path: hq
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: 友だちの数を読む
+      - name: 友だちの数を読んで hq に書く
         env:
           LINE_CHANNEL_ID: ${{ secrets.LINE_CHANNEL_ID }}
           LINE_CHANNEL_SECRET: ${{ secrets.LINE_CHANNEL_SECRET }}
+          OUT_FILE: hq/reports/sumire-line-friends.txt
         run: node scripts/followers.mjs
+      - name: hq に送る
+        working-directory: hq
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add reports/sumire-line-friends.txt
+          git diff --cached --quiet && { echo "変わりなし"; exit 0; }
+          git commit -q -m "すみれ手帖 LINEの友だちの数"
+          for i in 1 2 3; do
+            git push -q origin HEAD && exit 0
+            git pull -q --rebase origin HEAD
+          done
+          exit 1
