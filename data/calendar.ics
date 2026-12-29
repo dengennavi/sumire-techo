@@ -1282,21 +1282,6 @@ DESCRIPTION:友の会 抽選・日経ホール\n公演 2027-01-21〜2027-01
 URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
 END:VEVENT
 BEGIN:VEVENT
-UID:5b1f20690a8c8fb53021@sumire-techo
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-TRANSP:TRANSPARENT
-SUMMARY:申込開始（予定）｜星組『大奥』 友の会 第1抽選
-DESCRIPTION:友の会 第1抽選・東京国際フォーラム\n公演 2027
- -02-07〜2027-02-19\n公式: https://kageki.hankyu.co.jp/friends/pdf/sched
- ule.pdf\n※友の会の公式スケジュール（PDF）からの予定
- です。時刻は公式のお知らせが出たら載ります。\n\nす
- みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
- dar.html
-URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
-END:VEVENT
-BEGIN:VEVENT
 UID:baccc2d5ad6333224392@sumire-techo
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20261129
