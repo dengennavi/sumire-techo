@@ -532,6 +532,36 @@ TRIGGER:-PT15H0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:fd41623af82dd322a8f9@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20270102T010000Z
+DTEND:20270102T013000Z
+SUMMARY:申込開始 10:00〜｜宙組『トークスペシャルin宝塚
+ 』 友の会 先行
+DESCRIPTION:友の会 先行\n公式: https://kageki.hankyu.co.jp/news/2026
+ 1230_002.html\n\nすみれ手帖（非公式）https://dengennavi.github.i
+ o/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/news/20261230_002.html
+END:VEVENT
+BEGIN:VEVENT
+UID:ab3289b3598339bb3017@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20270103T140000Z
+DTEND:20270103T143000Z
+SUMMARY:【締切 23:00まで】宙組『トークスペシャルin宝塚
+ 』 友の会 先行
+DESCRIPTION:友の会 先行\n公式: https://kageki.hankyu.co.jp/news/2026
+ 1230_002.html\n\nすみれ手帖（非公式）https://dengennavi.github.i
+ o/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/news/20261230_002.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】宙組『トークスペシャルin宝
+ 塚』 友の会 先行
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:fddba00d566b9c934e0c@sumire-techo
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20270314

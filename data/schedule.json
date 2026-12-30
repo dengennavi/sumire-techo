@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T01:10:09.590Z",
+ "updated": "2026-12-30T01:06:54.575Z",
  "events": [
   {
    "id": "/news/20260818_003.html",
@@ -360,6 +360,26 @@
    "apply": {
     "start": "2026-12-19T10:00+09:00",
     "end": "2026-12-20T23:00+09:00"
+   },
+   "result": null,
+   "sale": null,
+   "run": null,
+   "missing": [
+    "run"
+   ]
+  },
+  {
+   "id": "/news/20261230_002.html",
+   "url": "https://kageki.hankyu.co.jp/news/20261230_002.html",
+   "newsDate": "2026-12-30",
+   "title": "＜宝塚友の会 チケット先行販売「抽選方式」＞宝塚友の会 会員様限定 特別イベント『トークスペシャルin宝塚』宙組",
+   "troupe": "宙組",
+   "venue": null,
+   "show": "『トークスペシャルin宝塚』",
+   "channel": "友の会 先行",
+   "apply": {
+    "start": "2027-01-02T10:00+09:00",
+    "end": "2027-01-03T23:00+09:00"
    },
    "result": null,
    "sale": null,
