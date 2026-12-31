@@ -74,3 +74,11 @@ canvas{max-width:100%;height:auto;border-radius:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .mini{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));z-index:4;padding:8px 16px;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 12px rgba(0,0,0,.06);text-align:center}
 main:has(#mini){padding-bottom:64px}
+.newyear{margin:0 0 14px;padding:24px 10px 20px;border-radius:var(--r);text-align:center;color:#fff;background:radial-gradient(circle at 50% 0,#8d63d6 0,#5b35a0 55%,#3d2175 100%);border:1px solid #d9b95b;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+.newyear h2{margin:12px 0 10px;font-size:min(21px,5.4vw)}
+.newyear p{margin:10px 0;font-size:min(15px,3.85vw);line-height:1.9}
+.ny-year{font-size:38px;line-height:1.1;letter-spacing:.14em;padding-left:.14em;color:#ffe49a}
+.ny-dots{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.ny-dots i{width:9px;height:9px;border-radius:50%;background:#f58fbd}
+.ny-dots i:nth-child(2){background:#ffd83d}.ny-dots i:nth-child(3){background:#6fd6a3}.ny-dots i:nth-child(4){background:#86b4ff}.ny-dots i:nth-child(5){background:#cfb3ff}
+.newyear .ny-sign{margin:14px 0 0;font-size:14px;color:#ffe49a}

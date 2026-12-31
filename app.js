@@ -45,12 +45,35 @@ function route() {
 }
 addEventListener("hashchange", route);
 
+// ---------- 新年のあいさつ（日本時間 2027/1/1 0:00 〜 1/7 の終わりまで。期間外は何も出ない） ----------
+const NY_FROM = Date.parse("2027-01-01T00:00:00+09:00"), NY_TO = Date.parse("2027-01-08T00:00:00+09:00");
+function newYear() {
+  const t = Date.now();
+  if (t < NY_FROM || t >= NY_TO) return "";
+  return `<section class="newyear" aria-label="新年のごあいさつ">
+      <div class="ny-year">2027</div>
+      <div class="ny-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <h2>新しい年の、幕が上がりました</h2>
+      <p>あけましておめでとうございます。</p>
+      <p>花・月・雪・星・宙<br>五つの組の舞台に、今年もたくさんの<br>夢ときらめきがあふれますように。</p>
+      <p>大階段のまばゆさも、客席でこぼれた涙も、<br>すみれ手帖がそっとお預かりいたします。</p>
+      <p>本年もどうぞよろしくお願いいたします。</p>
+      <p class="ny-sign">令和九年 元旦　すみれ手帖</p>
+    </section>`;
+}
+// 開いたまま年を越した人にも、0時になったら出す
+{
+  const wait = NY_FROM - Date.now();
+  if (wait > 0 && wait < 86400000) setTimeout(() => { if (["", "#home"].includes(location.hash)) route(); }, wait + 50);
+}
+
 // ---------- ホーム ----------
 function home(el) {
   const a = nextAggregation(new Date(), RULES);
   const r = calc(S.calc, RULES);
   const todayPlan = S.log.find((x) => x.date === todayStr() && x.planned);
   el.innerHTML = `
+    ${newYear()}
     ${todayPlan ? `<a class="btn" href="#day" style="margin-bottom:12px">今日は観劇の日！ 当日モードを開く</a>` : ""}
     <div class="card count">
       <div class="muted">次のタカラット集計日</div>
