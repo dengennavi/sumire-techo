@@ -86,6 +86,13 @@ function home(el) {
       <a class="choice" href="#calc"><i>◆</i><span><b>タカラットを試算する</b><span class="muted">いま <span class="badge st-${r.stage.id}">${r.stage.name}</span> 相当 ${num(r.total)}pt${r.next ? `／${r.next.name}まであと${num(r.toNext)}pt` : ""}</span></span></a>
       <a class="choice" href="#log"><i>✎</i><span><b>観劇手帖をひらく</b><span class="muted">予定と記録 ${S.log.length}件（端末内のみ保存）</span></span></a>
     </div>
+    <h2>こんなときは</h2>
+    <div class="choices">
+      <a class="choice" href="hazure.html"><i>◇</i><span><b>抽選に外れた</b><span class="muted">同じ公演の、これからの申込と発売日</span></span></a>
+      <a class="choice" href="cannot-go.html"><i>↺</i><span><b>行けなくなった</b><span class="muted">公式リセールに出せるか、締切はいつか</span></span></a>
+      <a class="choice" href="oya.html"><i>❀</i><span><b>親と観に行く</b><span class="muted">大きな文字の、当日の紙を印刷</span></span></a>
+      <a class="choice" href="fukusou.html"><i>✿</i><span><b>何を着ていくか迷う</b><span class="muted">服装チェックと、千秋楽の白い服</span></span></a>
+    </div>
     ${memberCta()}
   `;
   fillCounter(el);

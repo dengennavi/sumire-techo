@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>親と行く宝塚｜大きな文字で印刷できる観劇メモ｜すみれ手帖</title>
+<meta name="description" content="親御さんに渡せる、大きな文字の観劇メモ。日時・席・待ち合わせを入れて、A4の紙1枚に印刷できます。エレベーターで降りる階や、オペラグラスを借りる場所も載ります。">
+<meta name="theme-color" content="#7b4fc9">
+<link rel="canonical" href="https://dengennavi.github.io/sumire-techo/oya.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+main{overflow-wrap:anywhere}
+.lead{font-size:18px;font-weight:700;margin:8px 0}
+.fine{font-size:15px;color:var(--muted)}
+input,select{max-width:100%;min-width:0}
+input[type=time],input[type=tel]{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+dl dt{font-size:17px;margin-top:16px}dl dd{color:var(--ink)}
+#past{font-weight:700;margin:6px 0 0}
+#sheet{background:#fff;color:#000;border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:20px;font-size:20px;line-height:1.5}
+#sheet h2{font-size:27px;margin:0 0 6px;line-height:1.3}
+#sheet h3{font-size:22px;margin:14px 0 4px;border-bottom:3px solid #000}
+#sheet .v{font-size:25px;font-weight:800}
+#sheet .line{display:block;border-bottom:2px solid #000;min-height:1.5em}
+#sheet ul{margin:4px 0;padding-left:1.2em}#sheet p{margin:3px 0}
+#sheet .src{font-size:14px;margin-top:12px}
+@media screen and (prefers-color-scheme:dark){:root{--accent-ink:#c3a6f5;color-scheme:dark}}
+@page{size:A4;margin:12mm}
+@media print{
+:root{color-scheme:light}
+html,body{background:#fff;padding:0!important}
+main{max-width:none;padding:0}
+.no{display:none!important}
+#sheet{border:0;border-radius:0;padding:0;margin:0;font-size:17pt;line-height:1.36}
+#sheet h2{font-size:23pt}
+#sheet h3{font-size:18pt;margin-top:8pt}
+#sheet .v{font-size:20pt}
+#sheet .src{font-size:10pt;margin-top:6pt}
+}
+/* 空のところは、見出しと同じ行に手書きの線 */
+#sheet p:has(> .v.line){display:flex;align-items:flex-end;gap:8px;white-space:nowrap}#sheet p:has(> .v.line) .v{flex:1}
+@media print{#sheet{font-size:15.5pt;line-height:1.34}#sheet h2{font-size:21pt}#sheet h3{font-size:16pt;margin-top:6pt}#sheet .v{font-size:18pt}}
+</style></head>
+<body style="padding-bottom:24px"><main>
+<div class="no"><p><a href="./">← すみれ手帖</a></p>
+<h1>親と行く宝塚</h1>
+<p class="lead">親御さんに渡す「大きな文字の紙1枚」を作れます。</p>
+<p>分かるところだけ入れて、印刷してください。空のところは、手で書ける線になります。</p>
+<noscript><p>このページは、JavaScriptを使える設定で開いてください。</p></noscript>
+<div class="card">
+<label for="theater" style="margin-top:0">劇場</label><select id="theater"><option value="t">宝塚大劇場（兵庫）</option><option value="k">東京宝塚劇場</option></select>
+<label for="date">観る日</label><input type="date" id="date" max="2099-12-31"><p id="past" role="status"></p>
+<label for="time">開演</label><input type="time" id="time">
+<label for="seat">席</label><input type="text" id="seat" maxlength="30" autocomplete="off" placeholder="例：1階12列34番">
+<label for="floor">何階の席か</label><select id="floor"><option value="">まだ分からない</option><option value="1">1階席</option><option value="2">2階席</option></select>
+<label for="entry">入り方</label><select id="entry"><option value="">まだ分からない</option><option value="paper">紙のチケット</option><option value="family">家族のスマホのQRコード</option><option value="card">家族の友の会 会員証カード</option><option value="own">親御さんのスマホのQRコード</option></select>
+<label for="meet">待ち合わせ（場所と時刻）</label><input type="text" id="meet" maxlength="40" autocomplete="off" placeholder="例：改札の前 12時">
+<label for="after">終わったあとの待ち合わせ</label><input type="text" id="after" maxlength="40" autocomplete="off" placeholder="例：改札を出たところ">
+<label for="tel">家族の電話</label><input type="tel" id="tel" maxlength="20" autocomplete="off">
+<p class="fine" style="margin:12px 0 0">入れた内容は、この端末の中だけに残ります。</p>
+<button class="btn ghost sm" id="clear" type="button" style="margin-top:8px">入れた内容を消す</button>
+</div>
+<button class="btn" id="print" type="button">この紙を印刷する</button>
+<p class="fine">プリンターがないときは、印刷の画面で「PDFに保存」を選べることがあります。印刷の画面が出ないときは、SafariやChromeでこのページを開き直してください。</p></div>
+
+<section id="sheet" aria-label="印刷する紙">
+<h2>宝塚を観に行く日</h2>
+<p>日時 <span class="v" data-v="when"></span></p>
+<p>場所 <span class="v" data-v="place"></span></p>
+<p>席 <span class="v" data-v="seat"></span></p>
+<p>待ち合わせ <span class="v" data-v="meet"></span></p>
+<h3>持ち物</h3>
+<p><span id="ticket"></span>／めがね／上に羽織るもの／飲んでいるお薬／現金</p>
+<h3>劇場で</h3>
+<ul id="tips"></ul>
+<h3>困ったとき</h3>
+<p>近くの係の人に声をかけてください。</p>
+<p>終わったあと <span class="v" data-v="after"></span></p>
+<p>家族の電話 <span class="v" data-v="tel"></span></p>
+<p class="src">すみれ手帖（個人が運営する非公式サイト）で作成。料金などは2027年1月1日に公式の案内で確認したもので、変わることがあります。</p>
+</section>
+
+<div class="no">
+<h2>行く前に知っておきたいこと</h2>
+<dl>
+<dt>階段がつらい</dt><dd>両劇場に、客席の階へ行くエレベーターがあります。ただし、階段を使わないと行けない席もあります。東京の2階席は、公式の館内図では、どの入口の近くにも階段があります。劇場の人は、移動の手伝いはできないと案内しています。手助けが要る方は、付き添いの人と一緒に。</dd>
+<dt>チケットの入り方</dt><dd>QRコードは、観る日の0時から画面に出ます。案内メールを印刷した紙では入れません。何枚か買ったときは全員分がまとめて発券されるので、そろって入ります。<br>友の会の先行で買ったチケットは、会員本人の会員証カードで入ります。親御さんだけで観ることはできません。</dd>
+<dt>車いすのまま観たい</dt><dd>席を取ったあと、劇場の窓口に電話で伝えます。席を振り替えるため、差額がかかることがあります。電話番号と期限は、公式サイトの「バリアフリー情報」でご確認ください。</dd>
+<dt>耳が聞こえにくい</dt><dd>せりふや音楽を聞き取りやすくする機器を借りられます。500円と保証料5,000円（返すときに戻ります）で、現金のみ。障害者手帳を見せると、500円は無料になります。<br>予約はできません。数に限りがあるので、当日に劇場で相談してください。場所は、大劇場が改札内のインフォメーション、東京が1階のご案内カウンターです。</dd>
+<dt>せりふを文字で読みたい</dt><dd>聴覚に障がいのある方は、「鑑賞サポートタブレット」を無料で借りられます（一部の公演を除く）。観る日の2日前まで（定休日を除く）に、公式サイトの「劇場サービス」から予約します。障害者手帳の有無に関わらず、先着順です。当日は、開演の20分前までに劇場へ。</dd>
+<dt>長く座れるか心配</dt><dd>両劇場とも、休憩を含めて約3時間です（公演で変わります）。</dd>
+</dl>
+<p class="fine">個人が運営する非公式のページで、宝塚歌劇団・阪急電鉄とは関係ありません。2027年1月1日に公式の案内で確認した内容です。変わることがあるので、お出かけ前に<a href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイト</a>でご確認ください。</p></div>
+</main>
+<script type="module">
+const $ = (id) => document.getElementById(id), KEY = "sumire-oya", F = ["theater", "date", "time", "seat", "floor", "entry", "meet", "after", "tel"];
+const ENTRY = {
+  "": ["チケット（紙・スマホのQRコード・会員証カードのどれか）", ""],
+  paper: ["チケット（忘れると入れません）", ""],
+  family: ["スマホ", "チケットは家族のスマホにあります。改札の前で会って、いっしょに入ります"],
+  card: ["スマホ", "家族の会員証カードで入ります。改札の前で会って、いっしょに入ります"],
+  own: ["スマホ（充電しておく）", "スマホにQRコードを出して、改札の機械にかざします"],
+};
+const T = {
+  t: { name: "宝塚大劇場", open: 30, desk: "改札の中のインフォメーション", lift: {
+    1: "1階席へは、エレベーターを「2階」で降ります",
+    2: "2階席の前のほうへは、エレベーターを「3階」で降ります。後ろの席は、係の人に聞いてください",
+    "": "エレベーターは、1階席なら「2階」、2階席の前のほうなら「3階」で降ります" } },
+  k: { name: "東京宝塚劇場", open: 60, desk: "1階のご案内カウンター", lift: {
+    1: "1階席へは、エレベーターを「3階」で降ります",
+    2: "2階席へは、エレベーターを「4階」で降ります。席までに階段があります",
+    "": "エレベーターは、1階席なら「3階」、2階席なら「4階」で降ります" } },
+};
+const dayText = (d) => { const [y, m, n] = d.split("-").map(Number); return `${m}月${n}日（${"日月火水木金土"[new Date(Date.UTC(y, m - 1, n)).getUTCDay()]}）`; };
+const today = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10); // 日本の今日
+
+try { const s = JSON.parse(localStorage.getItem(KEY)) ?? {}; for (const k of F) if (typeof s[k] === "string") $(k).value = s[k]; } catch {}
+for (const k of ["theater", "floor", "entry"]) if ($(k).selectedIndex < 0) $(k).selectedIndex = 0;
+
+function draw() {
+  const v = Object.fromEntries(F.map((k) => [k, $(k).value.trim()])), t = T[v.theater];
+  const set = (k, x) => { const e = document.querySelector(`[data-v=${k}]`); e.textContent = x; e.classList.toggle("line", !x); };
+  set("when", [v.date && dayText(v.date), v.time && v.time + " 開演"].filter(Boolean).join("　"));
+  set("place", t.name); set("seat", v.seat); set("meet", v.meet); set("after", v.after); set("tel", v.tel);
+  $("ticket").textContent = ENTRY[v.entry][0];
+  $("past").textContent = v.date && v.date < today() ? "過ぎた日です。観る日を選び直してください。" : "";
+  $("tips").replaceChildren(...[
+    ENTRY[v.entry][1],
+    `開場は、始まる${t.open}分前の予定です。5分前には席に着きます`,
+    t.lift[v.floor],
+    "お手洗いは、休憩中は混みます。始まる前がおすすめです",
+    `オペラグラスは、${t.desk}で借りられます。現金で500円と保証料5,000円（返すと戻ります）`,
+    "ひざ掛けは、無料で借りられます（数に限りあり）",
+    "始まる前に、スマホや携帯電話の電源を切ります",
+    "背もたれに背中をつけて座ります",
+    "約30分の休憩を入れて、約3時間です（公演で変わります）",
+  ].filter(Boolean).map((x) => Object.assign(document.createElement("li"), { textContent: x })));
+  return v;
+}
+function save() { const v = draw(); try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} }
+// 席に「1階」「2階」と入れたら、階も選んでおく
+$("seat").addEventListener("input", () => { const m = $("seat").value.normalize("NFKC").match(/([12])階/); if (m) $("floor").value = m[1]; });
+for (const k of F) $(k).addEventListener("input", save);
+$("print").onclick = () => print();
+$("clear").onclick = () => {
+  if (!confirm("入れた内容をすべて消しますか？")) return;
+  for (const k of F) if (k !== "theater") $(k).value = "";
+  try { localStorage.removeItem(KEY); } catch {}
+  draw();
+};
+draw();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5af334d95d7d4a189152cf5d3066f963"}'></script><!-- End Cloudflare Web Analytics --></body></html>
