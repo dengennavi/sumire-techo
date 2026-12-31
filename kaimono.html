@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宝塚グッズの買い物メモ｜重複・送料・予算｜すみれ手帖</title>
+<meta name="description" content="宝塚グッズを買う前に、もう持っていないか、公式通販の送料はいくらか、今月の予算に入るかを確かめるメモ。入力は端末の中だけに保存します。">
+<meta name="theme-color" content="#7b4fc9">
+<link rel="canonical" href="https://dengennavi.github.io/sumire-techo/kaimono.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.fine{font-size:14px;color:var(--muted)}
+.chip,.btn.sm{min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+@media (prefers-color-scheme:dark){:root{--accent-ink:#c3a6f5}}
+.it{display:flex;gap:8px;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.it>div:first-child{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}.it .row{margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.big{font-size:32px;line-height:1.25}
+</style></head>
+<body style="padding-bottom:24px"><main>
+<p><a href="./">← すみれ手帖</a></p>
+<h1>グッズの買い物メモ</h1>
+<p>「もう持っていないか」「送料はいくらか」「予算に入るか」を、買う前に確かめられます。</p>
+<div class="card">
+<label for="name" style="margin-top:0">買いたい物の名前</label><input type="text" id="name" maxlength="80" autocomplete="off" placeholder="例）公演プログラム">
+<div id="same" role="status"></div>
+<div class="two"><div><label for="price">値段（税込）</label><input type="number" id="price" min="0" inputmode="numeric" placeholder="円"></div><div><label for="qty">数</label><input type="number" id="qty" min="1" value="1" inputmode="numeric"></div></div>
+<label for="shop">買う場所</label><select id="shop"><option value="online">公式通販（キャトルレーヴオンライン）</option><option value="other">店舗・そのほか</option></select>
+<p id="err" role="alert"></p>
+<button class="btn" id="plan">買う予定に入れる</button>
+<p style="margin:8px 0 0"><button class="btn ghost" id="have">もう持っている物に入れる</button></p>
+</div>
+<div class="card count"><h2 style="margin-top:0">公式通販で払う金額</h2><div id="ship" role="status"></div>
+<div class="row"><button class="chip" data-m="takkyubin">宅急便</button><button class="chip" data-m="nekopos">ネコポス</button><button class="chip" id="cod">代金引換</button></div>
+<p class="fine">1回の支払いが税込6,000円以上で送料無料。6,000円未満は、宅急便770円、ネコポス360円です。ネコポスを選べない商品もあります。定期購読などは別の決まりです。正しい金額は、注文画面でご確認ください。</p></div>
+<div class="card"><h2 style="margin-top:0">今月の予算</h2><label for="limit">グッズに使える金額（円）</label><input type="number" id="limit" min="0" inputmode="numeric"><div id="bud" role="status"></div></div>
+<h2>買う予定</h2><div id="plans"></div>
+<h2>持っている物</h2><div id="haves"></div>
+<p><button class="btn ghost" id="csv">一覧をファイルに保存（CSV）</button></p>
+<p class="fine">入力は、この端末の中だけに保存します。ブラウザのデータを消すと、一覧も消えます。</p>
+<p class="fine">個人が運営する非公式のページで、宝塚歌劇団・阪急電鉄とは関係ありません。送料と手数料は、2027年1月1日に公式通販の「ご利用ガイド」と照合しました。変わることがあるので、<a href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイト</a>から通販のページでもご確認ください。</p>
+</main>
+<script type="module">
+import { shipping, budget, sum, lineTotal, yen, findSame, toCsv } from "./scripts/kaimono.mjs";
+const KEY="sumire-kaimono",$=(s)=>document.querySelector(s),f=(n)=>n.toLocaleString("ja-JP")+"円";
+const esc=(s)=>String(s??"").replace(/[&<>"]/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let st={items:[],limit:"",method:"takkyubin",cod:false};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.items))st={...st,...v}}catch{}
+const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));return true}catch{$("#err").textContent="この端末に保存できませんでした。画面を閉じると消えます。";return false}}
+function same(){const n=$("#name").value.trim(),r=findSame(n,st.items);
+  $("#same").innerHTML=!n?"":r.length?`<p class="warn"><b>似た名前の物が ${r.length} 件あります。</b><br>${r.slice(0,5).map((x)=>`${esc(x.item.name)}（${x.item.state==="have"?"持っている":"買う予定"}）`).join("<br>")}</p>`:st.items.length?`<p class="muted small">記録の中に、似た名前の物はありません。</p>`:""}
+function add(state){const name=$("#name").value.trim();if(!name){$("#err").textContent="名前を入れてください。";$("#name").focus();return}
+  if(state==="plan"&&!yen($("#price").value)){$("#err").textContent="値段を入れてください。";$("#price").focus();return}
+  $("#err").textContent="";
+  // 「もう持っている物」は買った日が分からないので、今月の予算には数えない
+  st.items.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,6),name,price:yen($("#price").value),qty:Math.max(1,yen($("#qty").value)),shop:$("#shop").value,state,date:""});
+  $("#name").value="";$("#price").value="";$("#qty").value=1;draw()}
+function item(x){return`<div class="it"><div><b>${esc(x.name)}</b><div class="muted small">${x.price?f(lineTotal(x)):"値段なし"}${x.qty>1?`（${x.qty}個）`:""}${x.date?`　${x.date} に購入`:""}${x.state==="plan"?`　${x.shop==="online"?"公式通販":"店舗など"}`:""}</div></div><div class="row">${x.state==="plan"?`<button class="btn sm" data-buy="${x.id}">買った</button>`:""}<button class="btn ghost sm" data-del="${x.id}" aria-label="${esc(x.name)}を消す">消す</button></div></div>`}
+function draw(){save();
+  const plans=st.items.filter((x)=>x.state==="plan"),haves=st.items.filter((x)=>x.state==="have").reverse(),s=shipping(sum(plans.filter((x)=>x.shop==="online")),st.method,st.cod);
+  $("#ship").innerHTML=!s.total?`<p>「公式通販」の買う予定を入れると、ここに出ます。</p>`:`<p class="big" style="margin:0">${s.over?"30万円以上は注文できません":f(s.pay)}</p>${s.over?`<p>公式通販は、1回30万円未満までです。注文を分けてください。</p>`:""}<p>商品 ${f(s.total)} ＋ 送料 ${f(s.ship)}${st.cod&&s.codFee?` ＋ 代引手数料 ${f(s.codFee)}`:""}</p>${s.free?`<p><b>送料無料になります。</b></p>`:`<p>送料無料まで <b>あと${f(s.gap)}</b>。${s.worthAdding?`${f(s.gap)}〜${f(s.ship)}の物なら、足しても支払いは増えません。`:"無料にするためだけに足すと、支払いは増えます。"}</p>`}`;
+  document.querySelectorAll("[data-m]").forEach((b)=>b.setAttribute("aria-pressed",b.dataset.m===st.method));$("#cod").setAttribute("aria-pressed",st.cod);
+  const b=budget(st.limit,st.items,today().slice(0,7));
+  $("#bud").innerHTML=b.limit?`<p class="big" style="margin:10px 0 0">${b.left<0?`${f(-b.left)} 超えます`:`あと ${f(b.left)}`}</p><p class="muted small">今月買った物 ${f(b.bought)}、買う予定 ${f(b.plan)}。送料と手数料は入れていません。予算は毎月同じ金額で数えます。</p>`:"";
+  $("#plans").innerHTML=plans.map(item).join("")||`<p class="muted">まだありません。</p>`;$("#haves").innerHTML=haves.map(item).join("")||`<p class="muted">まだありません。</p>`;
+  document.querySelectorAll("[data-buy]").forEach((e)=>e.onclick=()=>{const x=st.items.find((i)=>i.id===e.dataset.buy);x.state="have";x.date=today();draw()});
+  document.querySelectorAll("[data-del]").forEach((e)=>e.onclick=()=>{const x=st.items.find((i)=>i.id===e.dataset.del);if(confirm(`「${x.name}」を消しますか？`)){st.items=st.items.filter((i)=>i!==x);draw()}});same()}
+$("#name").oninput=same;$("#plan").onclick=()=>add("plan");$("#have").onclick=()=>add("have");
+$("#limit").value=st.limit;$("#limit").oninput=(e)=>{st.limit=e.target.value;draw()};
+document.querySelectorAll("[data-m]").forEach((b)=>b.onclick=()=>{st.method=b.dataset.m;if(st.method==="nekopos")st.cod=false;draw()});
+$("#cod").onclick=()=>{st.cod=!st.cod;if(st.cod)st.method="takkyubin";draw()};
+$("#csv").onclick=()=>{const u=URL.createObjectURL(new Blob([toCsv([["名前","値段","数","状態","買った日"],...st.items.map((x)=>[x.name,x.price,x.qty,x.state==="have"?"持っている":"買う予定",x.date])])],{type:"text/csv"}));const a=document.createElement("a");a.href=u;a.download="goods.csv";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+draw();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5af334d95d7d4a189152cf5d3066f963"}'></script><!-- End Cloudflare Web Analytics --></body></html>

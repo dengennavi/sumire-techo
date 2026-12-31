@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宝塚観劇の日のごはん｜開演時刻から店をさがす｜すみれ手帖</title>
+<meta name="description" content="宝塚大劇場と東京宝塚劇場の近くの店を、開演時刻と目的でさがせます。開演前は何時までに入ればよいか、終演後にまだ開いている店はどこか、手土産も。">
+<meta name="theme-color" content="#7b4fc9">
+<link rel="canonical" href="https://dengennavi.github.io/sumire-techo/gohan.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+h1,h2,.shop{overflow-wrap:anywhere}
+.chip{min-height:44px;padding:8px 14px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+#when{margin-top:16px}#when .chip{flex:1 1 120px;font-weight:700}
+.q{display:block;margin-top:14px}.q:first-child{margin-top:0}
+.sub{color:var(--muted);font-size:15px;margin:6px 0 0}
+.shop{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}
+.shop b{display:block;font-size:17px;line-height:1.5}
+.shop p{margin:4px 0;font-size:15px}
+.shop .when{font-size:17px;font-weight:700;color:var(--accent-ink)}
+.shop .where{color:var(--muted);font-size:14px}
+.note{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px;margin:10px 0}
+.shop p.note{margin:8px 0}
+summary{min-height:44px;display:flex;align-items:center}
+summary::before{content:"＋";margin-right:6px;color:var(--accent-ink)}details[open]>summary::before{content:"−"}
+.shop dl{margin:0;font-size:15px}.shop dt{margin-top:6px}.shop dd{color:var(--ink)}
+.go{display:flex;align-items:center;min-height:44px;font-size:15px}
+.fine{font-size:14px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--accent-ink);outline-offset:2px}
+@media (prefers-color-scheme:dark){:root{--accent-ink:#c3a6f5}}
+</style></head>
+<body style="padding-bottom:24px"><main>
+<p><a href="./">← すみれ手帖</a></p>
+<h1>観劇の日のごはん</h1>
+<p>劇場・開演・目的を選ぶと、間に合う店が出ます。</p>
+<div id="warn"></div>
+<div class="card">
+<b class="q" id="q1">劇場</b><div class="row" id="th" role="group" aria-labelledby="q1"></div>
+<b class="q" id="q2">開演</b><div class="row" id="day" role="group" aria-labelledby="q2"></div>
+<b class="q" id="q3">目的</b><div class="row" id="tag" role="group" aria-labelledby="q3"></div>
+<p class="sub" id="tagNote"></p>
+</div>
+<div id="out" aria-live="polite"><p class="muted">読み込み中…</p></div>
+<noscript><p>このページは、JavaScriptを使える設定で開いてください。</p></noscript>
+<p><a class="btn ghost" href="makuai.html">幕間に食べる・劇場の店を予約する</a></p>
+<details class="card"><summary>店の選び方と、時刻の決め方</summary>
+<p>広告や紹介料はありません。口コミの順位でもありません。店か施設の公式ページで営業時間を確かめられた店だけを、条件に合うものにしぼり、劇場から近い順に並べています。載っていない店が良くないという意味ではありません。</p>
+<p>終演は、公式の案内「休憩を含めて約3時間」から出した目安です。公演ごとに違います。</p>
+<p>こちらで決めた目安：食べ終わりは開演の1時間前、客席を出るのに10分、食べる時間は店ごとに30〜80分、歩く時間、目的の分け方。平日と土日で時間が違う店は、短いほうで計算しています。混む日は、もっと余裕を見てください。</p>
+<p>12時開演や新人公演の日など、上にない時刻の日は使えません。</p></details>
+<p class="fine">個人が運営する非公式のまとめで、宝塚歌劇団・阪急電鉄や、載せた店とは関係ありません。営業時間などは<span id="checked"></span>に公式ページで確認しました。変わることがあるので、行く前に店の公式ページでご確認ください。公演の情報は<a href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイト</a>へ。</p>
+</main>
+<script type="module">
+const $ = (id) => document.getElementById(id), KEY = "sumire-gohan";
+const el = (n, t, c) => { const e = document.createElement(n); if (t != null) e.textContent = t; if (c) e.className = c; return e; };
+const TAGS = [["", "すべて", ""], ["asa", "朝ごはん", "朝から開く店を、開演前だけ出します。"], ["hitori", "一人で", "軽い食事や飲み物だけでも頼みやすい形の店です。"], ["quick", "手早く", "セルフ式や、軽い食事の店です。"], ["oya", "親と", "席数があり、座って食べられる店です。段差や席の希望は、店にご確認ください。"], ["talk", "感想を話す", "座って過ごせる店です。混む日は長居を控えめに。"], ["zuka", "宝塚らしく", "公演にちなんだ品が、公式に案内されている店です。"], ["gift", "手土産", "開演前に買うか、終演後でも間に合うかを出します。"]];
+let s = { th: "takarazuka", day: "one13", tag: "", when: "before" }, M, D, today;
+const tagsFor = (th) => TAGS.filter((t) => t[0] !== "zuka" || th === "takarazuka");
+const jp = (d) => { const [y, m, x] = d.split("-").map(Number); return `${y}年${m}月${x}日`; };
+
+function chips(box, list, cur, on) {
+  box.replaceChildren(...list.map(([v, t]) => {
+    const b = el("button", t, "chip"); b.type = "button"; b.setAttribute("aria-pressed", v === cur);
+    b.onclick = () => { on(v); draw(); box.querySelector('[aria-pressed="true"]')?.focus(); };
+    return b;
+  }));
+}
+function card(x, when, guess) {
+  const c = el("div", null, "shop");
+  c.append(el("b", x.name), el("p", when, "when"));
+  if (guess) c.append(el("p", `目安です。${guess}。`, "where"));
+  c.append(el("p", x.place + (x.walk ? `（劇場から歩いて${x.walk}分ほど）` : ""), "where"), el("p", x.why));
+  if (s.tag === "oya") c.append(el("p", `予約：${x.book}`));
+  for (const n of M.activeNotes(x, today)) c.append(el("p", n, "note"));
+  const d = el("details"), l = el("dl");
+  d.append(el("summary", "営業時間・休み" + (x.price ? "・予約・価格" : "")), l);
+  for (const [k, v] of [["営業時間", x.hours], ["休み", x.off], ["予約", x.book], ["価格", x.price]]) if (v) l.append(el("dt", k), ...[v].flat().map((t) => el("dd", t)));
+  const a = el("a", x.link, "go"); a.href = x.url; a.rel = "nofollow noopener"; a.target = "_blank";
+  a.setAttribute("aria-label", `${x.name}：${x.link}を新しい画面で開く`);
+  c.append(d, a, el("p", `${jp(D.checked)}に確認。行く前に店の公式で確認してください。`, "where"));
+  return c;
+}
+function draw() {
+  if (!M.findDay(s.th, s.day)) s.day = M.DAYS[s.th][s.th === "tokyo" ? 1 : 0].id;
+  if (!tagsFor(s.th).some((t) => t[0] === s.tag)) s.tag = "";
+  chips($("th"), [["takarazuka", "宝塚大劇場"], ["tokyo", "東京宝塚劇場"]], s.th, (v) => { s.th = v; });
+  chips($("day"), M.DAYS[s.th].map((d) => [d.id, d.label]), s.day, (v) => { s.day = v; });
+  chips($("tag"), tagsFor(s.th), s.tag, (v) => { s.tag = v; });
+  $("tagNote").textContent = TAGS.find((t) => t[0] === s.tag)[2]; $("tagNote").hidden = !s.tag;
+  const out = [], none = (t) => el("p", t, "note");
+  if (s.tag === "gift") {
+    out.push(el("h2", "手土産"));
+    for (const g of M.giftPlan(D.gifts, s.th, s.day)) out.push(card(g.shop, !g.known ? "売店が開いている間" : g.after ? `終演後でも買えそう（${g.close}閉店）` : g.before ? "開演前に買う（終演後は間に合いません）" : "この開演時刻では、前後とも難しそうです", g.guess));
+  } else {
+    const r = M.plan(D.shops, s.th, s.day, s.tag), sum = el("div", null, "card count");
+    sum.append(el("b", `食べ終わりは ${r.by} までが目安`), el("p", `終演はおよそ ${r.end}。開演5分前には席へ。`, "sub")); out.push(sum);
+    const pre = s.tag === "asa" || s.when !== "after";
+    if (s.tag !== "asa") {
+      const row = el("div", null, "row"); row.id = "when"; row.setAttribute("role", "group"); row.setAttribute("aria-label", "いつ食べるか");
+      chips(row, [["before", `開演前（${r.before.length}軒）`], ["after", `終演後（${r.after.length}軒）`]], pre ? "before" : "after", (v) => { s.when = v; });
+      row.querySelectorAll("button").forEach((x) => { const f = x.onclick; x.onclick = () => { f(); document.querySelector('#when [aria-pressed="true"]')?.focus(); }; });
+      out.push(row);
+    }
+    out.push(el("h2", pre ? "開演前に食べる" : "終わってから寄る"));
+    if (pre && r.before.length) out.push(...r.before.map((x) => card(x.shop, x.from === x.to ? `開店の ${x.from} に入れば間に合いそう` : `${x.to} までに入店（${x.from} 開店）`, x.guess)));
+    else if (pre) out.push(none("余裕を持って間に合う店は、載せている中にはありません。軽く済ませて、幕間に食べる方法もあります。"));
+    else if (r.after.length) out.push(...r.after.map((x) => card(x.shop, `${x.from}ごろから、最後の注文 ${x.to} まで`, x.guess)));
+    else out.push(none("終演後に間に合う店は、載せている中にはありません。開演前に食べるか、帰り道の駅のまわりでさがしてください。"));
+  }
+  $("out").replaceChildren(...out);
+  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
+}
+try {
+  const [m, r] = await Promise.all([import("./scripts/gohan.mjs"), fetch("./data/gohan.json", { cache: "no-cache" })]);
+  if (!r.ok) throw new Error(r.status);
+  M = m; D = await r.json(); today = M.jstDay(Date.now());
+  try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && M.findDay(v.th, v.day) && TAGS.some((t) => t[0] === v.tag)) s = { th: v.th, day: v.day, tag: v.tag, when: v.when === "after" ? "after" : "before" }; } catch {}
+  $("checked").textContent = jp(D.checked);
+  const old = M.daysSince(D.checked, today);
+  if (today <= D.holidayUntil) $("warn").append(el("p", "年末年始は、休みや短い営業の店があります。時刻はふだんの営業時間で出しています。各店の色つきのお知らせと、店の公式ページを必ずご覧ください。", "note"));
+  if (old >= 45) $("warn").append(el("p", `店の情報を確認してから${old}日たっています。変わっているおそれがあるので、店の公式ページをご確認ください。`, "note"));
+  draw();
+} catch (e) { console.error(e); const b = el("button", "もう一度読み込む", "btn"); b.onclick = () => location.reload(); $("out").replaceChildren(el("p", "読み込めませんでした。電波のよいところで、もう一度お試しください。"), b); }
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5af334d95d7d4a189152cf5d3066f963"}'></script><!-- End Cloudflare Web Analytics --></body></html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自分の席メモ｜すみれ手帖</title>
+<meta name="description" content="観た席の見え方を、自分の端末の中だけに残すメモ。次に席を選ぶときの手がかりになります。">
+<meta name="theme-color" content="#7b4fc9">
+<link rel="canonical" href="https://dengennavi.github.io/sumire-techo/sekimemo.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.back{display:inline-block;padding:9px 0}
+.fine{font-size:14px;color:var(--muted)}
+.btn.sm{min-height:44px;font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--soft);color:var(--accent-ink)}
+.err{color:#c22;font-weight:700}
+table{font-size:15px}td,th{vertical-align:top}
+ul{padding-left:1.3em}li{margin:4px 0}
+.chip{min-height:44px;padding:6px 14px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.three{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px}
+.chip:focus-visible{outline:2px solid var(--accent)}
+@media (prefers-color-scheme:dark){:root{--accent-ink:#c3a6f5}.err{color:#ff8d8d}}
+</style></head>
+<body style="padding-bottom:24px"><main>
+<p><a class="back" href="./">← すみれ手帖</a></p>
+<h1>自分の席メモ</h1>
+<p>観た席の見え方を残して、次に選ぶときの手がかりにします。</p>
+<p class="warn">メモは、この端末の中だけに保存します。どこにも送りません。ブラウザのデータを消すとメモも消えます。大事なものは「文字でコピー」で控えてください。</p>
+<form id="f" class="card"><label for="t" style="margin-top:0">劇場</label><select id="t"><option value="taka">宝塚大劇場</option><option value="tokyo">東京宝塚劇場</option></select>
+<div class="three"><div><label for="floor">階</label><select id="floor"><option value="1">1階</option><option value="2">2階</option></select></div><div><label for="row">列</label><input id="row" type="number" inputmode="numeric" min="1" max="31" required></div><div><label for="number">番号</label><input id="number" type="text" maxlength="4" autocomplete="off" required></div></div>
+<label for="view">見え方</label><select id="view" required><option value="">選んでください</option><option value="good">よく見えた</option><option value="ok">ふつう</option><option value="bad">見えにくかった</option></select>
+<label class="check" style="border:0"><input id="opera" type="checkbox"><span>オペラグラスを使った</span></label>
+<label for="date">観た日（なくてもよい）</label><input id="date" type="date">
+<label for="text">ひとこと（なくてもよい・200字まで）</label><textarea id="text" maxlength="200" placeholder="例：花道は近い。銀橋は前の人で半分"></textarea>
+<p class="err" id="msg" role="alert"></p><button class="btn">メモを残す</button></form>
+<p id="done" role="status"></p>
+<div id="hint"></div><h2>これまでのメモ</h2><div id="list"></div>
+<p><button class="btn ghost" id="copy" hidden>文字でコピー</button></p>
+<noscript><p>このページは、JavaScriptを使える設定で開いてください。</p></noscript>
+<p><a class="btn ghost" href="seki.html">席の選び方と見え方を見る</a></p>
+<p class="fine">個人が運営する非公式のページで、宝塚歌劇団・阪急電鉄とは関係ありません。席の並びと席種は、2027年1月1日に公式の座席表で確かめました。申し込む前に<a href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイト</a>でご確認ください。</p>
+</main>
+<script type="module">
+import { THEATERS } from "./scripts/seki.mjs";
+import { VIEW, load, save, make, hints, toText } from "./scripts/sekimemo.mjs";
+const $ = (id) => document.getElementById(id), esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let store = { getItem: () => null, setItem() { throw new Error(); } }; try { store = localStorage; } catch {}
+let list = load(store);
+const q = new URLSearchParams(location.search);
+if (Object.hasOwn(THEATERS, q.get("t"))) $("t").value = q.get("t");
+if (["1", "2"].includes(q.get("floor"))) $("floor").value = q.get("floor");
+if (/^\d{1,2}$/.test(q.get("row") ?? "")) $("row").value = q.get("row");
+if (/^[LR]?\d{1,2}$/.test(q.get("number") ?? "")) $("number").value = q.get("number");
+function draw() {
+  $("copy").hidden = !list.length;
+  $("list").innerHTML = [...list].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id).map((x) => `<div class="card"><b>${THEATERS[x.t].name}<br>${esc(x.floor)}階${esc(x.row)}列${esc(x.number)}番</b><br><span class="tag">${VIEW[x.view]}</span> ${esc(x.grade)}席${x.opera ? "・オペラグラス使用" : ""}${x.date ? `<div class="fine">${esc(x.date.replaceAll("-", "/"))}</div>` : ""}${x.text ? `<p style="overflow-wrap:anywhere">${esc(x.text)}</p>` : ""}<div style="margin-top:8px"><button class="chip" data-del="${esc(x.id)}" aria-label="${esc(x.floor)}階${esc(x.row)}列${esc(x.number)}番のメモを消す">消す</button></div></div>`).join("") || `<p class="fine">まだありません。</p>`;
+  const h = hints(list);
+  $("hint").innerHTML = h.length ? `<h2>次に選ぶときの手がかり</h2><table><tr><th>範囲</th><th class="num">よく見えた</th><th class="num">ふつう</th><th class="num">見えにくい</th></tr>${h.map((x) => `<tr><td>${THEATERS[x.t].name}<br>${x.zone}</td><td class="num">${x.good}</td><td class="num">${x.ok}</td><td class="num">${x.bad}</td></tr>`).join("")}</table><p class="fine">自分のメモの数です。よく見えた範囲が上に来ます。</p>` : "";
+}
+$("f").onsubmit = (e) => {
+  e.preventDefault(); $("done").textContent = "";
+  const x = make({ t: $("t").value, floor: $("floor").value, row: $("row").value, number: $("number").value, date: $("date").value, view: $("view").value, opera: $("opera").checked, text: $("text").value }, Date.now());
+  if (x.error) return void ($("msg").textContent = x.error);
+  // 別の画面で足したメモを消さないよう、保存の直前に読み直す
+  const next = [...load(store), x];
+  if (!save(store, next)) return void ($("msg").textContent = "この端末では保存できませんでした。");
+  list = next; $("msg").textContent = ""; const t = $("t").value; e.target.reset(); $("t").value = t; for (const k of ["row", "number"]) $(k).value = ""; $("done").textContent = "メモを残しました。"; draw();
+};
+$("list").onclick = (e) => { const b = e.target.closest("[data-del]"); if (!b || !confirm("このメモを消しますか？")) return; const next = load(store).filter((x) => String(x.id) !== b.dataset.del); if (save(store, next)) { list = next; $("done").textContent = ""; draw(); } };
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText(toText(list)); $("copy").textContent = "コピーしました"; } catch { $("copy").textContent = "コピーできませんでした"; } setTimeout(() => ($("copy").textContent = "文字でコピー"), 2500); };
+draw();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5af334d95d7d4a189152cf5d3066f963"}'></script><!-- End Cloudflare Web Analytics --></body></html>

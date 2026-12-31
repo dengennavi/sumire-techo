@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宝塚歌劇 初めてのチケットの買い方｜すみれ手帖</title>
+<meta name="description" content="宝塚歌劇のチケットを初めて買う人へ。2つ選ぶと、公式での買い方が順番で出ます。友の会と共通ID＋のちがいも。">
+<meta name="theme-color" content="#7b4fc9">
+<link rel="canonical" href="https://dengennavi.github.io/sumire-techo/start.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.sub{color:var(--muted);font-size:15px}
+.fine{font-size:14px;color:var(--muted)}
+.chip,.btn.sm{min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.note{background:var(--soft);border-radius:10px;padding:12px;font-size:15px;margin:12px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--soft);color:var(--accent-ink)}
+fieldset{border:0;padding:0;margin:14px 0;min-width:0}legend{font-weight:700;padding:0}
+details summary{min-height:44px;padding:9px 0}
+body{overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent-ink);outline-offset:2px}
+.step{border-left:4px solid var(--accent);background:var(--card);border-radius:0 var(--r) var(--r) 0;padding:12px 14px;margin:10px 0}
+.step b,.sale b{display:block;font-size:17px}.step p{margin:4px 0 0;font-size:15px}
+.sale{padding:10px 0;border-bottom:1px solid var(--line)}
+td,th{font-size:15px;vertical-align:top}td:first-child{font-weight:700;width:5.5em}
+@media (prefers-color-scheme:dark){:root{--accent-ink:#c3a6f5}}
+</style></head>
+<body style="padding-bottom:24px"><main>
+<p><a href="./">← すみれ手帖</a></p>
+<h1>宝塚歌劇 初めてのチケットの買い方</h1>
+<p>初めてなら、<b>無料の「宝塚歌劇共通ID」に登録して、公式の「宝塚歌劇Webチケットサービス」で買う</b>のが基本です。有料の会員にならなくても買えます。</p>
+<div id="ask"></div><div id="ans"></div>
+<noscript><p>1. 宝塚歌劇共通ID（無料）に登録する。2. 公式のWebチケットサービスで残席を見る。3. なければ、公式リセールを見る。</p></noscript>
+<p><a class="btn" href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイトを開く</a></p>
+<p class="sub">「チケット購入」から進めます。劇場や公演によって、買い方がちがうことがあります。</p>
+<div class="note"><b>公式に似せた販売サイトに注意</b><br>公演の画像を使い、正規の窓口のように見せる販売サイトがあると、公式が注意を呼びかけています。公式リセール以外での転売は、公式の規約で禁止されています。</div>
+<details><summary>インターネットで買うのが難しいとき</summary><p>宝塚大劇場・バウホール・東京宝塚劇場の通常公演は、Webに残席があるときだけ、電話でも買えます。電話の受付が始まる日は公演ごとにちがいます。公式サイトの各公演の「チケット」でご確認ください。</p></details>
+<details><summary>買えたあと、当日の入り方</summary><p>宝塚大劇場・バウホール・東京宝塚劇場は、共通IDで買った人は、マイページに出るQRコードを劇場の改札口でかざして入ります。友の会の先行販売で買った人は、会員証カードです。そのほかの劇場は、公演ごとに受取方法がちがいます。</p><p>行けなくなったときは、公式リセールに出せる公演があります。出せるのは、公演の前日18:00までです。売れたときは、代金の10%が手数料になります。</p></details>
+<details><summary>有料の会員になるか迷ったら</summary><table><tr><th></th><th>共通ID＋（プラス）</th><th>宝塚友の会</th></tr><tr><td>費用<br>（税込）</td><td>月770円</td><td>年3,300円と、入会金1,100円</td></tr><tr><td>先行の抽選</td><td>宝塚大劇場・東京宝塚劇場の、一部の日時と席。初日・新人公演・千秋楽・貸切公演・SS席は対象外</td><td>貸切公演を除く公演</td></tr><tr><td>始まる<br>まで</td><td>いつでも加入・解約できる</td><td>審査あり。会員証が届いてから使える。届くまで通常3〜4週間、1か月以上のことも</td></tr></table><p class="sub">両方に同時には入れません。会員になっても、当たるとは限りません。費用と条件は変わることがあるので、入る前に公式でご確認ください。</p></details>
+<p class="fine">個人が運営する非公式のページで、宝塚歌劇団・阪急電鉄とは関係ありません。買い方の説明は、2027年1月1日に公式サイトで確認しました。買う前に、必ず<a href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイト</a>で日時と条件をご確認ください。<span id="updated"></span></p>
+</main>
+<script type="module">
+import { STEPS, plan, resaleNote } from "./scripts/start.mjs";
+import { esc, chips, render, fmt, loadRounds, upcoming, dataNote, dataDates } from "./scripts/planner.mjs";
+const $ = (i) => document.getElementById(i), q = { when: "soon", member: "none" };
+let data = null, failed = false;
+function sales() {
+  if (failed) return `<div class="note">発売日を読み込めませんでした。公式サイトでご確認ください。</div>`;
+  if (!data) return "";
+  const l = upcoming(data.rounds, { member: "none" }, Date.now()).slice(0, 5);
+  return `<h2>これからの一般前売</h2>${dataNote(data, Date.now())}${l.length ? l.map(({ r }) => `<div class="sale"><b>${fmt(r.start)} 発売</b>${esc(r.troupe)} ${esc(r.show)}<div class="sub">${esc(r.venue)}${r.start.length > 10 ? "" : "・時刻は公式でご確認ください"}${r.seller === "umegei" ? "・梅田芸術劇場と各プレイガイドでの販売" : r.seller ? "" : "・買い方は公式でご確認ください"}${r.conflict ? "・日程が変わった可能性があります" : ""}</div></div>`).join("") : "<p>いま載せられる日程はありません。</p>"}`;
+}
+function draw() {
+  render($("ask"), `<fieldset><legend>観たい公演は</legend>${chips("when", [["soon", "もう発売が始まっている"], ["later", "これから発売"]], q.when)}</fieldset><fieldset><legend>有料の会員ですか</legend>${chips("member", [["none", "会員ではない"], ["idplus", "共通ID＋"], ["friends", "宝塚友の会"]], q.member)}</fieldset>`);
+  $("ans").innerHTML = `<h2>あなたの買い方の順番</h2>${plan(q).map((k, i) => `<div class="step"><b>${i + 1}. ${esc(STEPS[k].t)}</b><p>${esc(STEPS[k].d)}${k === "resale" ? resaleNote(q.member) : ""}</p></div>`).join("")}${q.when === "later" ? sales() : ""}`;
+}
+$("ask").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { Object.assign(q, b.dataset); draw(); } });
+draw();
+try { data = await loadRounds(); $("updated").textContent = dataDates(data); } catch (e) { console.error(e); failed = true; }
+draw();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5af334d95d7d4a189152cf5d3066f963"}'></script><!-- End Cloudflare Web Analytics --></body></html>

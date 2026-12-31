@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>観劇プログラムの手放し方と、半券の残し方｜すみれ手帖</title>
+<meta name="description" content="たまった観劇プログラムの手放し方と、チケットの半券をきれいに残す方法。渡す前の確認と、録画ディスクの注意もまとめました。">
+<meta name="theme-color" content="#7b4fc9">
+<link rel="canonical" href="https://dengennavi.github.io/sumire-techo/nokosu.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.fine{font-size:14px;color:var(--muted)}
+.chip,.btn.sm{min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+@media (prefers-color-scheme:dark){:root{--accent-ink:#c3a6f5}}
+h2{scroll-margin-top:12px}
+td,th{vertical-align:top}td{font-size:15px;padding:10px 4px}td:first-child{width:36%}
+</style></head>
+<body style="padding-bottom:24px"><main>
+<p><a href="./">← すみれ手帖</a></p>
+<h1>プログラムの手放し方と、半券の残し方</h1>
+<div class="row"><a class="btn ghost" href="#program">プログラムを手放す</a><a class="btn ghost" href="#hanken">半券を残す</a></div>
+<h2 id="program">プログラムの手放し方</h2>
+<div class="card count"><b>先に「残す物」を決めます。残りは、1つの方法でまとめて手放すと楽です。</b></div>
+<h3>1. 残す物を決める</h3>
+<label class="check"><input type="checkbox"><span>初めて観た公演、いちばん好きな公演は残す</span></label><label class="check"><input type="checkbox"><span>この1年で開いた物は残す</span></label><label class="check"><input type="checkbox"><span>迷う物は箱に入れ、日付を書いて半年後に見直す</span></label>
+<h3>2. 方法を選ぶ</h3>
+<table><thead><tr><th>方法</th><th>先に確かめること</th></tr></thead><tbody>
+<tr><td><b>友人に譲る</b></td><td>ほしい公演だけ選んでもらう</td></tr>
+<tr><td><b>古書店などに売る</b></td><td>送料、値段がつかない物の扱い、断ったときの返送料</td></tr>
+<tr><td><b>フリマに出す</b></td><td>送料と手数料を引いて、いくら残るか</td></tr>
+<tr><td><b>資源ごみに出す</b></td><td>お住まいの市区町村の出し方と曜日</td></tr></tbody></table>
+<h3>3. 渡す前に見る</h3>
+<label class="check"><input type="checkbox"><span>手紙・チケット・写真がはさまっていない</span></label><label class="check"><input type="checkbox"><span>名前や住所を書いたところがない</span></label><label class="check"><input type="checkbox"><span>折れ・書き込み・しみを相手に伝えた</span></label>
+<h3>気をつけること</h3>
+<div class="warn"><p style="margin-top:0"><b>放送を録画したディスクは、売ることも譲ることもできません。</b>公式が、禁止されていると案内しています。</p>
+<p><b>中のページや舞台写真を写して、ネットに載せない。</b>公式は、出演者の写真やチラシなどの流用を断っています。</p>
+<p style="margin-bottom:0"><b>自分で使っていた物を売るだけなら、古物商の許可は要りません。</b>買い取って売るときは要ります（熊本県警の案内）。</p></div>
+<h2 id="hanken">半券の残し方</h2>
+<div class="card count"><b>先に写真かコピーを取り、本物は暗くて涼しい所へ。</b><p style="margin:6px 0 0">熱で文字を出す紙（感熱紙）は、光・熱・水・こすれに弱い紙です。券の紙の種類が分からなくても、写しがあれば安心です。</p></div>
+<h3>ファイルに入れる（いちばん簡単）</h3>
+<p>透明のポケットに、日付の順に入れます。「可塑剤（かそざい）を含まない」と書かれた物を選びます。感熱紙のメーカーは、可塑剤や溶剤を含む物にふれさせないよう案内しています。</p>
+<h3>ノートに貼る</h3>
+<p>感想といっしょに残せます。のりで文字が変わるのが心配なら、写しを貼り、本物は別にしまいます。</p>
+<h3>スマホの券だったとき</h3>
+<p>紙の半券は残りません。日付・公演名・劇場・席を、ノートやスマホのメモに書いておきます。</p>
+<div class="warn"><b>SNSに載せる前に</b><br>名前・会員番号・バーコード・QRコードが写っていないか、お確かめください。</div>
+<p class="fine">残す物の決め方やしまい方は、すみれ手帖からの提案です。印を付けた所は、この端末の中だけに残ります。</p>
+<p class="fine">個人が運営する非公式のページで、宝塚歌劇団・阪急電鉄とは関係ありません。公式の決まりなどの確認日：2027年1月1日。変わることがあるので、<a href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイト</a>でもご確認ください。</p>
+</main>
+<script type="module">
+const KEY = "sumire-nokosu", box = [...document.querySelectorAll(".check input")];
+try { const v = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(v)) box.forEach((b, i) => (b.checked = v[i] === true)); } catch {}
+box.forEach((b) => (b.onchange = () => { try { localStorage.setItem(KEY, JSON.stringify(box.map((x) => x.checked))); } catch {} }));
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5af334d95d7d4a189152cf5d3066f963"}'></script><!-- End Cloudflare Web Analytics --></body></html>

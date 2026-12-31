@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宝塚の幕間の時間割｜30分で食べる・劇場の店の予約｜すみれ手帖</title>
+<meta name="description" content="宝塚歌劇の幕間（約30分）に、お手洗いと食事をどう済ませるかを分刻みで出します。客席での飲食の決まり、宝塚大劇場の店の予約方法も。">
+<meta name="theme-color" content="#7b4fc9">
+<link rel="canonical" href="https://dengennavi.github.io/sumire-techo/makuai.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+h1,h2{overflow-wrap:anywhere}
+.chip{min-height:44px;padding:8px 16px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.q{display:block;margin-top:14px}.q:first-child{margin-top:0}
+.steps{list-style:none;padding:0;margin:0 0 14px}
+.steps li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps .t{flex:none;width:6.2em;font-weight:700;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.steps.clock .t{width:7.4em}
+.steps li.now{background:var(--soft);border-radius:10px;padding:12px 8px}
+#left{font-weight:700;margin:10px 0 0}#left:empty{display:none}
+.sub{color:var(--muted);font-size:15px}
+.card dt:first-child{margin-top:0}.card dd{color:var(--ink)}
+.fine{font-size:14px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--accent-ink);outline-offset:2px}
+@media (prefers-color-scheme:dark){:root{--accent-ink:#c3a6f5}}
+</style></head>
+<body style="padding-bottom:24px"><main>
+<p><a href="./">← すみれ手帖</a></p>
+<h1>幕間の時間割</h1>
+<p>幕間は約30分。食べ方を選ぶと、何分までに何をするかが出ます。</p>
+<div class="card"><b class="q" id="q1">食べ方</b><div class="row" id="mode" role="group" aria-labelledby="q1"></div>
+<b class="q" id="q2">休憩の長さ</b><div class="row" id="len" role="group" aria-labelledby="q2"></div></div>
+<p class="warn" id="warn" role="status" hidden></p>
+<div class="card"><ol class="steps" id="steps"></ol>
+<button class="btn" id="go" type="button">いま休憩に入った</button><p id="left" role="status"></p></div>
+<noscript><p>時間割を出すには、JavaScriptを使える設定で開いてください。</p></noscript>
+<p class="sub">割り振りはこちらの目安です。公式も、休憩中はお手洗いが混むと案内しています。列が長い日は、先に並んでください。その日の休憩の長さは、劇場の案内でご確認ください。</p>
+
+<h2>客席で食べてよい？</h2>
+<div class="card"><b>休憩中はよい。上演中は控える。</b>
+<p>公式の決まり：改札の中も外も飲食できます。缶とびんは客席に持ち込まず、飲み物はふた付きの入れ物にするよう案内しています。</p>
+<p class="sub">こちらの提案：においや音が少なく、こぼれにくいものが気楽です。</p></div>
+
+<h2>宝塚大劇場で食べる</h2>
+<div class="card"><dl>
+<dt>予約して食べる</dt><dd>洋食「フェリエ」と和食「くすのき」。一般前売が始まった翌日の朝10時から、行く日の前日16時まで、ネットで予約できます。席に限りがあります。</dd>
+<dt>11時公演の幕間は別</dt><dd>ネットでは予約できません。当日の朝10時から、店の前で受け付けます。</dd>
+<dt>喫茶・軽食「ブライト」</dt><dd>13時公演の幕間は予約が必要です。申し込み方は劇場でご確認ください。</dd>
+<dt>予約なしで</dt><dd>改札の中のラウンジ（サンドイッチ600円、コーヒー500円）と2階の売店（お菓子・飲み物）。改札の外にはカフェテリア「フルール」があります。</dd></dl></div>
+
+<h2>東京宝塚劇場で食べる</h2>
+<div class="card"><dl>
+<dt>2階「カフェ ド ルポ」</dt><dd>開場中と幕間に開く喫茶です。飲み物とデザートがあります。</dd>
+<dt>4階の売店</dt><dd>軽食とおみやげがあります。</dd></dl></div>
+
+<p><a class="btn ghost" href="gohan.html">開演前と終演後の店をさがす</a></p>
+<p class="fine">個人が運営する非公式のまとめで、宝塚歌劇団・阪急電鉄とは関係ありません。決まり・予約・価格は2027年1月1日に公式の案内で確認しました。変わることがあるので、行く前に<a href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイト</a>の「劇場案内」でご確認ください。</p>
+</main>
+<script type="module">
+import { breakPlan, tooShort, running, MODES } from "./scripts/makuai.mjs";
+const $ = (id) => document.getElementById(id), KEY = "sumire-makuai";
+let s = { n: 30, mode: "seat", start: 0 };
+try { const v = JSON.parse(localStorage.getItem(KEY)); if (v) { breakPlan(v.n, v.mode); s = { n: v.n, mode: v.mode, start: running(v.start, v.n, Date.now()) ? v.start : 0 }; } } catch {}
+const el = (n, t, c) => { const e = document.createElement(n); if (t != null) e.textContent = t; if (c) e.className = c; return e; };
+function chips(box, l, cur, on) {
+  box.replaceChildren(...l.map(([v, t]) => { const b = el("button", t, "chip"); b.type = "button"; b.setAttribute("aria-pressed", v === cur); b.onclick = () => { on(v); draw(); box.querySelector('[aria-pressed="true"]')?.focus(); }; return b; }));
+}
+const clock = (m) => new Date(s.start + m * 6e4).toLocaleTimeString("ja-JP", { hour: "numeric", minute: "2-digit" });
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
+function draw() {
+  chips($("mode"), MODES, s.mode, (v) => { s.mode = v; });
+  chips($("len"), [20, 25, 30, 35].map((x) => [x, x + "分"]), s.n, (v) => { s.n = v; });
+  $("steps").classList.toggle("clock", !!s.start);
+  $("steps").replaceChildren(...breakPlan(s.n, s.mode).map((x) => { const li = el("li"); li.dataset.from = x.from; li.dataset.to = x.to; li.append(el("span", s.start ? `${clock(x.from)}〜${clock(x.to)}` : `${x.from}〜${x.to}分`, "t"), el("span", x.label)); return li; }));
+  const w = tooShort(s.n, s.mode); $("warn").hidden = !w; $("warn").textContent = w ? "この長さでは慌ただしくなります。飲み物だけにするか、終演後に食べるほうが楽です。" : "";
+  $("go").textContent = s.start ? "時刻の表示をやめる" : "いま休憩に入った"; save(); tick();
+}
+function tick() {
+  if (!s.start) { $("left").textContent = ""; return; }
+  const m = (Date.now() - s.start) / 6e4, r = Math.ceil(s.n - m);
+  for (const li of $("steps").children) li.classList.toggle("now", m >= +li.dataset.from && m < +li.dataset.to);
+  const t = r > 0 ? `あと${r}分` : "休憩が終わる時刻です。携帯の電源を切ってください。"; if ($("left").textContent !== t) $("left").textContent = t;
+}
+$("go").onclick = () => { s.start = s.start ? 0 : Date.now(); draw(); };
+document.addEventListener("visibilitychange", tick); setInterval(tick, 5000); draw();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5af334d95d7d4a189152cf5d3066f963"}'></script><!-- End Cloudflare Web Analytics --></body></html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宝塚のファンレターの宛先｜すみれ手帖</title>
+<meta name="description" content="宝塚歌劇の出演者へのファンレターの宛先。東京宝塚劇場で公演中の人は東京へ、ほかの劇場で公演中の人は宝塚歌劇団へ。公式のよくあるご質問と照合しています。">
+<meta name="theme-color" content="#7b4fc9">
+<link rel="canonical" href="https://dengennavi.github.io/sumire-techo/tegami.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.fine{font-size:14px;color:var(--muted)}
+.chip,.btn.sm{min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+@media (prefers-color-scheme:dark){:root{--accent-ink:#c3a6f5}}
+.addr{font-size:18px;line-height:1.8;margin:8px 0 12px;overflow-wrap:anywhere}
+</style></head>
+<body style="padding-bottom:24px"><main>
+<p><a href="./">← すみれ手帖</a></p>
+<h1>ファンレターの宛先</h1>
+<p><b>東京宝塚劇場の公演に出ている人は、東京へ。ほかの劇場なら、宝塚歌劇団へ。</b></p>
+<div class="card count"><b>東京宝塚劇場の公演に出ている人</b>
+<p class="addr" id="tokyo">〒100-0006<br>東京都千代田区有楽町1丁目1番3号<br>（東京宝塚ビル）<br>東京宝塚劇場</p>
+<button class="btn ghost" data-c="tokyo">この宛先をコピー</button></div>
+<div class="card count"><b>ほかの劇場の公演に出ている人</b>
+<p class="addr" id="main">〒665-8585<br>宝塚市栄町1丁目1番57号<br>宝塚歌劇団</p>
+<button class="btn ghost" data-c="main">この宛先をコピー</button>
+<p class="fine" style="margin:10px 0 0">宝塚市は兵庫県です。公演に出ていない時期の宛先は、公式に書き分けがありません。迷うときは公式でご確認ください。</p></div>
+<p id="msg" role="status" class="fine"></p>
+<p><b>どちらの宛先でも、組名と出演者名を書きます。</b></p>
+<div class="card"><label for="tr" style="margin-top:0">今どこで公演中か見る</label><select id="tr"><option value="">組を選んでください</option><option>花組</option><option>月組</option><option>雪組</option><option>星組</option><option>宙組</option></select><div id="now" role="status"></div></div>
+<h2>出す前に</h2>
+<ul><li>着くころも、その劇場で公演中か確かめる</li><li>切手の料金を確かめる</li></ul>
+<p class="fine">この2つは、すみれ手帖からの提案です。</p>
+<h2>退団した人へは</h2>
+<p>宝塚歌劇団からは届けてもらえません。公式は、届けられるのは在団中の出演者への手紙だけ、と案内しています。退団した人の連絡先も分からないそうです。</p>
+<h2>お花は</h2>
+<p><b>受け取ってもらえません。</b>公式は、花のお届けものをすべて断っています。送っても、受け取りを断られます。</p>
+<p>手紙と花のほかの物は、今の決まりを確かめられませんでした。公式でご確認ください。</p>
+<p><a class="btn ghost" href="https://kageki.hankyu.co.jp/" rel="nofollow">公式サイトを開く</a></p>
+<p class="fine">個人が運営する非公式のページで、宝塚歌劇団・阪急電鉄とは関係ありません。宛先は、2027年1月1日に公式の「よくあるご質問」と照合しました。変わることがあるので、出す前に公式でもご確認ください。手紙のお預かりや転送はしていません。</p>
+</main>
+<script type="module">
+import { runningNow, advice } from "./scripts/tegami.mjs";
+const $ = (s) => document.querySelector(s), esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), md = (d) => `${+d.slice(5, 7)}月${+d.slice(8, 10)}日`;
+let events = null, failed = false;
+document.querySelectorAll("[data-c]").forEach((b) => (b.onclick = async () => {
+  const text = $("#" + b.dataset.c).innerText; let ok = true;
+  try { await navigator.clipboard.writeText(text); } catch { ok = false; }
+  b.textContent = ok ? "コピーしました" : "コピーできません。文字を長押ししてください"; $("#msg").textContent = ok ? "宛先をコピーしました。組名と出演者名を書き足してください。" : "";
+  setTimeout(() => (b.textContent = "この宛先をコピー"), 4000);
+}));
+function draw() {
+  const t = $("#tr").value; if (!t) return void ($("#now").innerHTML = "");
+  if (!events) return void ($("#now").innerHTML = failed ? "<p>日程を読み込めませんでした。公式でご確認ください。</p>" : "<p>読み込み中…</p>");
+  const run = runningNow(events, t, today), a = advice(run, today);
+  $("#now").innerHTML = run.length ? `<p>${run.map((r) => `<b>${esc(r.venue)}</b>（${md(r.end)}まで）`).join("<br>")}</p><p>${{ tokyo: "この公演に出ている人は、東京の宛先です。", soon: "この公演はもうすぐ終わります。着く日も考えて、公式で宛先をご確認ください。", main: "この公演に出ている人は、宝塚歌劇団の宛先です。", both: "出ている劇場によって宛先が変わります。" }[a]}</p><p class="fine" style="margin-bottom:0">組の全員が出ているとは限りません。出演者は公式でご確認ください。</p>` : `<p style="margin-bottom:0">手元の日程では、今日が期間に入る公演が見つかりません。公式でご確認ください。</p>`;
+}
+$("#tr").onchange = draw;
+const get = async (f) => { const r = await fetch("data/" + f, { cache: "no-cache" }); if (!r.ok) throw new Error(f); return (await r.json()).events || []; };
+const got = await Promise.allSettled([get("schedule.json"), get("friends-plan.json")]);
+if (got.some((x) => x.status === "fulfilled")) events = got.flatMap((x) => x.value || []); else failed = true;
+draw();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5af334d95d7d4a189152cf5d3066f963"}'></script><!-- End Cloudflare Web Analytics --></body></html>

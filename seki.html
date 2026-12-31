@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宝塚の席の選び方と見え方｜すみれ手帖</title>
+<meta name="description" content="宝塚大劇場と東京宝塚劇場の席を、目的から選べます。チケットの列と番号を入れると、席種・およその位置・観た人の感想が出ます。">
+<meta name="theme-color" content="#7b4fc9">
+<link rel="canonical" href="https://dengennavi.github.io/sumire-techo/seki.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.back{display:inline-block;padding:9px 0}
+.fine{font-size:14px;color:var(--muted)}
+.btn.sm{min-height:44px;font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--soft);color:var(--accent-ink)}
+.err{color:#c22;font-weight:700}
+table{font-size:15px}td,th{vertical-align:top}
+ul{padding-left:1.3em}li{margin:4px 0}
+.chip{min-height:44px;padding:6px 14px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.three{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px}
+.map svg{display:block;width:100%;max-width:420px;margin:8px auto}
+.map .st{fill:var(--line)}.map .on{fill:var(--accent)}.map .stage{fill:var(--soft);stroke:var(--muted)}.map .gin{fill:none;stroke:var(--muted);stroke-width:2}
+.map .me{fill:#e0245e;stroke:#fff;stroke-width:2}.map text{fill:var(--ink);font-size:14px;text-anchor:middle;font-weight:700}.map .s{font-size:11px;font-weight:400}
+.voice{border-left:4px solid var(--accent);padding:4px 0 4px 12px;margin:10px 0}.voice.near{border-left-color:var(--line)}
+dl.a dt{margin-top:12px}dl.a dd{color:var(--ink)}
+#out{scroll-margin-top:8px}
+@media (prefers-color-scheme:dark){:root{--accent-ink:#c3a6f5}.err{color:#ff8d8d}}
+</style></head>
+<body style="padding-bottom:24px"><main>
+<p><a class="back" href="./">← すみれ手帖</a></p>
+<h1>宝塚の席の選び方と見え方</h1>
+<div class="card count"><b>迷ったら</b><ul style="margin:6px 0 0">
+<li>表情を近くで見たい → <b>1階の10列目くらいまで</b></li>
+<li>踊りや舞台全体を見たい → <b>2階のS席</b></li>
+<li>前の人の頭が気になる → <b>前が通路の列</b>（大劇場は1階22列目、東京は1階21列目）</li>
+<li>費用をおさえたい → <b>B席とオペラグラス</b></li></ul>
+<p class="fine" style="margin:8px 0 0">観た人の感想をもとにした目安です。</p></div>
+<h2 id="h-t">1. 劇場を選ぶ</h2>
+<div class="row" id="theater" role="group" aria-labelledby="h-t"><button class="chip" data-t="taka">宝塚大劇場</button><button class="chip" data-t="tokyo">東京宝塚劇場</button></div>
+<h2 id="h-m">2. どちらですか</h2>
+<div class="row" id="mode" role="group" aria-labelledby="h-m"><button class="chip" data-m="pick">これから選ぶ</button><button class="chip" data-m="seat">席が決まった</button></div>
+<section id="pick"><h2 id="h-p">3. 大事にしたいこと</h2><div class="row" id="purposes" role="group" aria-labelledby="h-p"></div></section>
+<section id="seat" hidden><h2>3. チケットの席を入れる</h2><form id="f"><div class="three"><div><label for="floor">階</label><select id="floor"><option value="1">1階</option><option value="2">2階</option></select></div><div><label for="row">列</label><select id="row"></select></div><div><label for="num">番号</label><input id="num" type="text" maxlength="4" autocomplete="off" aria-describedby="numhelp"></div></div><p class="fine" id="numhelp"></p><button class="btn">見え方を調べる</button></form></section>
+<div id="out" aria-live="polite"></div>
+<noscript><p>席を調べる部分は、JavaScriptを使える設定で開いてください。</p></noscript>
+<h2>席の場所は選べる？（公式）</h2>
+<dl class="a"><dt>友の会の先行販売（抽選）</dt><dd>選べるのは席種までです。席の場所も抽選で決まります。2枚で申し込むと、並んだ席になります。</dd><dt>一般前売（公式のWebチケットサービス）</dt><dd>「席位置こだわり予約」で席を選べます。公演によっては「おまかせ予約」だけのことがあります。</dd></dl>
+<h2>料金（公式・一般公演・税込）</h2>
+<table><tr><th>席種</th><th class="num">大劇場</th><th class="num">東京</th></tr>
+<tr><td>SS席</td><td class="num">14,000円</td><td class="num">14,000円</td></tr><tr><td>S+席</td><td class="num">10,500円</td><td class="num">なし</td></tr><tr><td>S席</td><td class="num">8,000円</td><td class="num">11,000円</td></tr><tr><td>A席</td><td class="num">5,500円</td><td class="num">5,500円</td></tr><tr><td>B席</td><td class="num">3,500円</td><td class="num">3,500円</td></tr><tr><td>立見</td><td class="num">3,500円</td><td class="num">1,500円</td></tr></table>
+<p class="fine">S席は、両劇場とも1階と2階の両方にあります。立見は、大劇場が1階のいちばん後ろ、東京が2階のいちばん後ろです。友の会の「割引指定公演」は、先行販売で買うとSS席以外が500円引きです。</p>
+<h2>1階と2階、どちらがいい？（感想から）</h2>
+<table><tr><th></th><th>1階</th><th>2階</th></tr><tr><th>よい所</th><td>近くて迫力がある。客席に降りる場面は1階が中心</td><td>全体と踊りの隊形が見える。前の人が気になりにくい</td></tr><tr><th>気になる所</th><td>傾きがゆるく、前の人の頭が重なることがある</td><td>顔は小さい。後ろの席は大階段の上が切れやすい</td></tr></table>
+<p>S席で「1階の後ろ」と「2階の前」に迷ったら、2階の前をすすめる人が多めでした。</p>
+<h2>言葉の意味</h2>
+<dl class="a"><dt>下手（しもて）・上手（かみて）</dt><dd>客席から見て、左が下手、右が上手です。席の番号は左から順に大きくなります。</dd><dt>銀橋（ぎんきょう）</dt><dd>舞台の前に張り出した、細い通路です。</dd><dt>花道</dt><dd>舞台の左右のはしの通り道です。</dd></dl>
+<h2>「声」の数について</h2>
+<p class="fine">「声」は、公開されている感想を書いた人の数です。「まとめ記事」は、感想を集めた記事の数です。どちらも、このサイトで読んだ範囲の数で、言葉は言い換えています。書き手が実際に全部の席に座ったわけではありません。多くは2026年に大劇場の席種が変わる前の感想です。見え方は、前の人の背の高さ、公演の装置、視力で変わります。</p>
+<p class="fine">個人が運営する非公式のページで、宝塚歌劇団・阪急電鉄とは関係ありません。席の並び・席種・料金は、2027年1月1日に公式の座席表で確かめました。申し込む前に<a href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイト</a>でご確認ください。</p>
+</main>
+<script type="module">
+import { THEATERS, BLOCK_NAME, PURPOSES, findSeat, numbersIn, viewNotes, countLabel, tips, diagram } from "./scripts/seki.mjs";
+const $ = (id) => document.getElementById(id), yen = (n) => n.toLocaleString("ja-JP") + "円", KEY = "sumire-seki";
+let t = "taka", mode = "pick", purpose = "";
+try { const s = localStorage.getItem(KEY); if (Object.hasOwn(THEATERS, s)) t = s; } catch {}
+const press = (box, k, v) => box.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset[k] === v));
+const voice = (x, near) => `<div class="voice${near ? " near" : ""}"><span class="tag">${countLabel(x)}</span><br>${x.text}</div>`;
+$("purposes").innerHTML = PURPOSES.map((p) => `<button class="chip" data-p="${p.id}">${p.name}</button>`).join("");
+function rows() {
+  const n = THEATERS[t].rows[$("floor").value], old = Number($("row").value);
+  $("row").innerHTML = Array.from({ length: n }, (_, i) => `<option value="${i + 1}">${i + 1}列</option>`).join("");
+  if (old && old <= n) $("row").value = old;
+  $("numhelp").textContent = t === "taka" ? "チケットのとおりに入れます。左右のいちばん端は L3、R2 のような番号です。" : "チケットのとおりに、数字で入れます。";
+}
+function showPurpose() {
+  const p = PURPOSES.find((x) => x.id === purpose); if (!p) return void ($("out").innerHTML = "");
+  const a = p[t];
+  $("out").innerHTML = `<div class="card"><h2 style="margin-top:0">${p.name}<br><span class="fine">${THEATERS[t].name}</span></h2><dl class="a"><dt>合いそうな席</dt><dd><b>${a.good}</b></dd><dt>合いにくい席</dt><dd>${a.bad}</dd><dt>理由</dt><dd>${p.why}</dd></dl><p><span class="tag">もと：${p.kind}</span></p>${p.link ? `<p><a class="btn ghost" href="gekijo.html">段差・お手洗いの案内を見る</a></p>` : ""}${a.z.length ? `<div class="map">${diagram(t, { zones: a.z })}</div><p class="fine">色のついた所が、合いそうな範囲です。自作の略図で、形や大きさは正確ではありません。</p>` : ""}</div>`;
+}
+function showSeat() {
+  const f = Number($("floor").value), r = Number($("row").value), s = findSeat(t, f, r, $("num").value);
+  if (!s.ok) return void ($("out").innerHTML = `<div class="card"><p class="err" style="margin-top:0">その番号は、座席表のこの列にありません。</p><p>${THEATERS[t].name} ${f}階${r}列にある番号：<b>${numbersIn(t, f, r)}</b></p><p style="margin-bottom:0">劇場・階・列・番号を、チケットで確かめてください。</p></div>`);
+  const v = viewNotes(s), q = new URLSearchParams({ t, floor: s.floor, row: s.row, number: s.label });
+  $("out").innerHTML = `<div class="card"><h2 style="margin-top:0">${THEATERS[t].name}<br>${s.floor}階${s.row}列${s.label}番</h2><p><b>${s.grade}席（${yen(s.price)}）</b><br>${BLOCK_NAME[s.block]}のブロック${s.aisle ? "<br>座席表では、通路に面した席です。" : ""}${s.wheel ? "<br>座席表では「車いすスペース」の場所です。" : ""}</p><div class="map">${diagram(t, { seat: s })}</div><p class="fine">赤い丸がおよその位置です。自作の略図で、正確ではありません。</p>
+  <h3>この列の感想</h3>${v.row.map((x) => voice(x)).join("") || "<p><b>情報なし</b>（この列・この場所の感想は、まだ見つけられていません）</p>"}
+  ${v.near.length ? `<h3>近い範囲の感想</h3>${v.near.map((x) => voice(x, true)).join("")}` : ""}
+  <h3>この席の楽しみ方（このサイトからの提案）</h3><ul>${tips(s).map((x) => `<li>${x}</li>`).join("")}</ul>
+  <a class="btn" href="sekimemo.html?${q}">観たあとに、席メモを残す</a></div>`;
+}
+function draw() { press($("theater"), "t", t); press($("mode"), "m", mode); press($("purposes"), "p", purpose); $("pick").hidden = mode !== "pick"; $("seat").hidden = mode !== "seat"; rows(); mode === "pick" ? showPurpose() : ($("num").value.trim() ? showSeat() : ($("out").innerHTML = "")); }
+const toOut = () => $("out").scrollIntoView({ block: "start" });
+$("theater").onclick = (e) => { const b = e.target.closest("[data-t]"); if (!b) return; if (t !== b.dataset.t) $("num").value = ""; t = b.dataset.t; try { localStorage.setItem(KEY, t); } catch {} draw(); };
+$("mode").onclick = (e) => { const b = e.target.closest("[data-m]"); if (b) { mode = b.dataset.m; draw(); } };
+$("purposes").onclick = (e) => { const b = e.target.closest("[data-p]"); if (b) { purpose = b.dataset.p; draw(); toOut(); } };
+$("floor").onchange = () => { rows(); $("out").innerHTML = ""; };
+$("row").onchange = $("num").oninput = () => { $("out").innerHTML = ""; };
+$("f").onsubmit = (e) => { e.preventDefault(); showSeat(); toOut(); };
+draw();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5af334d95d7d4a189152cf5d3066f963"}'></script><!-- End Cloudflare Web Analytics --></body></html>
