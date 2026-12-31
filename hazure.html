@@ -101,7 +101,7 @@ function detail(s) {
     ${r.chances.map(step).join("")}${notes.map((t) => `<div class="note">${t}</div>`).join("")}
     ${n ? "" : official("最新の案内をご確認ください。")}
     ${oth.length ? `<h2>同じ演目を、別の劇場で</h2>${oth.map(btn).join("")}` : ""}
-    <div class="card"><b>抽選・前売のお知らせを、LINEで受け取る</b><p style="margin:6px 0 12px;font-size:15px">宝塚公式にチケットのお知らせが出たら、LINEに送ります。申込締切の日は、朝8〜9時ごろにもお知らせします。</p><a class="btn" href="https://line.me/R/ti/p/@454lqgkx">LINEで友だち追加（無料）</a><p class="fine" style="margin:8px 0 0">全公演のお知らせが届きます（公演は選べません）。締切のお知らせは、公式のお知らせで日程がわかったものだけです。発売日当日の朝と、リセールのお知らせはありません。いつでも停止できます。</p></div>`}`;
+    <div class="card"><b>抽選・前売のお知らせを、LINEで受け取る</b><p style="margin:6px 0 12px;font-size:15px">宝塚公式に出たチケットのお知らせと、その日の申込締切を、朝8〜9時ごろの1通にまとめて送ります。</p><a class="btn" href="https://line.me/R/ti/p/@454lqgkx">LINEで友だち追加（無料）</a><p class="fine" style="margin:8px 0 0">全公演のお知らせが届きます（公演は選べません）。締切のお知らせは、公式のお知らせで日程がわかったものだけです。発売日当日の朝と、リセールのお知らせはありません。いつでも停止できます。</p></div>`}`;
 }
 
 const keyNow = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ""; } };

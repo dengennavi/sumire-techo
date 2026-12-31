@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseSchedule, channelOf, toIso, buildDeadlineMessage, deadlinesOn, upsert, jstDate, resaleWindow } from '../scripts/schedule-parse.mjs';
+import { parseSchedule, channelOf, toIso, deadlinesOn, upsert, jstDate, resaleWindow } from '../scripts/schedule-parse.mjs';
 
 // 公式ページの作りを最小限まねた見本（本文の書き方は実際のページに合わせている）
 const page = (body) => `<html><body><nav>ニュース</nav><p>Tweet</p><div class="txt">${body}</div><footer><p>サイトマップ</p></footer></body></html>`;
@@ -63,17 +63,10 @@ test('年をまたぐ：12月のお知らせの「1月」は翌年', () => {
   assert.equal(toIso('12月8日（火）', 2026, 12), '2026-12-08');
 });
 
-test('締切の文面：その日が締切のものだけ。無い日は送らない', () => {
+test('今日が締切のものだけを選ぶ', () => {
   const evs = [parseSchedule(tomo, tomoHtml), parseSchedule(idplus, idplusHtml)];
-  assert.equal(buildDeadlineMessage('2026-12-05', evs, 'https://example/cal'), null); // 12/5 は開始だけ
-  const text = buildDeadlineMessage('2026-12-06', evs, 'https://example/cal');
-  assert.match(text, /12\/6（日） 今日が申込締切/);
-  assert.match(text, /月組 『天穹のアルテミス』/);
-  assert.match(text, /23:00まで/);
-  assert.doesNotMatch(text, /The London Way/);
-  assert.match(text, /https:\/\/example\/cal/);
-  assert.match(text, /当落日・入金期限は友の会のマイページで必ずご確認ください/);
-  assert.match(buildDeadlineMessage('2026-12-16', evs, 'https://example/cal'), /当落日・入金期限は共通ID＋のマイページで/);
+  assert.equal(deadlinesOn('2026-12-05', evs).length, 0); // 12/5 は開始だけ
+  assert.equal(deadlinesOn('2026-12-06', evs).length, 1);
   assert.equal(deadlinesOn('2026-12-16', evs).length, 1);
 });
 

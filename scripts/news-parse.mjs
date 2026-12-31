@@ -31,14 +31,3 @@ export function parseNews(html) {
 export function isTicketNews(item) {
   return INCLUDE.test(item.title) && !EXCLUDE.test(item.title);
 }
-
-// LINEに送る文面（1回の送信にまとめる。通数は人数で数えるので、まとめても1人1通）
-export function buildMessage(items) {
-  const lines = ['【すみれ手帖】宝塚公式にチケットのお知らせが出ました', ''];
-  for (const it of items.slice(0, 5)) {
-    lines.push(`■${it.date}`, it.title, it.url, '');
-  }
-  if (items.length > 5) lines.push(`ほか${items.length - 5}件`, '');
-  lines.push('申込方法・期間は必ずリンク先の公式ページで確かめてください（すみれ手帖は非公式です）');
-  return lines.join('\n').slice(0, 4900);
-}

@@ -121,28 +121,9 @@ export function jstDate(d = new Date()) {
   return new Date(d.getTime() + 9 * 3600e3).toISOString().slice(0, 10);
 }
 
-const W = '日月火水木金土';
-const md = (day) => { const x = new Date(day + 'T00:00:00Z'); return `${x.getUTCMonth() + 1}/${x.getUTCDate()}（${W[x.getUTCDay()]}）`; };
-
 // 今日が申込締切のものだけ。無ければ null（送らない）
 export function deadlinesOn(day, events) {
   return events.filter((e) => e.apply?.end?.slice(0, 10) === day);
-}
-
-export function buildDeadlineMessage(day, events, calendarUrl) {
-  const hit = deadlinesOn(day, events);
-  if (!hit.length) return null;
-  const lines = [`【すみれ手帖】${md(day)} 今日が申込締切`, ''];
-  for (const e of hit) {
-    const time = e.apply.end.length > 10 ? e.apply.end.slice(11, 16) + 'まで' : '';
-    lines.push(`⏰${e.troupe ?? ''} ${e.show ?? e.title}`.trim(), `　${e.channel} ${time}`.trimEnd(), `　${e.url}`, '');
-  }
-  // 当落・入金は公開ページから取れないので、どこで確かめるかを必ず書く（入金漏れを防ぐ）
-  const clubs = ['友の会', '共通ID＋'].filter((c) => hit.some((e) => e.channel.startsWith(c)));
-  lines.push(`当落日・入金期限は${clubs.join('・') || '各会員サービス'}のマイページで必ずご確認ください`, '');
-  lines.push('ほかの予定（申込開始・当落など）はカレンダーで', calendarUrl, '');
-  lines.push('日時は公式ページの記載を元にしています。申込前に必ずリンク先で確かめてください（すみれ手帖は非公式です）');
-  return lines.join('\n').slice(0, 4900);
 }
 
 const addDays = (day, n) => new Date(Date.parse(day + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);

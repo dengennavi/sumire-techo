@@ -1,10 +1,9 @@
-// 毎朝、今日が申込締切のものだけを1通にまとめてLINEで送る（無い日は送らない）。
-// GitHubの定時実行は当てにならないので、20分ごとの見回り（news-watch.yml）の中で毎回呼ぶ。
-// 日本時間 8:00〜21:59 に初めて呼ばれたときに1回だけ判定し、data/daily-sent.json に日付を残す。
+// LINEに送る係。20分ごとの見回り（news-watch.yml）の中で毎回呼ぶ。いつ・何を送るかの決まりは line-queue.mjs。
+// 朝の便を送ったかどうかは data/daily-sent.json、送る前のお知らせは data/line-queue.json に残す。
 // 使い方:
-//   node scripts/daily-deadline.mjs --dry-run [--date 2026-12-05]  文面を表示するだけ（記録もしない）
+//   node scripts/daily-deadline.mjs --dry-run [--at 2026-12-05T08:10]  文面を表示するだけ（送信も記録もしない。時刻は日本時間）
 import { readFile, writeFile } from 'node:fs/promises';
-import { buildDeadlineMessage, jstDate } from './schedule-parse.mjs';
+import { decide, loadQueue, saveQueue, settle } from './line-queue.mjs';
 import { getToken, broadcast } from './line-api.mjs';
 
 const SCHEDULE = new URL('../data/schedule.json', import.meta.url);
@@ -13,31 +12,35 @@ const CALENDAR_URL = 'https://dengennavi.github.io/sumire-techo/calendar.html';
 
 const argv = process.argv.slice(2);
 const dryRun = argv.includes('--dry-run');
-const di = argv.indexOf('--date');
-const today = di >= 0 ? argv[di + 1] : jstDate();
-const hour = new Date(Date.now() + 9 * 3600e3).getUTCHours();
+const ai = argv.indexOf('--at');
+const now = dryRun && ai >= 0 ? Date.parse(argv[ai + 1] + ':00+09:00') : Date.now();
 
-if (!dryRun) {
-  if (hour < 8 || hour >= 22) { console.log(`締切のお知らせ: 時間外（${hour}時）`); process.exit(0); }
-  let last = null;
-  try { last = JSON.parse(await readFile(SENT, 'utf8')).lastDate; } catch {}
-  if (last === today) process.exit(0);
-}
+const readJson = async (url, none) => { try { return JSON.parse(await readFile(url, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return none; throw e; } };
+const sent = await readJson(SENT, null);
+const events = (await readJson(SCHEDULE, { events: [] })).events;
+const queue = await loadQueue();
+const saveSent = (s) => writeFile(SENT, JSON.stringify(s, null, 1) + '\n');
 
-let events = [];
-try { events = JSON.parse(await readFile(SCHEDULE, 'utf8')).events; } catch {}
-const text = buildDeadlineMessage(today, events, CALENDAR_URL);
-console.log(text ? `---\n${text}\n---` : `締切のお知らせ: ${today} は締切なし（送らない）`);
-if (dryRun) process.exit(0);
-
-if (text) {
-  if (!(await getToken())) { console.log('LINEの鍵が未登録なので送らない'); process.exit(0); }
-  try {
-    await broadcast(text);
-  } catch (e) {
-    // 上限超えなどで送れなくても、20分ごとに送り直さないよう「済」にする
-    console.error('送信できなかった: ' + e.message);
-    process.exitCode = 1;
+const msg = decide({ now, queue, sent, events, calendarUrl: CALENDAR_URL });
+if (!msg.text) {
+  console.log('LINE: ' + msg.skip);
+  if (msg.dayDone && !dryRun) {
+    await saveQueue({ news: queue.news.filter((n) => !msg.expired.includes(n.id)), attempt: null });
+    await saveSent({ lastDate: new Date(now + 9 * 3600e3).toISOString().slice(0, 10), sent: false });
   }
+  process.exit(0);
 }
-await writeFile(SENT, JSON.stringify({ lastDate: today, sent: !!text }, null, 1) + '\n');
+console.log(`---\n${msg.text}\n---`);
+if (dryRun) process.exit(0);
+if (!(await getToken())) { console.log('LINEの鍵が未登録なので送らない（待ち行列に残す）'); process.exit(0); }
+
+// 送る前に記録する。返事が受け取れないまま止まっても、次の回に同じ key で送り直せる
+await saveQueue({ ...queue, attempt: msg });
+const result = await broadcast(msg.text, msg.key);
+const next = settle({ result, msg, queue, sent });
+await saveQueue(next.queue);
+if (next.sent) await saveSent(next.sent);
+if (result !== 'sent') {
+  console.error(result === 'quota' ? '今月の通数が足りない。お知らせは残し、明日の朝にもう一度試す' : '次の回（20分後）に送り直す');
+  process.exitCode = 1; // 見張り役が知らせる
+}

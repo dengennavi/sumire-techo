@@ -1,13 +1,14 @@
-// 宝塚公式ニュースを見に行き、新しいチケット・抽選のお知らせがあればLINE友だち全員に送る。
+// 宝塚公式ニュースを見に行き、新しいチケット・抽選のお知らせがあれば、送る待ち行列（data/line-queue.json）に入れる。
+// LINEに送るのは daily-deadline.mjs（朝に1通へまとめる。急ぐものだけすぐ送る）。
 // 使い方:
 //   node scripts/watch-news.mjs --seed     今あるお知らせを「既読」にするだけ（送らない）
-//   node scripts/watch-news.mjs --dry-run  送る文面を表示するだけ
-//   LINE_CHANNEL_ID=... LINE_CHANNEL_SECRET=... node scripts/watch-news.mjs  本番（GitHub Actions から20分ごと）
+//   node scripts/watch-news.mjs --dry-run  見つけたお知らせを表示するだけ
+//   node scripts/watch-news.mjs            本番（GitHub Actions から20分ごと）
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import { NEWS_URL, parseNews, isTicketNews, buildMessage } from './news-parse.mjs';
+import { NEWS_URL, parseNews, isTicketNews } from './news-parse.mjs';
 import { channelOf, parseSchedule, upsert } from './schedule-parse.mjs';
-import { getToken, broadcast } from './line-api.mjs';
+import { enqueue, loadQueue, saveQueue } from './line-queue.mjs';
 
 const STATE = new URL('../data/news-seen.json', import.meta.url);
 const SCHEDULE = new URL('../data/schedule.json', import.meta.url);
@@ -47,21 +48,9 @@ if (seed || !state) {
 }
 
 if (fresh.length) {
-  const text = buildMessage(fresh);
-  console.log('---\n' + text + '\n---');
-  if (dryRun) process.exit(0);
-  if (!(await getToken())) {
-    // 鍵の登録前は失敗にしない（毎時の失敗メールを出さない）。既読にもせず、登録後に送る
-    console.log('LINEの鍵が未登録なので送らない');
-    process.exit(0);
-  }
-  try {
-    await broadcast(text);
-  } catch (e) {
-    // 上限超えなどで送れなくても、同じお知らせを毎時送り直さないよう既読にする
-    console.error('送信できなかった: ' + e.message);
-    process.exitCode = 1;
-  }
+  for (const it of fresh) console.log(`待ち行列へ: ${it.date} ${it.title}`);
+  // 先に待ち行列へ書いてから既読にする（途中で止まっても、お知らせを落とさない）
+  if (!dryRun) await saveQueue(enqueue(await loadQueue(), fresh));
 }
 
 if (!dryRun) await saveSeen([...seen, ...all.map((it) => it.id)], state.seen);

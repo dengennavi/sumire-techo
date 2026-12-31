@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseNews, isTicketNews, buildMessage } from '../scripts/news-parse.mjs';
+import { parseNews, isTicketNews } from '../scripts/news-parse.mjs';
 
 const html = `
 <a href="/news/20261125_004.html" target="_self">
@@ -33,10 +33,4 @@ test('お知らせを拾う', () => {
 test('チケットのお知らせだけ通す（不正転売の注意は除く）', () => {
   const hits = parseNews(html).filter(isTicketNews).map((it) => it.id);
   assert.deepEqual(hits, ['/news/20261125_004.html']);
-});
-
-test('文面に見出しとリンクが入る', () => {
-  const text = buildMessage(parseNews(html).filter(isTicketNews));
-  assert.match(text, /The London Way/);
-  assert.match(text, /20261125_004\.html/);
 });
