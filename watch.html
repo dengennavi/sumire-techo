@@ -126,6 +126,11 @@ try {
     .map((s) => (s.resale && !s.resale.end && s.run?.end ? { ...s, resale: { ...s.resale, end: new Date(Date.parse(s.run.end + 'T00:00:00Z') - 864e5).toISOString().slice(0, 10) } } : s))
     .filter((s) => !s.run?.end || s.run.end >= today)
     .sort((a, b) => ((a.run?.start ?? '9') < (b.run?.start ?? '9') ? -1 : 1));
+  // 公式の公演ページにリセールの記載があるか（listed / none / unknown）。読めないときは「未確認」とする
+  for (const s of shows) s.has = 'unknown';
+  const [N, extra] = await Promise.all([import('./scripts/next-chance.mjs'), fetch('data/ticket-extra.json', { cache: 'no-cache' }).then((r) => r.json())]);
+  const has = new Map(extra.shows.map((x) => [N.showKey(x), x.resale]));
+  for (const s of shows) s.has = has.get(N.showKey(s)) ?? 'unknown';
 } catch {}
 
 const sel = $('#show');
@@ -148,7 +153,11 @@ function render() {
   SLOTS.forEach((_, i) => { $('#s' + i).value = st.names?.[i] ?? ''; });
   let html = '';
   if (s.run) html += `公演期間：${md(s.run.start)}〜${s.run.end ? md(s.run.end) : ''}<br>`;
-  if (s.resale) {
+  if (s.has === 'none') {
+    html += '公式リセール：公式の公演ページに<b>案内がありません</b>でした。購入画面でもご確認ください';
+  } else if (s.resale && s.has !== 'listed') {
+    html += `公式リセール：<b>まだ確認できていません</b>。行われる場合は、${md(s.resale.start)}からの見込みです`;
+  } else if (s.resale) {
     const now = today >= s.resale.start && (!s.resale.end || today <= s.resale.end);
     html += `公式リセール：<b>${md(s.resale.start)}から${s.resale.end ? '、' + md(s.resale.end) + 'まで' : ''}</b>${now ? '（<b>今、購入できる期間</b>）' : ''}<br><span class="muted">各公演日の前日23:59まで</span>`;
   } else if (s.run && s.run.start <= today) {
@@ -167,7 +176,7 @@ function planText() {
   return [
     `【見張り当番】${label(s)}`,
     st.day ? `観たい日：${md(st.day)}` : null,
-    s.resale ? `公式リセール：${md(s.resale.start)}〜${s.resale.end ? md(s.resale.end) : ''}（公演日の前日23:59まで）` : null,
+    s.resale && s.has === 'listed' ? `公式リセール：${md(s.resale.start)}〜${s.resale.end ? md(s.resale.end) : ''}（公演日の前日23:59まで）` : null,
     '',
     ...(rows.length ? rows : ['（まだ当番が決まっていません）']),
     '',

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宝塚遠征の宿と費用｜取消期限のメモ・夜公演の帰り方｜すみれ手帖</title>
+<meta name="description" content="宝塚大劇場と東京宝塚劇場の遠征に。目的から宿を探し、無料で取り消せる期限をメモし、1回の費用を計算できます。夜公演の帰り方と、公演中止のときの順番も。">
+<meta name="theme-color" content="#7b4fc9">
+<link rel="canonical" href="https://dengennavi.github.io/sumire-techo/ensei.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+h1,h2,h3,b{overflow-wrap:anywhere}
+h2{font-size:21px;margin-top:36px}
+.sub{color:var(--muted);font-size:15px}
+.fine{font-size:14px;color:var(--muted)}
+.ans{border-left:4px solid var(--accent)}
+.chip{min-height:44px;font-size:15px;padding:6px 14px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.two>div{min-width:0}
+input[type=time],input[type=date]{width:100%;min-width:0;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.jump{list-style:none;padding:0;margin:12px 0}
+.jump a{display:block;padding:9px 0;min-height:44px;border-bottom:1px solid var(--line)}
+#hotels h3{margin:0;font-size:19px}
+#hotels p{margin:4px 0;font-size:15px}
+#hotels .warn{margin:10px 0}
+#hotels .btn{margin-top:12px}
+dl{display:grid;grid-template-columns:5.6em 1fr;gap:4px 8px;font-size:15px;margin:10px 0}
+dl dt{margin:0;color:var(--muted);font-weight:400}
+dl dd{color:var(--ink)}
+ol,.warn ul,ul.sub{padding-left:1.4em}
+li{margin:6px 0}
+.jump li{margin:0}
+.end{border-left:4px solid var(--accent);padding-left:12px}
+.end .l{font-size:24px}
+@media (prefers-color-scheme:dark){:root{--accent-ink:#c3a6f5}}
+</style></head>
+<body style="padding-bottom:24px"><main>
+<p><a href="./">← すみれ手帖</a></p>
+<h1>遠征の宿と費用</h1>
+<ul class="jump"><li><a href="#yado">宿を選ぶ</a></li><li><a href="#kigen">無料で取り消せる期限をメモする</a></li><li><a href="#hiyou">1回いくらかかるか計算する</a></li><li><a href="#kaeri">東京の夜公演のあと、帰れるか確かめる</a></li><li><a href="#chushi">公演が中止になったとき</a></li></ul>
+<noscript><p>計算には、JavaScriptを使える設定が必要です。</p></noscript>
+<h2 id="yado">宿を選ぶ</h2>
+<p>劇場と、大事にしたいことを選んでください。</p>
+<div class="row" id="th" role="group" aria-label="劇場"></div><div class="row" id="pu" role="group" aria-label="大事にしたいこと"></div>
+<div id="hotels" aria-live="polite"></div>
+<p class="fine">宿の公式サイトに書いてあることだけを、2027年1月1日に確かめて載せました。おすすめ順ではありません。ここにない宿もあります。料金は毎日変わるので載せていません。</p>
+<h2 id="kigen">無料で取り消せる期限のメモ</h2>
+<p>抽選の前に宿をおさえるなら、期限を先に書いておくと忘れにくくなります。</p>
+<form class="card" id="f"><label for="nm">宿の名前</label><input id="nm" type="text" maxlength="60" required autocomplete="off">
+<label for="st">泊まる日</label><input id="st" type="date" required>
+<label for="dy">何日前まで無料？</label><input id="dy" type="number" inputmode="numeric" min="0" max="365" step="1" required>
+<p class="sub">予約の画面で確かめます。「前日から20%」なら、無料は2日前までなので「2」です。</p><p id="pv" aria-live="polite"></p><button class="btn">メモに残す</button></form>
+<div id="list"></div>
+<div class="warn"><b>予約の前に見るところ</b><ul><li>「返金不可」のプランではないか。</li><li>締切に時刻がないか。「18時まで」のような決まりもあります。</li><li>催しの期間だけ、取り消しの決まりが変わる宿があります。</li><li>宝塚ホテルの観劇チケット付きプランは、申し込んだあとの変更と取り消しができません。</li></ul></div>
+<h2 id="hiyou">1回いくらかかる？</h2>
+<form id="c"><div class="card ans"><span class="sub">1人分の合計</span><div class="big" id="total" aria-live="polite">0円</div><div id="parts"></div></div>
+<div class="card"><label for="fare">交通費（往復）</label><input id="fare" type="number" inputmode="numeric" min="0">
+<div class="two"><div><label for="hotel">宿代（1泊）</label><input id="hotel" type="number" inputmode="numeric" min="0"></div><div><label for="nights">何泊</label><input id="nights" type="number" inputmode="numeric" min="0" max="30" value="1"></div><div><label for="ticket">チケット（1枚）</label><input id="ticket" type="number" inputmode="numeric" min="0"></div><div><label for="shows">何回観る</label><input id="shows" type="number" inputmode="numeric" min="0" max="30" value="1"></div></div>
+<label for="other">食事・グッズなど</label><input id="other" type="number" inputmode="numeric" min="0">
+<label class="check" style="margin-top:10px"><input type="checkbox" id="tokyo"><span>東京都内の宿に泊まる（宿泊税を足す）</span></label>
+<div id="sw" hidden><label for="stay">泊まる日（1泊目）</label><input id="stay" type="date"><p class="sub">東京都の宿泊税は、1人1泊の宿代で決まります。<br><b>2027年3月31日まで</b>：1万円から100円、1万5千円から200円<br><b>4月1日から</b>：1万3千円から3%<br>正しくは食事代と消費税を除いた額で決まるので、目安です。</p></div>
+<button type="button" class="btn ghost" id="clear" style="margin-top:14px">数字を全部消す</button></div></form>
+<h2 id="kaeri">東京の夜公演のあと、帰れる？</h2>
+<p><b>終演の目安に、駅まで行く時間を足して、それより後の列車を鉄道会社の公式で探します。</b></p>
+<div class="card"><div class="two"><div><label for="op">開演</label><input id="op" type="time" value="18:00"></div><div><label for="du">上演時間（分）</label><input id="du" type="number" inputmode="numeric" min="1" max="400" value="180"></div></div><label for="ou">終演から、乗る駅のホームまで（分）</label><input id="ou" type="number" inputmode="numeric" min="0" max="300" value="60"><p class="sub">60分は、こちらで仮に入れた数字です。席の場所・荷物・お手洗い・乗る駅で変わるので、長めに入れてください。</p><div class="end" id="end" aria-live="polite"></div></div>
+<p class="sub">上演時間は、公式の案内で「約3時間」（休憩を入れて）です。公演ごとに違うので、公式サイトのお知らせで終演の予定をご確認ください。千秋楽やその前の日は、開演の時刻が変わったり、終演後に催しがあったりします。</p>
+<div class="card"><b>前の日までに</b><ol><li>公式サイトで、その公演の終演予定を見る。</li><li>鉄道会社の公式で、<b>乗る日の</b>列車と、家の最寄り駅までの乗り継ぎを見る。</li><li>乗りたい列車を逃したとき、次があるかを見る。</li><li>余裕がなければ、泊まるか、昼の公演にする。</li></ol></div>
+<p class="sub">このページは列車の時刻を載せていません。帰れるかどうかの判定もしません。</p>
+<h2 id="chushi">公演が中止になったとき</h2>
+<p><b>まず公式サイトで、自分の公演の日付と開演時刻を確かめます。</b></p>
+<div class="card"><ol style="margin:0"><li>公式サイトのお知らせで、中止の公演と<b>払い戻しの案内</b>を見る。方法は、公演と買い方で違います。</li><li>チケットや予約番号を残しておく。</li><li>宿の取り消し期限と、列車・飛行機の払い戻しを、出発の前に確かめる。</li><li>「@takarazuka-ticket.com」からのメールを受け取れるようにする。</li><li>払い戻しに手続きや期限があれば、カレンダーに書く。</li></ol></div>
+<ul class="sub"><li>劇場の窓口では、払い戻しできません（公式の「よくあるご質問」）。</li><li>払い戻しの手続きを忘れたときは、急いで公式の問い合わせフォームへ。</li><li>宝塚ホテルの観劇チケット付きプランで、中止が決まる前に泊まった分は、返金から引かれます。</li><li>宿代と交通費が戻るかは、宿と交通の会社にご確認ください。</li></ul>
+<div class="card"><b>遠征する公演を、これから取る方へ</b><p style="margin:6px 0 12px;font-size:15px">抽選や前売が公式に出たら、LINEでお知らせします。ここに書いた宿や費用は届きません。</p><a class="btn ghost" href="https://line.me/R/ti/p/@454lqgkx">LINEで友だち追加（無料）</a><p class="fine" style="margin:8px 0 0">すみれ手帖（非公式）から、お知らせがある日の朝に1通（急ぐものは日中にも）。全公演分が届きます。ブロックでいつでも停止できます。</p></div>
+<p class="sub tsugi">つぎに：<a href="gohan.html" style="display:inline-block;padding:10px 0">ごはんの店</a>　<a href="nimotsu.html" style="display:inline-block;padding:10px 0">荷物とロッカー</a>　<a href="cannot-go.html" style="display:inline-block;padding:10px 0">行けなくなったとき</a></p>
+<p class="fine">個人が運営する非公式の案内で、宝塚歌劇団・阪急電鉄・各ホテルとは関係ありません。広告や紹介料のリンクはありません。2027年1月1日に、宿・東京都・宝塚歌劇の公式サイトで確認しました。変わることがあるので、公演のことは<a href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイト</a>、宿のことは宿の公式サイトでもご確認ください。入れた内容は、この端末の中だけに残ります。</p>
+</main>
+<script type="module">
+import { PURPOSES, pick, notesOn, isDay, freeUntil, jstToday, cancelIcs, clockAdd, tripCost } from "./scripts/ensei.mjs";
+const $ = (i) => document.getElementById(i), KEY = "sumire-ensei", today = jstToday(), W = "日月火水木金土";
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const day = (d) => `${+d.slice(0, 4)}年${+d.slice(5, 7)}月${+d.slice(8)}日（${W[new Date(d + "T00:00:00Z").getUTCDay()]}）`, yen = (n) => Math.round(n).toLocaleString("ja-JP") + "円";
+let S = {}; try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o === "object") S = o; } catch {}
+if (!PURPOSES[S.t]) S.t = "宝塚大劇場"; if (!PURPOSES[S.t][S.p]) S.p = "near";
+S.memos = (Array.isArray(S.memos) ? S.memos : []).filter((x) => x && x.id && x.name && isDay(x.stay) && isDay(x.limit));
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch { return false; } };
+
+function hotels() {
+  const chip = (a, v, l, on) => `<button class="chip" data-${a}="${v}" aria-pressed="${on}">${l}</button>`;
+  $("th").innerHTML = Object.keys(PURPOSES).map((t) => chip("t", t, t, t === S.t)).join("");
+  $("pu").innerHTML = Object.entries(PURPOSES[S.t]).map(([k, l]) => chip("p", k, l, k === S.p)).join("");
+  $("hotels").innerHTML = pick(S.t, S.p).map((h) => `<div class="card"><h3>${h.n}</h3><p>${h.at}</p><dl><dt>入る〜出る</dt><dd>${h.io}</dd>${h.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>${notesOn(h, today).map((t) => `<p class="warn">${t}</p>`).join("")}<a class="btn ghost" href="${h.u}" rel="noopener">公式サイトで料金と空きを見る</a></div>`).join("");
+}
+document.addEventListener("click", (e) => {
+  const d = e.target.closest(".chip")?.dataset; if (!d || !(d.t || d.p)) return;
+  if (d.t) S.t = d.t; else S.p = d.p;
+  save(); hotels(); document.querySelector(d.t ? `[data-t="${d.t}"]` : `[data-p="${d.p}"]`)?.focus({ preventScroll: true });
+});
+
+const cur = () => ($("dy").value === "" ? null : freeUntil($("st").value, Number($("dy").value)));
+$("f").addEventListener("input", () => { const l = cur(); $("pv").innerHTML = l ? `無料で取り消せるのは <b>${day(l)}</b> まで${l < today ? "。<b>もう過ぎています。</b>" : "。"}` : ""; });
+$("f").addEventListener("submit", (e) => {
+  e.preventDefault(); const limit = cur(), name = $("nm").value.trim(); if (!limit || !name) return;
+  S.memos.push({ id: `${Date.now()}`, name, stay: $("st").value, limit });
+  if (!save()) { S.memos.pop(); $("pv").textContent = "この端末に保存できませんでした。紙などに書いておいてください。"; return; }
+  $("f").reset(); $("pv").textContent = "メモに残しました。"; memos();
+});
+function memos() {
+  S.memos.sort((a, b) => (a.limit < b.limit ? -1 : 1));
+  $("list").innerHTML = S.memos.length ? `<div class="card">${S.memos.map((x) => { const n = Math.round((Date.parse(x.limit) - Date.parse(today)) / 864e5); return `<div class="entry"><b>${esc(x.name)}</b>期限 ${day(x.limit)}　<strong>${n < 0 ? "過ぎました" : n === 0 ? "今日まで" : `あと${n}日`}</strong><br><span class="sub">泊まる日 ${day(x.stay)}</span><div class="row"><button class="chip" data-del="${esc(x.id)}" aria-label="${esc(x.name)}のメモを消す">消す</button></div></div>`; }).join("")}</div><button class="btn ghost" id="ics">カレンダー用のファイルを作る</button><p class="sub">期限の日の予定と、前の日の朝9時のお知らせが入ります。お知らせが鳴るかは、お使いのカレンダーで変わります。</p>` : "";
+}
+$("list").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.del) { if (!confirm("このメモを消しますか？ 宿の予約は取り消されません。")) return; S.memos = S.memos.filter((x) => x.id !== b.dataset.del); save(); memos(); return; }
+  const u = URL.createObjectURL(new Blob([cancelIcs(S.memos)], { type: "text/calendar;charset=utf-8" })), a = document.createElement("a"); a.href = u; a.download = "yado-kigen.ics"; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1e4);
+});
+
+const ids = ["fare", "hotel", "nights", "ticket", "shows", "other", "stay"];
+if (S.cost) { for (const i of ids) if (S.cost[i] != null) $(i).value = S.cost[i]; $("tokyo").checked = !!S.cost.tokyo; }
+function cost() {
+  const v = Object.fromEntries(ids.map((i) => [i, $(i).value])); v.tokyo = $("tokyo").checked; $("sw").hidden = !v.tokyo;
+  const r = tripCost(v); $("total").textContent = yen(r.total);
+  $("parts").innerHTML = Object.entries(r.parts).filter((x) => x[1]).map(([k, n]) => `<div class="sub">${k}　${yen(n)}</div>`).join("") + (v.tokyo && !v.stay ? `<div class="sub">泊まる日を入れると、宿泊税を足します。</div>` : "");
+  S.cost = v; save();
+}
+$("c").addEventListener("input", cost); $("c").addEventListener("submit", (e) => e.preventDefault());
+$("clear").onclick = () => { if (!confirm("費用の数字を全部消しますか？")) return; $("c").reset(); cost(); };
+
+function end() {
+  const du = +$("du").value, ou = $("ou").value === "" ? NaN : +$("ou").value, a = du > 0 ? clockAdd($("op").value, du) : null, b = a && clockAdd($("op").value, du + ou), t = (x) => `${x.next ? "翌日の" : ""}${x.time}`;
+  $("end").innerHTML = b ? `終演の目安　<b>${t(a)}</b><br>ホームに着く目安　<b class="l">${t(b)}</b>` : "数字を入れてください。";
+}
+for (const i of ["op", "du", "ou"]) $(i).addEventListener("input", end);
+hotels(); memos(); cost(); end();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5af334d95d7d4a189152cf5d3066f963"}'></script><!-- End Cloudflare Web Analytics --></body></html>

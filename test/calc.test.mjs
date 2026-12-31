@@ -44,13 +44,13 @@ test("共通ID＋は最大12か月", () => {
   assert.equal(calc({ idPlusMonths: 99 }, RULES).total, 84);
 });
 
-test("友の会・ID＋・チケット・グッズを全部上限まで使っても2,484でゴールドに届かない", () => {
-  const base = { tomoJoin: true, tomoYears: 10, idPlusMonths: 12, ticketYen: 100000, quatreStoreYen: 100000 };
+test("友の会・チケット・グッズを全部上限まで使っても2,400でゴールドに届かない（共通ID＋とは同時に入れない）", () => {
+  const base = { tomoJoin: true, tomoYears: 10, ticketYen: 100000, quatreStoreYen: 100000 };
   const r0 = calc(base, RULES);
-  assert.equal(r0.total, 2484);
+  assert.equal(r0.total, 2400);
   assert.equal(r0.stage.id, "silver");
-  const r = calc({ ...base, squareMonths: 4 }, RULES); // タカスク月額で+20
-  assert.equal(r.total, 2504);
+  const r = calc({ ...base, squareMonths: 12, paperYen: 4000 }, RULES); // タカスク月額で+60、定期購読で+40
+  assert.equal(r.total, 2500);
   assert.equal(r.stage.id, "gold");
   assert.equal(r.next, null);
 });

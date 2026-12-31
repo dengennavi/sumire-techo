@@ -57,7 +57,8 @@
 <li>公式ニュースがまだ出ていない回は、友の会の公式スケジュールから<b>「予定」</b>として載せています。時刻は書かれていないため、公式ニュースが出たら時刻つきの日程に置き換わります。</li>
 <li>宝塚友の会の<b>当落（結果照会）</b>は、友の会の公式スケジュールに載っている回だけ出します。<b>入金期限</b>は載っていないため、会員サービス（マイページ）の「チケット先行販売のお知らせ」でご確認ください。</li>
 <li>共通ID＋の「当落」は、公式ページの<b>照会期間の開始日時</b>です。</li>
-<li>「公式リセール開始」は、公式の記載（一般前売開始日の3日後から、ご観劇日の前日まで）から計算した日付です。</li>
+<li>「公式リセール開始」は、公式の記載（一般前売開始日の3日後から、ご観劇日の前日まで）から計算した日付です。公式の公演ページにリセールの記載があると確認した公演だけに出します。</li>
+<li>「公式リセールは未確認」は、その公演に公式リセールがあるか、まだ確認できていないものです。日付は、行われる場合の見込みです。公式サイトでご確認ください。</li>
 </ul>
 <p class="muted small">本ページは個人が運営する非公式のまとめで、宝塚歌劇団・阪急電鉄とは関係ありません。申込の前に、必ずリンク先の公式ページで日時・条件をご確認ください。</p>
 </main>
@@ -97,9 +98,15 @@ document.getElementById('icsCopy').addEventListener('click', async (ev) => {
     if (e.apply?.end) rows.push({ at: e.apply.end, k: '申込締切', e, end: true });
     if (e.result) rows.push({ at: e.result, k: '当落発表', e });
     if (e.sale) rows.push({ at: e.sale, k: '一般前売 発売', e });
-    // 公式リセール：一般前売開始日の3日後から（公式の記載）
-    if (e.sale) { const d = new Date(Date.parse(e.sale.slice(0, 10) + 'T00:00:00Z') + 3 * 864e5).toISOString().slice(0, 10); rows.push({ at: d, k: '公式リセール開始', e, resale: true }); }
   }
+  // 公式リセール：一般前売開始日の3日後から（公式の記載）。公式の公演ページにリセール欄があると確認した公演だけ「開始」と書く
+  try {
+    const [N, extra] = await Promise.all([
+      import('./scripts/next-chance.mjs'),
+      fetch('data/ticket-extra.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null), // 読めないときは、全部「未確認」として出す
+    ]);
+    for (const r of N.resaleRows(data.events, extra?.shows ?? [], Date.now())) rows.push({ at: r.at, k: r.sure ? '公式リセール開始' : '公式リセールは未確認', e: r.e, resale: true, unsure: !r.sure, key: r.key });
+  } catch {}
   const upcoming = rows.filter((r) => r.at.slice(0, 10) >= today).sort((a, b) => (a.at < b.at ? -1 : 1));
   if (!upcoming.length) {
     list.innerHTML = '<p class="muted">これからの予定は、今のところありません。公式のお知らせが出たら自動で追加されます。</p>';
@@ -117,10 +124,10 @@ document.getElementById('icsCopy').addEventListener('click', async (ev) => {
       html += `<div class="day">${x.getUTCMonth() + 1}月${x.getUTCDate()}日（${W[x.getUTCDay()]}）<span class="rel">${rel}</span></div>`;
     }
     const time = r.at.length > 10 ? r.at.slice(11, 16) + (r.end ? 'まで' : '〜') : '';
-    html += `<a class="ev" href="${r.resale ? 'watch.html' : esc(r.e.url)}" rel="nofollow">`
-      + `<span class="k${r.end ? ' end' : ''}">${r.k}</span>${r.e.planned ? '<span class="k plan">予定</span>' : ''}<span class="s">${esc(time)}</span>`
+    html += `<a class="ev" href="${r.unsure ? 'hazure.html' + (r.key ? '#' + encodeURIComponent(r.key) : '') : r.resale ? 'watch.html' : esc(r.e.url)}" rel="nofollow">`
+      + `<span class="k${r.end ? ' end' : r.unsure ? ' plan' : ''}">${r.k}</span>${r.e.planned && !r.unsure ? '<span class="k plan">予定</span>' : ''}<span class="s">${esc(time)}</span>`
       + `<div class="t"><span class="dot ${esc(r.e.troupe)}"></span>${esc(r.e.troupe)} ${esc(r.e.show ?? r.e.title)}</div>`
-      + `<div class="s">${esc(r.e.channel)}${r.e.venue ? '・' + esc(r.e.venue) : ''}${r.e.planned ? '<br>友の会の公式スケジュール（PDF）より。時刻は公式のお知らせが出たら載ります' : ''}</div></a>`;
+      + `<div class="s">${esc(r.e.channel)}${r.e.venue ? '・' + esc(r.e.venue) : ''}${r.unsure ? '<br>公式リセールがあるかは、まだ確認できていません。行われる場合は、この日からの見込みです' : r.e.planned ? '<br>友の会の公式スケジュール（PDF）より。時刻は公式のお知らせが出たら載ります' : ''}</div></a>`;
   }
   list.innerHTML = html;
 })();

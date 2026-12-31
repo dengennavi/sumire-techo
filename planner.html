@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宝塚の抽選 申込・当落・支払いの管理表｜すみれ手帖</title>
+<meta name="description" content="宝塚歌劇のチケットの抽選で、申し込めるものを会員の種類ごとに出し、締切・当落・支払いを1か所で管理できます。入力は端末の中だけに保存します。">
+<meta name="theme-color" content="#7b4fc9">
+<link rel="canonical" href="https://dengennavi.github.io/sumire-techo/planner.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.sub{color:var(--muted);font-size:15px}
+.fine{font-size:14px;color:var(--muted)}
+.chip,.btn.sm{min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.note{background:var(--soft);border-radius:10px;padding:12px;font-size:15px;margin:12px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--soft);color:var(--accent-ink)}
+fieldset{border:0;padding:0;margin:14px 0;min-width:0}legend{font-weight:700;padding:0}
+details summary{min-height:44px;padding:9px 0}
+body{overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent-ink);outline-offset:2px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:12px 0}
+.item>b{display:block;font-size:17px}.item p{margin:8px 0}
+.open{border-left:4px solid var(--accent)}
+.alert{border:2px solid #c0392b;background:var(--card);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}
+.next{background:var(--soft);border-radius:10px;padding:10px 12px}
+.when{font-size:17px;font-weight:700}
+.see{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:6px 0}
+input[type=datetime-local]{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=datetime-local],input[type=date]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none}
+li{margin:6px 0}
+@media (prefers-color-scheme:dark){:root{--accent-ink:#c3a6f5}}
+</style></head>
+<body style="padding-bottom:24px"><main>
+<p><a href="./">← すみれ手帖</a></p>
+<h1>申込・当落・支払いの管理表</h1>
+<p>申し込む抽選を下の一覧から足すと、締切・当落・支払いを、することの順に並べます。入力は、この端末の中だけに保存します。</p>
+<div class="alert"><b>支払いの日は、必ず公式で確かめてください</b><br>友の会の引落し日はここでは概算しか出せません。共通ID＋は、当選後に支払期限があります。どちらも、公式のマイページ（友の会は、ご利用代金明細書も）でご確認ください。</div>
+<div id="err" role="alert"></div><div id="warn"></div>
+<h2>わたしの管理表</h2><div id="mine"></div>
+<details id="add"><summary>一覧にないもの（貸切公演など）を自分で足す</summary><form id="form">
+<label for="f-t">公演名と申込先</label><input id="f-t" type="text" maxlength="60" required placeholder="例：△月△日 貸切公演 〇〇カード">
+<label for="f-e">申込の締切（日本時間）</label><input id="f-e" type="datetime-local" required>
+<label for="f-r">当落の発表日（分かれば）</label><input id="f-r" type="date">
+<p><button class="btn">管理表に足す</button></p></form></details>
+<h2>これから申し込めるもの</h2><div id="who"></div><div id="list"><p class="muted">読み込み中…</p></div>
+<noscript><p>このページは、JavaScriptを使える設定で開いてください。</p></noscript>
+<h2>知っておきたいこと</h2>
+<details><summary>友の会：対象公演とステージ</summary><p>宝塚大劇場・東京宝塚劇場の<b>通常公演は、どのステージでも第1〜第3抽選のすべてに申し込めます</b>。ステージで変わるのは「カスタマープログラム対象公演」（初日・新人公演・千秋楽・サヨナラショーのある公演）だけです。</p><table><tr><th>対象公演</th><th>申し込める人</th><th>1公演の枚数</th></tr><tr><td>第1抽選</td><td>ゴールド</td><td>1枚</td></tr><tr><td>第2抽選</td><td>シルバー・ゴールド</td><td>1枚</td></tr><tr><td>第3抽選</td><td>全員</td><td>同じ席種2枚まで</td></tr></table><p class="sub">特別なイベントも対象になることがあります。ステージで当選確率は変わらないと、公式が案内しています。ステージは1・4・7・10月の15日ごろに変わることがあります。</p></details>
+<details><summary>友の会：申込のきまり</summary><ul><li>申込は、初日の10:00から最終日の23:00までです。木曜の0:00〜6:00は申し込めません。</li><li>申し込んだ早さは、結果に関係しません。期間中なら、変更・取消しができます。</li><li>第2抽選は第1抽選の、第3抽選は第1・第2抽選の未当選者を優先すると、公式が案内しています（同じ劇場・同じ演目）。</li><li>申込期間が終わったあとの取消し・変更はできません。</li></ul></details>
+<details><summary>友の会：引落し日の概算のしかた</summary><p>公式の説明は「購入確定後の15日に締め切り、翌月の10日ごろに引落し」です。確定日は、申込最終日のおおむね2日後とされています。10日が金融機関の休みなら、翌営業日になります。締切日に近いと、1か月遅れることもあります。</p><p>残高が足りず引落しができないと、先行販売が使えなくなります。1か月（16日〜翌月15日）の利用枠は、原則、一般の本会員が20万円、学生の本会員とジュニア会員が10万円です。枠を超えた申込は無効になります。</p></details>
+<details><summary>共通ID＋の先行販売</summary><p>一部の日時と席だけが対象です。初日・新人公演・千秋楽・貸切公演・SS席は対象外です。当選後、支払期限までに自分で支払います。友の会の会員は申し込めません。</p></details>
+<details><summary>この管理表の注意</summary><ul><li>管理表から、申込や支払いはできません。お知らせも届きません。</li><li>ブラウザのデータを消すと、管理表も消えます。iPhoneのSafariでは、しばらく使わないと自動で消えることがあります。大事な日は、カレンダーや紙にも書いてください。</li><li>「予定」は、公式のお知らせがまだ出ていない回です。</li></ul><p><button class="btn ghost" id="clear" type="button">この端末の管理表を全部消す</button></p></details>
+<div class="card"><b>申込の始まりを見のがしたくない方へ</b><p style="margin:6px 0 12px;font-size:15px">抽選や前売が公式に出たら、LINEでお知らせします。この表に書いた内容や、支払いの日は届きません。</p><a class="btn ghost" href="https://line.me/R/ti/p/@454lqgkx">LINEで友だち追加（無料）</a><p class="fine" style="margin:8px 0 0">すみれ手帖（非公式）から、お知らせがある日の朝に1通（急ぐものは日中にも）。全公演分が届きます。ブロックでいつでも停止できます。</p></div>
+<p class="sub tsugi">つぎに：<a href="hazure.html" style="display:inline-block;padding:10px 0">抽選に外れた方へ</a>　<a href="calendar.html" style="display:inline-block;padding:10px 0">抽選カレンダー</a></p>
+<p class="fine">個人が運営する非公式のページで、宝塚歌劇団・阪急電鉄とは関係ありません。きまりの説明は、2027年1月1日に公式の資料で確認しました。申し込む前に、必ず<a href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイト</a>で日時と条件をご確認ください。<span id="updated"></span></p>
+</main>
+<script type="module">
+import * as P from "./scripts/planner.mjs";
+const { esc, fmt, chips, render } = P, $ = (i) => document.getElementById(i), KEY = "sumire-planner", T = ["花組", "月組", "雪組", "星組", "宙組"];
+let me, apps, data = null, failed = false, shown = [], all = false;
+function read() {
+  let v = {}, friend = null; try { v = JSON.parse(localStorage.getItem(KEY)) ?? {}; friend = localStorage.getItem("sumire-tomonokai"); } catch {}
+  me = { member: ["none", "idplus", "friends"].includes(v.me?.member) ? v.me.member : friend === "1" ? "friends" : "", stage: typeof v.me?.stage === "string" ? v.me.stage : "", troupes: Array.isArray(v.me?.troupes) ? v.me.troupes.filter((t) => T.includes(t)) : [] };
+  apps = P.cleanApps(v.apps);
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify({ me, apps })); $("err").innerHTML = ""; } catch { $("err").innerHTML = `<div class="alert">この端末に保存できませんでした。画面を閉じると消えます。</div>`; }
+}
+const keep = () => { save(); draw(); };
+
+const nextBox = (n) => (n ? `<div class="${n.late || n.check ? "alert" : "next"}"><span class="tag">次</span> ${n.at ? `<strong>${fmt(n.at)}</strong> ` : ""}${esc(n.text)}${n.guess ? `<div>概算：<b>${n.guess.map(fmt).join(" または ")}ごろ</b>。ずれることがあります。確かめた日を下に入れてください。</div>` : ""}</div>` : "");
+function row({ a, n }, i) {
+  const now = Date.now(), nr = data ? P.nextRound(a, data.rounds, me.member, now) : null, id = "r" + i, k = esc(a.id);
+  return `<div class="item"><b>${esc(a.title)}</b><div class="sub">${esc(a.channel)}${a.venue ? "・" + esc(a.venue) : ""}</div>
+    <div id="${id}n">${nextBox(n)}</div>
+    ${nr ? `<div class="next">同じ公演の次の機会：<b>${esc(nr.channel)}</b> ${fmt(nr.start)}${nr.end ? ` 〜 ${fmt(nr.end)}` : " 発売"}</div>` : ""}
+    ${a.moved ? `<div class="alert">日程が変わったため、新しい日に直しました。公式でご確認ください。<br><button type="button" class="btn ghost sm" data-ok="${k}">確認しました</button></div>` : ""}
+    ${a.unmatched && data && !data.missing ? `<div class="alert">この回が、いまの日程データに見つかりません。変更や中止がないか、公式でご確認ください。</div>` : ""}
+    <label for="${id}s">いまの状態</label><select id="${id}s" data-state="${k}">${P.statesOf(a.kind).map(([v, t]) => `<option value="${v}"${v === a.state ? " selected" : ""}>${t}</option>`).join("")}</select>
+    ${a.state === "won" ? `<label for="${id}p">${a.kind === "friends" ? "引落し日（公式で確かめた日）" : "支払いの期限（公式や申込先で確かめた日）"}</label><input type="date" id="${id}p" data-pay="${k}" value="${esc(a.payDue?.slice(0, 10))}">` : ""}
+    ${a.state === "lost" ? "" : `<details${a.seeAt.length ? " open" : ""}><summary>${["won", "paid"].includes(a.state) ? "観劇日（外れた日は外す）" : "申し込む観劇日"}${a.seeAt.length ? `（${a.seeAt.length}）` : "を書いておく"}</summary>${a.seeAt.map((s) => `<div class="see"><span>${fmt(s)}</span><button class="btn ghost sm" type="button" data-unsee="${k}" data-at="${esc(s)}">外す</button></div>`).join("")}
+    <label for="${id}d">日時を足す</label><input type="datetime-local" id="${id}d"><p><button type="button" class="btn ghost sm" data-see="${k}" data-input="${id}d">足す</button></p></details>`}
+    <button type="button" class="btn ghost sm" data-del="${k}">この行を消す</button></div>`;
+}
+function rule(r) {
+  const u = P.lotteryRule(r, me.stage); if (r.kind === "idplus") return "一部の日時と席だけが対象です。当選したら、支払期限までに支払います。";
+  if (!u) return r.kind === "sale" ? (r.seller === "web" ? "先着順です。" : r.seller === "umegei" ? "梅田芸術劇場と各プレイガイドでの販売です。" : "買い方は公式でご確認ください。") : "申し込める公演数と枚数は、公式でご確認ください。";
+  return `<b>通常公演</b>：どのステージでも申し込めます。<br><b>対象公演</b>：${u.special && u.who === "どのステージでも" ? "この回は、どのステージでも申し込めます。" : u.special === null ? `この回は、${u.who}です。` : u.special ? `${u.stage}は、この回も申し込めます。` : `この回は${u.who}で、${u.stage}は申し込めません。`}<br>申し込めるのは、合わせて最大${u.max}公演です。`;
+}
+function draw() {
+  const now = Date.now(), con = P.seeConflicts(apps, now), busy = P.busyDays(apps, now);
+  $("warn").innerHTML = con.map((c) => `<div class="alert"><b>${fmt(c.day)}の観劇が重なっています</b><br>両方当たると、行けないチケットが出るかもしれません。${c.items.map((x) => `<div>・${esc(x.at.slice(11, 16))} ${esc(x.title)}</div>`).join("")}</div>`).join("")
+    + busy.map((b) => `<div class="note"><b>${fmt(b.day)}は、締切・発売が${b.titles.length}件あります</b>${b.titles.map((t) => `<div>・${esc(t)}</div>`).join("")}</div>`).join("");
+  render($("mine"), apps.length ? P.sortRows(apps, now).map(row).join("") : `<p class="sub">まだありません。下の「これから申し込めるもの」から足してください。</p>`);
+  render($("who"), `<fieldset><legend>会員の種類</legend>${chips("m", [["friends", "宝塚友の会"], ["idplus", "共通ID＋"], ["none", "どちらでもない"]], me.member)}</fieldset>
+    ${me.member === "friends" ? `<fieldset><legend>ステージ</legend>${chips("s", [["white", "ホワイト"], ["bronze", "ブロンズ"], ["silver", "シルバー"], ["gold", "ゴールド"], ["", "分からない"]], me.stage)}</fieldset>` : ""}
+    ${me.member ? `<fieldset><legend>組（選ばなければ全部）</legend>${chips("t", T.map((t) => [t, t]), me.troupes)}</fieldset>` : ""}`);
+  if (failed) { $("list").innerHTML = `<div class="note">日程を読み込めませんでした。時間をおいて開き直してください。管理表は使えます。</div>`; return; }
+  if (!data) return;
+  if (!me.member) { $("list").innerHTML = `<p class="sub">会員の種類を選ぶと、申し込めるものが出ます。</p>`; return; }
+  shown = P.upcoming(data.rounds, me, now);
+  render($("list"), P.dataNote(data, now) + (shown.length ? shown.slice(0, all ? undefined : 6).map(({ r, open }) => `<div class="item${open ? " open" : ""}"><span class="tag">${open ? "受付中" : r.kind === "sale" ? "発売" : "これから"}</span>${r.planned ? ` <span class="tag">予定</span>` : ""}<b>${esc(r.troupe)} ${esc(r.show)}</b><div class="sub">${esc(r.venue)}</div><div>${esc(r.channel)}</div><div class="when">${r.kind === "sale" ? `${fmt(r.start)} 発売` : `${open ? "" : fmt(r.start) + " 〜 "}${fmt(r.end)} 締切`}</div>${(r.end ?? r.start).length > 10 ? "" : `<div class="sub">時刻は公式でご確認ください。</div>`}${r.conflict ? `<div class="sub">日程が変わった可能性があります。公式でご確認ください。</div>` : ""}<p class="sub">${rule(r)}</p>
+    ${apps.some((a) => a.id === r.id) ? `<p>✓ 管理表にあります</p>` : `<button type="button" class="btn ghost sm" data-add="${esc(r.id)}">管理表に足す</button>`}</div>`).join("") + (!all && shown.length > 6 ? `<button type="button" class="btn ghost" id="more">残り${shown.length - 6}件も見る</button>` : "") : `<p>いま載せられる日程はありません。公式サイトもご確認ください。</p>`));
+}
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("button"); if (!b) return; const d = b.dataset, find = (id) => apps.find((x) => x.id === id);
+  if ("m" in d) { me.member = d.m; all = false; } else if ("s" in d) me.stage = d.s; else if ("t" in d) me.troupes = me.troupes.includes(d.t) ? me.troupes.filter((x) => x !== d.t) : [...me.troupes, d.t];
+  else if ("add" in d) { const r = data.rounds.find((x) => x.id === d.add); if (r && !find(r.id)) apps.push(P.toApp(r)); }
+  else if ("see" in d) { const v = $(d.input).value, a = find(d.see); if (!v || !a) return; a.seeAt = [...new Set([...a.seeAt, v.slice(0, 16)])].sort(); }
+  else if ("unsee" in d) { const a = find(d.unsee); a.seeAt = a.seeAt.filter((x) => x !== d.at); }
+  else if ("ok" in d) find(d.ok).moved = false;
+  else if ("del" in d) { if (!confirm("この行を消しますか？")) return; apps = apps.filter((x) => x.id !== d.del); }
+  else if (b.id === "more") { all = true; return draw(); }
+  else if (b.id === "clear") { if (!confirm("管理表を全部消しますか？ 元に戻せません。")) return; apps = []; } else return;
+  keep();
+});
+document.addEventListener("change", (ev) => {
+  const d = ev.target.dataset, a = apps.find((x) => x.id === (d.state ?? d.pay)); if (!a) return;
+  if ("state" in d) { a.state = ev.target.value; keep(); } else { a.payDue = ev.target.value || null; save(); $(ev.target.id.replace(/p$/, "n")).innerHTML = nextBox(P.nextAction(a, Date.now())); } // 日付を選んでいる途中で全体を描き直さない
+});
+$("form").addEventListener("submit", (ev) => {
+  ev.preventDefault(); const t = $("f-t").value.trim(); if (!t) return;
+  apps.push(P.customApp(Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t, $("f-e").value.slice(0, 16) + "+09:00", $("f-r").value));
+  ev.target.reset(); $("add").open = false; keep(); $("mine").scrollIntoView();
+});
+addEventListener("storage", (e) => { if (e.key === KEY) { read(); draw(); } }); // 別のタブで変えたとき
+read(); draw();
+try { data = await P.loadRounds(); $("updated").textContent = P.dataDates(data); if (!data.missing) { apps = P.refreshAll(apps, data.rounds, Date.now()); if (apps.length) save(); } } catch (e) { console.error(e); failed = true; }
+draw();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5af334d95d7d4a189152cf5d3066f963"}'></script><!-- End Cloudflare Web Analytics --></body></html>

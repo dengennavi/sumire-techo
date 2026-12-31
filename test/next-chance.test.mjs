@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildShows, openShows, nextChances, otherVenues, begun, saleOf } from "../scripts/next-chance.mjs";
+import { buildShows, openShows, nextChances, otherVenues, begun, saleOf, resaleRows } from "../scripts/next-chance.mjs";
 import { mergePlanned } from "../scripts/friends-pdf-parse.mjs";
 
 const at = (s) => Date.parse(s + "+09:00");
@@ -122,4 +122,12 @@ test("会員限定イベント：ニュースに会場がなくても、PDFの�
   assert.deepEqual(list(s, "2027-01-03T22:59"), ["友の会 先行★"]);
   assert.deepEqual(list(s, "2027-01-03T23:01"), []);
   assert.ok(begun(s, at("2027-01-02T10:00")) && !begun(s, at("2027-01-02T09:59")));
+});
+test("カレンダーの公式リセール：記載ありは開始日、記載なしは出さない、未確認・データなしは言い切らない", () => {
+  const ev = (venue, sale, x = {}) => ({ id: venue, troupe: "星組", show: "『A』", venue, run: { start: "2027-02-09", end: "2027-02-18" }, sale, channel: "一般前売", ...x });
+  const ex = (venue, resale) => ({ ...ev(venue, "2027-01-03"), resale });
+  const rows = resaleRows([ev("甲", "2027-01-03T10:00+09:00"), ev("乙", "2027-01-03"), ev("丙", "2027-01-30"), ev("丁", "2027-01-03"), ev("戊", "2027-01-03", { run: null })], [ex("甲", "listed"), ex("乙", "none"), { ...ex("丙", "unknown"), sale: "2027-01-30" }], at("2027-01-01T00:00"));
+  assert.deepEqual(rows.map((r) => [r.e.venue, r.at, r.sure]), [["甲", "2027-01-06", true], ["丙", "2027-02-02", false], ["丁", "2027-01-06", false], ["戊", "2027-01-06", false]]);
+  assert.deepEqual(resaleRows([ev("甲", "2027-01-03")], [ex("甲", "listed")], at("2027-02-18T00:00")), []); // 期間が終わった
+  assert.deepEqual(resaleRows([ev("丁", "2027-01-03", { show: "『トークスペシャル』" })], [], at("2027-01-01T00:00")), []);
 });

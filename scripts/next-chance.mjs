@@ -89,6 +89,21 @@ export function nextChances(s, now, member) {
   return { chances, others, saleKnown: !!sale, soldOut, resale };
 }
 
+// カレンダー（calendar.html）用：一般前売の発売日がわかる公演の「公式リセール」の行。扱いは nextChances・hazure.html と同じ
+// listed＝開始日を出す / none＝出さない / unknown・データにない公演＝sure:false（あると言い切らない）。イベントで未確認なら出さない
+export function resaleRows(events, extra, now) {
+  const today = jstDay(now), shows = buildShows(events, extra), m = new Map();
+  for (const e of events) {
+    if (!e.sale) continue;
+    const s = shows.find((x) => x.events.includes(e)) ?? null, resale = s?.extra?.resale ?? "unknown";
+    if (resale === "none" || (resale !== "listed" && isEvent(e))) continue;
+    if (s && dayAdd(s.run.end, -1) < today) continue;
+    const key = s?.key ?? e.id;
+    if (!m.has(key)) m.set(key, { at: dayAdd((s ? saleOf(s).at : e.sale).slice(0, 10), 3), sure: resale === "listed", key: s?.key ?? null, e });
+  }
+  return [...m.values()];
+}
+
 // 抽選か販売がもう始まった公演（＝外れた人がいる公演）か
 export const begun = (s, now) => applies(s).some((e) => e.apply.start && startMs(e.apply.start) <= now) || (saleOf(s) ? startMs(saleOf(s).at) <= now : false);
 export const isEvent = (s) => /トークスペシャル|ステージトーク|文化祭/.test(norm(s.show));

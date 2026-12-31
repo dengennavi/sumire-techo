@@ -10,8 +10,13 @@
 [data-t=hoshi]{--accent:#2f6fd6;--accent-ink:#2459b0;--on-accent:#fff;--soft:#e7effc}
 [data-t=sora]{--accent:#7b4fc9;--accent-ink:#6a3fb8;--on-accent:#fff;--soft:#f1ebfa}
 @media (prefers-color-scheme:dark){
-  :root{--bg:#141117;--card:#1e1a23;--ink:#f1edf5;--muted:#a79fb2;--line:#332c3b;--soft:#2a2333}
-  [data-t]{--accent-ink:var(--accent)}
+  /* --accent-ink は --bg・--card・--soft のどれの上でも明るさの比4.5以上（test/theme.test.mjs で計算） */
+  :root{--bg:#141117;--card:#1e1a23;--ink:#f1edf5;--muted:#a79fb2;--line:#332c3b;--soft:#2a2333;--accent-ink:#c3a6f5}
+  [data-t=hana]{--accent-ink:#f08fbb}
+  [data-t=tsuki]{--accent-ink:#f2c500}
+  [data-t=yuki]{--accent-ink:#5cc794}
+  [data-t=hoshi]{--accent-ink:#8fb5f7}
+  [data-t=sora]{--accent-ink:#c3a6f5}
   [data-t]{--soft:#2a2333}
 }
 *{box-sizing:border-box}
@@ -62,6 +67,7 @@ details summary{cursor:pointer;font-weight:600;padding:6px 0}
 dl dt{font-weight:700;margin-top:10px}dl dd{margin:0 0 0 0;color:var(--muted)}
 .entry{padding:10px 0;border-bottom:1px solid var(--line)}
 .entry b{display:block}
+.log .chip{min-height:44px}
 .tabs{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60px;font-size:12px;color:var(--muted);text-decoration:none}
 .tabs a i{font-style:normal;font-size:20px;line-height:1.2}

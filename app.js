@@ -16,7 +16,8 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const yen = (v) => Number(v).toLocaleString("ja-JP") + "円";
 const num = (v) => Number(v).toLocaleString("ja-JP");
 const md = (d) => `${d.getMonth() + 1}/${d.getDate()}`;
-const todayStr = () => new Date().toLocaleDateString("sv-SE");
+// 日本時間の今日 "YYYY-MM-DD"（海外で開いても、公演の日付とずれないように）
+export const todayStr = (ms = Date.now()) => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10);
 const TROUPES = { hana: "花組", tsuki: "月組", yuki: "雪組", hoshi: "星組", sora: "宙組" };
 
 // ---------- テーマ ----------
@@ -38,8 +39,10 @@ const views = { home, calc: calcView, log: logView, guide, day: dayView, member,
 function route() {
   const v = (location.hash.slice(1) || "home").split("?")[0];
   const fn = views[v] || home;
-  $("#app").innerHTML = "";
-  fn($("#app"));
+  // 入れ物ごと作り直す。使い回すと、開くたびに押したときの処理が重なり、金額が二重に入る
+  const old = $("#app"), el = old.cloneNode(false);
+  old.replaceWith(el);
+  fn(el);
   document.querySelectorAll(".tabs a").forEach((a) => (a.dataset.v === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   window.scrollTo(0, 0);
 }
@@ -95,10 +98,10 @@ function home(el) {
       <a class="choice" href="fukusou.html"><i>✿</i><span><b>何を着ていくか迷う</b><span class="muted">服装チェックと、千秋楽の白い服</span></span></a>
     </div>
     <div class="card"><b>観劇の準備</b>
-      <div class="row" style="margin-top:8px"><a class="btn sm ghost" href="hajimete.html">はじめての1日</a><a class="btn sm ghost" href="start.html">チケットの買い方</a><a class="btn sm ghost" href="seki.html">席の選び方</a><a class="btn sm ghost" href="mochimono.html">持ち物</a><a class="btn sm ghost" href="opera.html">オペラグラス</a><a class="btn sm ghost" href="nimotsu.html">荷物とロッカー</a><a class="btn sm ghost" href="gekijo.html">段差・車いす</a><a class="btn sm ghost" href="support.html">子連れ・託児</a><a class="btn sm ghost" href="zenjitsu.html">前日のメモ</a><a class="btn sm ghost" href="gohan.html">ごはんの店</a><a class="btn sm ghost" href="makuai.html">幕間の時間割</a></div>
+      <div class="row" style="margin-top:8px"><a class="btn sm ghost" href="hajimete.html">はじめての1日</a><a class="btn sm ghost" href="start.html">チケットの買い方</a><a class="btn sm ghost" href="planner.html">申込の管理表</a><a class="btn sm ghost" href="seki.html">席の選び方</a><a class="btn sm ghost" href="mochimono.html">持ち物</a><a class="btn sm ghost" href="opera.html">オペラグラス</a><a class="btn sm ghost" href="nimotsu.html">荷物とロッカー</a><a class="btn sm ghost" href="gekijo.html">段差・車いす</a><a class="btn sm ghost" href="support.html">子連れ・託児</a><a class="btn sm ghost" href="zenjitsu.html">前日のメモ</a><a class="btn sm ghost" href="ensei.html">遠征の宿と費用</a><a class="btn sm ghost" href="gohan.html">ごはんの店</a><a class="btn sm ghost" href="makuai.html">幕間の時間割</a></div>
     </div>
     <div class="card"><b>楽しむ・残す</b>
-      <div class="row" style="margin-top:8px"><a class="btn sm ghost" href="miru.html">配信・映画館で観る</a><a class="btn sm ghost" href="card.html">私の観劇カード</a><a class="btn sm ghost" href="quiz.html">用語クイズ</a><a class="btn sm ghost" href="tegami.html">ファンレターの宛先</a><a class="btn sm ghost" href="kaimono.html">グッズの買い物メモ</a><a class="btn sm ghost" href="nokosu.html">プログラムと半券</a></div>
+      <div class="row" style="margin-top:8px"><a class="btn sm ghost" href="sasou.html">誘うカード</a><a class="btn sm ghost" href="miru.html">配信・映画館で観る</a><a class="btn sm ghost" href="card.html">私の観劇カード</a><a class="btn sm ghost" href="quiz.html">用語クイズ</a><a class="btn sm ghost" href="tegami.html">ファンレターの宛先</a><a class="btn sm ghost" href="kaimono.html">グッズの買い物メモ</a><a class="btn sm ghost" href="nokosu.html">プログラムと半券</a></div>
     </div>
   `;
   fillCounter(el);
@@ -164,6 +167,7 @@ function calcView(el) {
       <div class="ticks"><span>0</span><span>ブロンズ300</span><span>シルバー2,000</span><span>ゴールド2,500</span></div>
       ${hasPlan ? `<div class="small muted">予定なしの場合：${num(now.total)}pt（${now.stage.name}）</div>` : ""}
       <p class="small">${r.stage.benefit}</p>
+      ${S.calc.tomoJoin && Number(S.calc.idPlusMonths) > 0 ? `<div class="warn small">友の会と共通ID＋は、同時には入れません（公式）。年度の途中で入れ替えた方だけ、両方を入れてください。</div>` : ""}
       ${targets.map((t) => planHtml(planTo(r, t, RULES))).join("") || `<p><b>最上位ステージ相当です。</b></p>`}
       ${mp ? `<div class="warn small">マイページ ${num(mp)}pt との差：${mp - now.total >= 0 ? "+" : ""}${num(mp - now.total)}pt。${mp < now.total ? "加算待ち（観劇前・発送待ち等）の可能性があります。" : "入力漏れがないか確認してください。"}</div>` : ""}
       <details><summary>内訳</summary><table>${r.lines.filter((l) => l.raw > 0).map((l) => `<tr><td>${esc(l.label)}</td><td class="num">${num(l.pt)}${l.cap != null ? ` / ${num(l.cap)}` : ""}${l.capped ? " 上限" : ""}</td></tr>`).join("") || "<tr><td>まだ入力がありません</td></tr>"}</table></details>
@@ -182,7 +186,7 @@ function calcView(el) {
       <b>${p.target.name}まで あと ${num(p.need)}pt（${yen(p.yen)}分）</b>
       <div class="small">チケットだけなら：${p.ticketOnly != null ? yen(p.ticketOnly) : `上限のため不可（残り枠${yen(p.ticketRoomYen)}）`}<br>
       グッズだけなら：${p.quatreOnly != null ? yen(p.quatreOnly) : `上限のため不可（残り枠${yen(p.quatreRoomYen)}）`}
-      ${!p.combinedPossible ? `<br><b>チケット＋グッズの上限内では届きません。</b>共通ID＋（月7）やタカスク月額（月5）などが必要です。` : ""}</div>
+      ${!p.combinedPossible ? `<br><b>チケット＋グッズの上限内では届きません。</b>${S.calc.tomoJoin ? "" : "共通ID＋（月7）や"}タカスク月額（月5）、定期購読などが必要です。` : ""}</div>
     </div>`;
   el.addEventListener("input", (e) => {
     const t = e.target;
@@ -201,6 +205,23 @@ function calcView(el) {
 }
 
 // ---------- 観劇手帖 ----------
+// 今日から先の「予定」のうち、いちばん近いもの。無ければ null。more = 同じ日のほかの予定の数
+export function nextPlan(log, today) {
+  const l = log.filter((x) => x.planned && /^\d{4}-\d{2}-\d{2}$/.test(x.date ?? "") && x.date >= today && !Number.isNaN(Date.parse(x.date))).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  return l.length ? { plan: l[0], days: Math.round((Date.parse(l[0].date) - Date.parse(today)) / 864e5), more: l.filter((x) => x.date === l[0].date).length - 1 } : null;
+}
+export function nextPlanHtml(log, today) {
+  const n = nextPlan(log, today);
+  if (!n) return "";
+  const d = new Date(n.plan.date), theater = n.plan.theater === "その他" ? "" : n.plan.theater;
+  return `<div class="card count"><div class="muted">次の観劇</div>
+      <div>${n.days ? `あと <span class="big">${num(n.days)}</span> 日` : `<span class="big">今日</span>`} <b style="display:inline-block">（${d.getUTCFullYear()}/${d.getUTCMonth() + 1}/${d.getUTCDate()}・${"日月火水木金土"[d.getUTCDay()]}）</b></div>
+      <div>${esc(n.plan.title || "（公演名なし）")}</div><div class="muted small">${esc([TROUPES[n.plan.troupe], theater, n.more ? `同じ日にほか${n.more}件` : ""].filter(Boolean).join("・"))}</div></div>`;
+}
+// 開いたまま日をまたいだら、入力中のフォームは触らずに日数だけ直す
+document.addEventListener("visibilitychange", () => { const b = $("#next"); if (b && !document.hidden) b.innerHTML = nextPlanHtml(S.log, todayStr()); });
+// 「同じ公演をもう一度」で写すもの。日付・席・金額・メモは写さない
+export const againOf = (x) => ({ title: x.title ?? "", troupe: x.troupe ?? "", theater: x.theater ?? "" });
 function logView(el) {
   const thisYear = String(new Date().getFullYear());
   const done = S.log.filter((x) => !x.planned);
@@ -210,11 +231,12 @@ function logView(el) {
   const list = [...S.log].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
   el.innerHTML = `
     <h1>観劇手帖</h1>
+    <div id="next">${nextPlanHtml(S.log, todayStr())}</div>
     <p class="muted small">あなただけの記録です。端末内に保存され、誰にも公開されません。</p>
     <div class="card"><b>${thisYear}年の観劇：${yearDone.length}回</b>${top ? `<div class="muted small">いちばん多く観た組：${TROUPES[top[0]] || top[0]}（${top[1]}回）</div>` : ""}</div>
     <div class="card">
       <h2 style="margin-top:0">予定・記録を追加</h2>
-      <form id="f">
+      <form id="f" style="scroll-margin-top:136px">
         <label class="check"><input type="checkbox" name="planned"><span>これから観る予定（当日モードが使えます）</span></label>
         <label>観劇日</label><input type="date" name="date" required value="${todayStr()}">
         <label>公演名</label><input type="text" name="title" placeholder="例：〇〇〇（自由入力）">
@@ -227,7 +249,7 @@ function logView(el) {
       </form>
     </div>
     <h2>記録一覧</h2>
-    <div class="card">${list.map((x) => `<div class="entry"><b>${esc(x.date)} ${x.planned ? "【予定】" : ""}${esc(x.title || "（公演名なし）")}</b><span class="muted small">${esc(TROUPES[x.troupe] || "")} ${esc(x.theater || "")} ${esc(x.seat || "")}${x.price ? "／" + yen(x.price) : ""}</span>${x.memo ? `<div class="small">${esc(x.memo)}</div>` : ""}<div class="row">${x.planned ? `<button class="chip" data-done="${x.id}">観た！記録にする</button>` : ""}<button class="chip" data-del="${x.id}">削除</button></div></div>`).join("") || `<p class="muted">まだありません</p>`}</div>
+    <div class="card log">${list.map((x) => `<div class="entry"><b>${esc(x.date)} ${x.planned ? "【予定】" : ""}${esc(x.title || "（公演名なし）")}</b><span class="muted small">${esc(TROUPES[x.troupe] || "")} ${esc(x.theater || "")} ${esc(x.seat || "")}${x.price ? "／" + yen(x.price) : ""}</span>${x.memo ? `<div class="small">${esc(x.memo)}</div>` : ""}<div class="row">${x.planned ? `<button class="chip" data-done="${x.id}">観た！記録にする</button>` : ""}<button class="chip" data-again="${S.log.indexOf(x)}">同じ公演をもう一度</button><button class="chip" data-del="${x.id}">削除</button></div></div>`).join("") || `<p class="muted">まだありません</p>`}</div>
     <a class="btn ghost" href="#backup">データのバックアップ・復元</a>
   `;
   $("#f", el).addEventListener("submit", (e) => {
@@ -239,6 +261,17 @@ function logView(el) {
   el.addEventListener("click", (e) => {
     const d = e.target.dataset;
     if (d.del && confirm("この記録を削除しますか？")) { S.log = S.log.filter((x) => x.id !== d.del); save(); route(); }
+    if (d.again) {
+      const f = $("#f", el), v = againOf(S.log[d.again]);
+      f.elements.title.value = v.title;
+      f.elements.troupe.value = v.troupe;
+      // 選択肢にない劇場名（復元した古い記録など）も、そのまま写す
+      const th = f.elements.theater;
+      if (v.theater && ![...th.options].some((o) => o.value === v.theater)) th.add(new Option(v.theater, v.theater));
+      th.value = v.theater;
+      f.scrollIntoView({ block: "start" });
+      f.elements.date.focus({ preventScroll: true });
+    }
     if (d.done) { const x = S.log.find((x) => x.id === d.done); x.planned = false; save(); route(); }
   });
 }
@@ -261,15 +294,15 @@ function backup(el) {
 // ---------- 初観劇ガイド ----------
 const STEPS = [
   ["公演を選ぶ", "宝塚は5つの組（花・月・雪・星・宙）と専科で構成。大劇場公演は多くが「お芝居＋ショー」の二本立てで、初めてでも楽しみやすい構成です。迷ったら日程が合うものでOK。"],
-  ["チケットを取る", "主な入手先は、公式のWebチケットサービス（一般前売・先着）、宝塚友の会（会員向け先行抽選）、各プレイガイド。転売サイトでの購入は避け、公式リセールなど正規の方法を使いましょう。"],
-  ["前日までに準備", "チケット（QR・発券）、劇場までの行き方、開演時刻を確認。オペラグラス（双眼鏡）があると表情まで見えて楽しさが倍増します。"],
-  ["当日：開演30分前には到着", "開場は開演の少し前から。ロビーのショップ（キャトルレーヴ）や公演プログラムを見る時間も取ると余裕が出ます。"],
+  ["チケットを取る", "主な入手先は、公式のWebチケットサービス（一般前売・先着）、宝塚友の会（会員向け先行抽選）。宝塚大劇場・バウホール・東京宝塚劇場の通常公演は、プレイガイドでは売っていません。ほかの劇場は公演で違います。転売サイトでの購入は避け、公式リセールなど正規の方法を使いましょう。"],
+  ["前日までに準備", "チケットの受け取り方、劇場までの行き方、開演時刻を確認。入場用のQRコードは、当日の0時から表示されます。友の会の先行で買った分は、会員証カードで入ります。オペラグラス（双眼鏡）があると表情まで見えて楽しさが倍増します。"],
+  ["当日：開演30分前には到着", "開場は、宝塚大劇場とバウホールが開演の30分前、東京宝塚劇場が60分前の予定です。ロビーのショップ（キャトルレーヴ）や公演プログラムを見る時間も取ると余裕が出ます。"],
   ["上演中", "お芝居→休憩（30分程度）→ショーが基本。スマホは電源を切ってかばんへ。休憩中にお手洗いが混むので早めに。"],
   ["終演後", "感想は忘れないうちに観劇手帖へ。SNSに書くときは、まだ観ていない人へのネタバレに配慮を。"],
 ];
 const MANNERS = [
   "上演中はスマホの電源を切る（光・振動・通知音も迷惑になります）",
-  "撮影・録音・録画は禁止",
+  "上演中の撮影・録音・録画は禁止",
   "前のめりにならない。背もたれに背中をつけて、後ろの方の視界を守る",
   "帽子・大きな髪飾り・高く結んだ髪は後ろの視界を遮るので控えめに",
   "上演中のおしゃべり・飲食・荷物のガサガサ音を控える",
@@ -291,7 +324,7 @@ const GLOSSARY = [
   ["ムラ", "宝塚大劇場（宝塚市）のある地域をファンが親しみを込めて呼ぶ言い方。"],
   ["生徒", "劇団員のこと。宝塚音楽学校の卒業生で、在団中は「生徒」と呼ばれます。"],
 ];
-const BASE_ITEMS = ["チケット（QR表示 or 発券済み）", "スマートフォン（充電済み）", "財布・交通系ICカード", "オペラグラス（あれば）", "ハンカチ・ティッシュ", "羽織るもの（客席は冷えることも）", "劇場までのアクセス確認"];
+const BASE_ITEMS = ["チケット（QRコードを出すスマホ・友の会の会員証カード・紙のチケットのうち使う物）", "スマートフォン（充電済み）", "財布・交通系ICカード", "オペラグラス（あれば）", "ハンカチ・ティッシュ", "羽織るもの（客席は冷えることも）", "劇場までのアクセス確認"];
 
 function guide(el) {
   el.innerHTML = `
@@ -319,7 +352,7 @@ function dayView(el) {
       <div class="card"><div class="muted">出発前チェック ${done}/${items.length}</div>
       ${items.map((x) => `<label class="check ${c[x] ? "done" : ""}"><input type="checkbox" data-i="${esc(x)}" ${c[x] ? "checked" : ""}><span>${esc(x)}</span></label>`).join("")}
       <div class="row" style="margin-top:10px"><input type="text" id="ni" placeholder="持ち物を追加" style="flex:1"><button class="btn sm" id="na">追加</button></div></div>
-      <div class="card"><b>開演前にもう一度</b><ul style="padding-left:22px;margin:6px 0 0"><li>スマホの電源を切る</li><li>背もたれに背中をつける</li><li>撮影・録音はしない</li></ul></div>
+      <div class="card"><b>開演前にもう一度</b><ul style="padding-left:22px;margin:6px 0 0"><li>スマホの電源を切る</li><li>背もたれに背中をつける</li><li>上演中は撮影・録音をしない</li></ul></div>
     </div>`;
   el.addEventListener("change", (e) => { const i = e.target.dataset.i; if (i == null) return; c[i] = e.target.checked; save(); route(); });
   $("#na").onclick = () => { const v = $("#ni").value.trim(); if (v && !S.customItems.includes(v)) { S.customItems.push(v); save(); route(); } };
