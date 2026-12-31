@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>観劇前日の準備メモ｜すみれ手帖</title>
+<meta name="description" content="宝塚の観劇の前の夜に見る持ち物メモ。買い方で変わる「入場に要る物」（QRコード・会員証カード・紙のチケット）も出ます。LINEで自分や家族に送れます。">
+<meta name="theme-color" content="#7b4fc9">
+<link rel="canonical" href="https://dengennavi.github.io/sumire-techo/zenjitsu.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+main{overflow-wrap:anywhere}
+.lead{font-size:18px;font-weight:700}
+.sub{color:var(--muted);font-size:15px}
+.fine{font-size:14px;color:var(--muted)}
+input[type=time]{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+input,select{max-width:100%;min-width:0}
+.need{border-left:4px solid var(--accent)}
+.need b{display:block;font-size:19px}
+.need p{margin:6px 0 0}
+pre{white-space:pre-wrap;font:inherit;margin:8px 0 0}
+table{font-size:15px}td,th{vertical-align:top}
+.btn{margin:10px 0}
+.btn:disabled,.btn[aria-disabled=true]{opacity:.5}
+@media (prefers-color-scheme:dark){:root{--accent-ink:#c3a6f5;color-scheme:dark}}
+</style></head>
+<body style="padding-bottom:24px"><main>
+<p><a href="./">← すみれ手帖</a></p>
+<h1>観劇前日の準備メモ</h1>
+<p class="lead">入場に要る物は、チケットの買い方で変わります。</p>
+<div class="card">
+<label for="buy" style="margin-top:0">チケットの買い方</label><select id="buy"></select>
+<label for="theater">劇場</label><select id="theater"><option>宝塚大劇場</option><option>東京宝塚劇場</option><option>宝塚バウホール</option><option>そのほかの劇場</option></select>
+<label for="date">観る日</label><input type="date" id="date">
+<label for="time">開演（分かれば）</label><input type="time" id="time">
+<label for="seat">席（分かれば）</label><input type="text" id="seat" maxlength="30">
+<label for="extra">自分の持ち物（1つ）</label><input type="text" id="extra" maxlength="30" placeholder="例：借りていた本">
+</div>
+<div class="card need" id="need" aria-live="polite"></div>
+<div class="card"><b>メモ</b><pre id="memo">観る日を入れてください。</pre></div>
+<a class="btn" id="line" aria-disabled="true">LINEで自分や家族に送る</a>
+<p class="sub">LINEが開き、送り先を選べます。すみれ手帖には何も届きません。</p>
+<button class="btn ghost" id="cal" type="button" disabled>前の日の夜7時の予定をカレンダーに入れる</button>
+<p class="sub" id="note" aria-live="polite">通知が出るかは、お使いのカレンダーアプリの設定によります。</p>
+<h2>買い方と、入場に要る物</h2>
+<p class="sub">宝塚大劇場・東京宝塚劇場・宝塚バウホールの公演の場合です。</p>
+<table><tr><th>買い方</th><th>要る物</th></tr>
+<tr><td>友の会の先行販売</td><td><b>会員証カード</b><br>QRコードは出ません</td></tr>
+<tr><td>一般前売・共通ID＋の先行<br>（公式Webチケットサービス）</td><td><b>QRコードを出すスマホ</b><br>友の会の会員は、会員証カードでも入れます</td></tr>
+<tr><td>公式リセール</td><td>友の会の会員は<b>会員証カード</b><br>ほかの人は<b>QRコード</b></td></tr>
+<tr><td>団体・貸切・プレイガイドなど</td><td>買った先の案内のとおり</td></tr></table>
+<ul><li>QRコードが出るのは、<b>観る日の0時から</b>です。前の日の夜には、まだ出ません。</li><li>印刷したメールや、予約番号では入れません。</li><li>何枚か一緒に買ったときは、全員そろってから入ります。</li><li>会員証カードを使えるのは、会員本人だけです。</li></ul>
+<p class="sub">入力は、この端末の中だけに残ります。</p>
+<p class="fine">個人が運営する非公式のページで、宝塚歌劇団・阪急電鉄とは関係ありません。入場の決まり・開場・上演時間・貸出の料金は、2027年1月1日に公式の案内で確認しました。そのほかの持ち物は、こちらの提案です。変わることがあるので、お出かけ前に<a href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイト</a>でご確認ください。</p>
+</main>
+<script type="module">
+import { BUY, need, memo, ics, addDays, jstToday } from "./scripts/zenjitsu.mjs";
+const $ = (id) => document.getElementById(id), KEY = "sumire-zenjitsu", F = ["buy", "date", "time", "theater", "seat", "extra"]; let cur = null;
+$("buy").innerHTML = Object.entries(BUY).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); F.forEach((k) => { if (s[k]) $(k).value = s[k]; if (!$(k).value && $(k).options) $(k).selectedIndex = 0; }); } catch {}
+function draw() {
+  const v = Object.fromEntries(F.map((k) => [k, $(k).value.trim()])); try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {}
+  const n = need(v.buy, v.theater), today = jstToday(), ok = v.date && v.date >= today;
+  $("need").innerHTML = `入場に要る物<b>${n.what}</b><p>${n.tonight}</p>`;
+  cur = ok ? { ...v, text: memo(v) } : null;
+  $("memo").textContent = cur ? cur.text : v.date ? "過ぎた日です。観る日を選び直してください。" : "観る日を入れてください。";
+  const at = ok ? addDays(v.date, -1) + "T19:00+09:00" : null, late = at && Date.parse(at) <= Date.now(); if (cur) cur.at = at;
+  $("cal").disabled = !ok || late;
+  $("note").textContent = late ? "前の日の夜7時を過ぎています。このメモをそのまま使ってください。" : "通知が出るかは、お使いのカレンダーアプリの設定によります。";
+  const l = $("line"); if (cur) { l.href = "https://line.me/R/share?text=" + encodeURIComponent(cur.text); l.removeAttribute("aria-disabled"); } else { l.removeAttribute("href"); l.setAttribute("aria-disabled", "true"); }
+}
+$("cal").onclick = () => { if (!cur) return; const u = URL.createObjectURL(new Blob([ics({ uid: "zenjitsu-" + cur.date, at: cur.at, title: "明日は観劇：準備メモ", note: cur.text, now: Date.now() })], { type: "text/calendar" })); Object.assign(document.createElement("a"), { href: u, download: "kangeki-memo.ics" }).click(); setTimeout(() => URL.revokeObjectURL(u), 5e3); };
+F.forEach((k) => $(k).addEventListener("input", draw)); draw();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5af334d95d7d4a189152cf5d3066f963"}'></script><!-- End Cloudflare Web Analytics --></body></html>

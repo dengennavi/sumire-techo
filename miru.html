@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宝塚をどこで見られる？早見表｜すみれ手帖</title>
+<meta name="description" content="宝塚歌劇を映画館のライブ中継・自宅のライブ配信で見られる日と料金、発売日の早見表。CS放送やブルーレイ・DVDとの違いも。公式で確認できた公演だけを載せています。">
+<meta name="theme-color" content="#7b4fc9">
+<link rel="canonical" href="https://dengennavi.github.io/sumire-techo/miru.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+main{overflow-wrap:anywhere}
+.lead{font-size:18px;font-weight:700}
+.sub{color:var(--muted);font-size:15px}
+.fine{font-size:14px;color:var(--muted)}
+.chip{min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--soft);color:var(--accent-ink);margin-right:6px}
+.tag.on{background:var(--accent);color:var(--on-accent)}
+.it{border-top:1px solid var(--line);padding:10px 0}
+.it:first-of-type{margin-top:8px}
+.when{font-size:17px;font-weight:700}
+.note{background:var(--soft);border-radius:10px;padding:12px;font-size:15px;margin:12px 0}
+dl dd{color:var(--ink)}
+@media (prefers-color-scheme:dark){:root{--accent-ink:#c3a6f5;color-scheme:dark}}
+</style></head>
+<body style="padding-bottom:24px"><main>
+<p><a href="./">← すみれ手帖</a></p>
+<h1>どこで見られる？早見表</h1>
+<p class="lead">劇場に行けなくても、映画館か自宅で見られる回があります。</p>
+<div id="warn"></div>
+<div class="row" id="kinds" role="group" aria-label="見る場所でしぼる"></div>
+<div id="list"><p class="muted">読み込み中…</p></div>
+<noscript><p>この表は、JavaScriptを使える設定で開いてください。</p></noscript>
+<h2>4つの見方の違い</h2>
+<dl><dt>映画館（ライブ中継）</dt><dd>上演と同じ時間に、映画館で見ます。全席指定です。</dd>
+<dt>配信（ライブ配信）</dt><dd>上演と同じ時間に、自宅で見ます。Rakuten TV か U-NEXT で買います。<b>見逃し配信はなく、巻き戻しもできません。</b></dd>
+<dt>CS放送</dt><dd>専門チャンネル「タカラヅカ・スカイ・ステージ」。過去の公演も流れます。スカパー！で見る場合は、基本料429円と合わせて月3,399円です。</dd>
+<dt>ブルーレイ・DVD</dt><dd>発売された後は、何度でも見られます。</dd></dl>
+<p class="sub">過去の公演を配信で見る「タカラヅカ・オン・デマンド」もあります。作品は入れ替わります。</p>
+<p class="fine">個人が運営する非公式のページで、宝塚歌劇団・阪急電鉄とは関係ありません。日時と料金は、公式の「配信deタカラヅカ」と公演の特集ページで<span id="checked">確認した</span>内容です。ディナーショーの配信は載せていません。ここにない公演も、後から決まることがあります。買う前に<a href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイト</a>などの公式の案内でご確認ください。</p>
+</main>
+<script type="module">
+import { visible, state, label, stale, mdw, discText } from "./scripts/miru.mjs";
+const $ = (id) => document.getElementById(id); let k = "すべて", D;
+const dt = (s) => mdw(s) + s.slice(11, 16);
+const item = (i, now) => { const s = state(i, now); return `<div class="it"><span class="tag">${i.kind}</span><span class="tag${s === "open" || s === "pre" ? " on" : ""}">${label(i, now, stale(D.checked, now) !== null)}</span><div class="when">${dt(i.at)}</div>${i.name ? `<div>${i.name}</div>` : ""}<div>${i.price}</div>${s === "pre" ? `<div class="sub">先行抽選の申込 ${dt(i.pre.to)}まで</div>` : ""}${i.from ? `<div class="sub">${i.kind === "映画館" ? "一般発売" : "販売"} ${dt(i.from)}〜${i.to ? dt(i.to) : "当日（終わりの時刻は公式で）"}</div>` : ""}${s === "closed" ? `<div class="sub">席が残った映画館では、映画館での販売が行われることがあります。</div>` : ""}</div>`; };
+function draw() {
+  const now = Date.now(), days = stale(D.checked, now), rows = visible(D.works, now, k);
+  $("warn").innerHTML = days === null ? "" : `<div class="note"><b>この表は${days}日間、確かめ直していません。</b><br>新しい公演や発売日が抜けているおそれがあります。公式の「配信deタカラヅカ」でご確認ください。</div>`;
+  $("kinds").innerHTML = ["すべて", "映画館", "配信"].map((x) => `<button class="chip" type="button" aria-pressed="${x === k}">${x}</button>`).join("");
+  $("list").innerHTML = rows.map((w) => `<div class="card"><b>${w.troupe} ${w.show}</b>${w.items.map((i) => item(i, now)).join("")}${k === "すべて" && w.disc ? `<div class="it"><span class="tag">ブルーレイ・DVD</span><div>${discText(w.disc, now)}</div></div>` : ""}${k === "すべて" && w.air ? `<div class="it"><span class="tag">CS放送</span><div>${w.air}</div></div>` : ""}</div>`).join("") || "<p>いま載せられる回がありません。公式の案内でご確認ください。</p>";
+  $("checked").textContent = `${+D.checked.slice(0, 4)}年${mdw(D.checked)}に確認した`;
+}
+$("kinds").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { k = b.textContent; draw(); [...$("kinds").children].find((x) => x.textContent === k)?.focus(); } });
+try {
+  const r = await fetch("data/miru.json", { cache: "no-cache" }); if (!r.ok) throw new Error("miru.json " + r.status);
+  D = await r.json(); draw(); setInterval(draw, 6e4);
+} catch (e) { console.error(e); $("list").innerHTML = "<p>読み込めませんでした。電波のよいところで、もう一度開いてください。</p>"; }
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5af334d95d7d4a189152cf5d3066f963"}'></script><!-- End Cloudflare Web Analytics --></body></html>

@@ -95,10 +95,10 @@ function home(el) {
       <a class="choice" href="fukusou.html"><i>✿</i><span><b>何を着ていくか迷う</b><span class="muted">服装チェックと、千秋楽の白い服</span></span></a>
     </div>
     <div class="card"><b>観劇の準備</b>
-      <div class="row" style="margin-top:8px"><a class="btn sm ghost" href="hajimete.html">はじめての1日</a><a class="btn sm ghost" href="start.html">チケットの買い方</a><a class="btn sm ghost" href="seki.html">席の選び方</a><a class="btn sm ghost" href="mochimono.html">持ち物</a><a class="btn sm ghost" href="opera.html">オペラグラス</a><a class="btn sm ghost" href="nimotsu.html">荷物とロッカー</a><a class="btn sm ghost" href="gekijo.html">段差・車いす</a><a class="btn sm ghost" href="gohan.html">ごはんの店</a><a class="btn sm ghost" href="makuai.html">幕間の時間割</a></div>
+      <div class="row" style="margin-top:8px"><a class="btn sm ghost" href="hajimete.html">はじめての1日</a><a class="btn sm ghost" href="start.html">チケットの買い方</a><a class="btn sm ghost" href="seki.html">席の選び方</a><a class="btn sm ghost" href="mochimono.html">持ち物</a><a class="btn sm ghost" href="opera.html">オペラグラス</a><a class="btn sm ghost" href="nimotsu.html">荷物とロッカー</a><a class="btn sm ghost" href="gekijo.html">段差・車いす</a><a class="btn sm ghost" href="support.html">子連れ・託児</a><a class="btn sm ghost" href="zenjitsu.html">前日のメモ</a><a class="btn sm ghost" href="gohan.html">ごはんの店</a><a class="btn sm ghost" href="makuai.html">幕間の時間割</a></div>
     </div>
     <div class="card"><b>楽しむ・残す</b>
-      <div class="row" style="margin-top:8px"><a class="btn sm ghost" href="quiz.html">用語クイズ</a><a class="btn sm ghost" href="tegami.html">ファンレターの宛先</a><a class="btn sm ghost" href="kaimono.html">グッズの買い物メモ</a><a class="btn sm ghost" href="nokosu.html">プログラムと半券</a></div>
+      <div class="row" style="margin-top:8px"><a class="btn sm ghost" href="miru.html">配信・映画館で観る</a><a class="btn sm ghost" href="card.html">私の観劇カード</a><a class="btn sm ghost" href="quiz.html">用語クイズ</a><a class="btn sm ghost" href="tegami.html">ファンレターの宛先</a><a class="btn sm ghost" href="kaimono.html">グッズの買い物メモ</a><a class="btn sm ghost" href="nokosu.html">プログラムと半券</a></div>
     </div>
   `;
   fillCounter(el);

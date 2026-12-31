@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>私の観劇を1枚の画像に｜すみれ手帖</title>
+<meta name="description" content="宝塚歌劇の観劇の思い出を、1枚の画像にします。1年のまとめと、1回分のカード。入力は端末の中だけで、座席や金額は使いません。">
+<meta name="theme-color" content="#7b4fc9">
+<link rel="canonical" href="https://dengennavi.github.io/sumire-techo/card.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.fine{font-size:14px;color:var(--muted)}
+.chip,.btn.sm{min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+@media (prefers-color-scheme:dark){:root{--accent-ink:#c3a6f5}}
+.kinds .chip{flex:1 1 130px;font-weight:700}
+#pic{display:block;width:100%;height:auto;border-radius:12px;margin-top:16px}
+[hidden]{display:none!important}
+</style></head>
+<body style="padding-bottom:24px"><main>
+<p><a href="./">← すみれ手帖</a></p>
+<h1>私の観劇を1枚の画像に</h1>
+<p>書いて、保存するだけ。<b>座席と金額の欄はありません。</b></p>
+<div class="row kinds"><button class="chip" data-k="year">1年のまとめ</button><button class="chip" data-k="one">1回分のカード</button></div>
+<div class="card" id="year">
+<label for="y" style="margin-top:0">年</label><select id="y"></select>
+<p class="fine" id="from" style="margin:6px 0 0"></p>
+<label for="count">観た回数</label><input type="number" id="count" min="1" max="999" inputmode="numeric">
+<label for="best">心に残った公演（なくてもよい）</label><input type="text" id="best" maxlength="60" autocomplete="off">
+<label for="word">ひとこと（なくてもよい）</label><input type="text" id="word" maxlength="60" autocomplete="off">
+</div>
+<div class="card" id="one" hidden>
+<div id="pickbox"><label for="pick" style="margin-top:0">観劇手帖から選ぶ</label><select id="pick"></select></div>
+<div class="row"><button class="chip" data-w="done">観た</button><button class="chip" data-w="plan">これから観る</button></div>
+<label for="title">公演名</label><input type="text" id="title" maxlength="80" autocomplete="off">
+<label for="date">日にち（なくてもよい）</label><input type="date" id="date">
+<label for="troupe">組（なくてもよい）</label><select id="troupe"></select>
+<label for="theater">劇場（なくてもよい）</label><input type="text" id="theater" maxlength="30" autocomplete="off">
+<label for="note" id="noteL">感想</label><textarea id="note" maxlength="200"></textarea>
+<p class="fine" style="margin:4px 0 0">まだ観ていない人もいます。結末は書かないのがおすすめです。</p>
+<p id="memoP" hidden><button class="btn ghost sm" id="memo">手帖のメモを入れる</button></p>
+</div>
+<img id="pic" alt="" width="1080" height="1350">
+<p class="warn" id="hid" hidden>座席か金額のように見える文字を「〇〇」に変えました。</p>
+<p class="warn" id="cut" hidden>文字が入りきらず、終わりを「…」にしました。</p>
+<p class="fine">人に見せる前に、画像の文字をお確かめください。座席などの隠し忘れがあるかもしれません。</p>
+<button class="btn" id="save">画像を保存・送る</button><p id="msg" role="status" class="fine"></p>
+<p class="fine">画像はこの端末の中で作ります。書いた内容も端末の中だけに残り、運営には送られません。観劇手帖の記録は読むだけで、書き換えません。</p>
+<p class="fine">個人が運営する非公式のページで、宝塚歌劇団・阪急電鉄とは関係ありません。画面の動きの確認日：2027年1月1日。</p>
+</main>
+<script type="module">
+import { TROUPES, parseState, watched, allYears, defaultYear, yearCard, oneCard, choices, stillPlanned, countOf } from "./scripts/card.mjs";
+const $ = (s) => document.querySelector(s), esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const read = (k) => { try { return parseState(localStorage.getItem(k)); } catch { return {}; } };
+const log = read("sumire-techo-v1").log, KEY = "sumire-card", today = new Date().toLocaleDateString("sv-SE");
+const st = { kind: "year", years: {}, one: {}, ...read(KEY) };
+if (!st.years || typeof st.years !== "object") st.years = {};
+if (!st.one || typeof st.one !== "object") st.one = {};
+let year = defaultYear(log, today), name = "kangeki.png", blob = null, turn = 0, timer = 0, url = "";
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { $("#msg").textContent = "この端末に保存できませんでした。画面を閉じると、書いた内容は消えます。"; } };
+const jdate = (d) => { const [y, m, n] = String(d || "").split("-"); return n ? `${+y}年${+m}月${+n}日` : ""; };
+
+const cv = document.createElement("canvas"), W = (cv.width = 1080), H = (cv.height = 1350), g = cv.getContext("2d"), F = 'system-ui,"Hiragino Sans","Noto Sans JP",sans-serif';
+const gold = "#ffe49a", pale = "#d9cdec";
+let cut = false;
+const txt = (s, x, y, size, w = 700, c = "#fff", al = "left") => { g.font = `${w} ${size}px ${F}`; g.fillStyle = c; g.textAlign = al; g.fillText(s, x, y); };
+// 幅で折り返す。入りきらない分は「…」にして知らせる
+function wrap(s, y, size, max, w = 700, c = "#fff") {
+  g.font = `${w} ${size}px ${F}`; g.textAlign = "left"; g.fillStyle = c;
+  const lines = [];
+  for (const para of String(s).split("\n")) { let l = ""; for (const ch of para) { if (l && g.measureText(l + ch).width > ("、。，．！？!?」』）)ーっゃゅょッャュョ".includes(ch) ? 930 : 880)) { lines.push(l); l = ""; } l += ch; } lines.push(l); }
+  const use = lines.slice(0, max);
+  if (lines.length > max) { cut = true; let l = use[max - 1]; while (l && g.measureText(l + "…").width > 880) l = l.slice(0, -1); use[max - 1] = l + "…"; }
+  use.forEach((l, i) => g.fillText(l, 100, y + i * size * 1.5));
+  return y + use.length * size * 1.5;
+}
+function base() {
+  const b = g.createLinearGradient(0, 0, 0, H); b.addColorStop(0, "#5b35a0"); b.addColorStop(1, "#24143f");
+  g.fillStyle = b; g.fillRect(0, 0, W, H); g.strokeStyle = "#d9b95b"; g.lineWidth = 3; g.strokeRect(40, 40, W - 80, H - 80);
+  txt("✦ すみれ手帖（非公式）", W / 2, H - 75, 30, 500, pale, "center");
+}
+// 下が空くときだけ、大階段を描く（自作の図形）
+function stairs(y) {
+  if (y > 940) return;
+  const top = Math.max(y + 60, 760), n = 9, h = (1200 - top) / n;
+  for (let i = 0; i < n; i++) {
+    const w = 380 + i * 62, x = (W - w) / 2, yy = top + i * h;
+    g.fillStyle = `rgba(255,228,154,${0.1 + i * 0.035})`; g.fillRect(x, yy, w, h - 5);
+    for (let k = 0; k <= 10; k++) { g.beginPath(); g.arc(x + 14 + (k * (w - 28)) / 10, yy + 7, 4, 0, 7); g.fillStyle = ["#ff9ec4", "#ffd84d", "#6fd6a0", "#7db8ff", "#cbb0ff"][k % 5]; g.fill(); }
+  }
+}
+function sample() { g.save(); g.translate(W / 2, H / 2); g.rotate(-0.4); g.globalAlpha = 0.35; txt("見本", 0, 90, 300, 800, "#fff", "center"); g.restore(); }
+function drawYear() {
+  const c = yearCard(log, year, st.years[year]), empty = !c.count;
+  if (empty) c.count = 12;
+  base(); txt(`私の観劇${year}`, 100, 170, 68, 800, gold);
+  txt(String(c.count), 95, 400, 210, 800); const nw = g.measureText(String(c.count)).width; txt("回", 115 + nw, 400, 64);
+  let y = 490;
+  const block = (label, s, max) => { txt(label, 100, y, 32, 500, pale); y = wrap(s, y + 60, 44, max) + 26; };
+  if (c.troupe) block("いちばん多く観た組", c.troupe, 1);
+  if (c.best) block(c.bestLabel, c.best, 2);
+  else if (empty) block("心に残った公演", "公演名がここに入ります", 2);
+  if (c.word) block("ひとこと", c.word, 3);
+  else if (c.months) {
+    const max = Math.max(...c.months, 1), bw = 880 / 12, by = 1150; txt("月ごとの回数", 100, 910, 32, 500, pale);
+    c.months.forEach((n, i) => { const h = Math.max((n / max) * 150, 4), x = 100 + i * bw; g.fillStyle = n ? gold : "#ffffff44"; g.fillRect(x + 10, by - h, bw - 20, h); if (n) txt(String(n), x + bw / 2, by - h - 14, 30, 700, "#fff", "center"); txt(String(i + 1), x + bw / 2, by + 42, 28, 500, pale, "center"); });
+  }
+  if (c.word || !c.months) stairs(y - 40);
+  if (empty) sample();
+  name = `kangeki-${year}.png`; return { ready: !empty, hid: c.hid, alt: empty ? "画像の見本" : `私の観劇${year}。${c.count}回。${c.best}` };
+}
+function drawOne() {
+  const c = oneCard(st.one), empty = !c.title; base();
+  txt(c.plan ? "これから観ます" : "観ました", 100, 170, 44, 700, gold);
+  let y = wrap(empty ? "公演名がここに入ります" : c.title, 270, 58, 3, 800);
+  const sub = [jdate(c.date), c.troupe, c.theater].filter(Boolean).join("　"); if (sub) y = wrap(sub, y + 5, 32, 2, 500, pale);
+  g.fillStyle = "#d9b95b"; g.fillRect(100, y, 880, 3);
+  if (c.note) y = wrap(c.note, y + 85, 44, Math.floor((1210 - y - 85) / 66) + 1, 500);
+  stairs(y);
+  if (empty) sample();
+  name = `kangeki-${c.date || "card"}.png`; return { ready: !empty, hid: c.hid, alt: empty ? "画像の見本" : `${c.plan ? "これから観ます" : "観ました"}。${c.title}。${c.note}` };
+}
+function paint() {
+  cut = false; const r = st.kind === "year" ? drawYear() : drawOne(), t = ++turn;
+  $("#hid").hidden = !r.hid; $("#cut").hidden = !cut; $("#pic").alt = r.alt; blob = null; $("#save").disabled = true;
+  $("#save").textContent = r.ready ? "画像を保存・送る" : st.kind === "year" ? "回数を入れると保存できます" : "公演名を入れると保存できます"; $("#save").style.opacity = r.ready ? 1 : 0.6;
+  cv.toBlob((b) => { if (t !== turn || !b) return; const old = url; $("#pic").src = url = URL.createObjectURL(b); if (old) URL.revokeObjectURL(old); if (r.ready) { blob = b; $("#save").disabled = false; } });
+}
+const later = () => { clearTimeout(timer); blob = null; $("#save").disabled = true; timer = setTimeout(paint, 200); };
+
+function fillYear() {
+  const v = st.years[year] || {}, n = countOf(log, year), p = stillPlanned(log, today, year);
+  $("#count").value = v.count || n || ""; $("#best").value = v.best || ""; $("#word").value = v.word || "";
+  $("#from").innerHTML = (n ? `観劇手帖に${n}回の記録があります。違うときは、下の数を直してください。` : "この年の記録は観劇手帖にありません。下に書いてください。") + (p ? `<br>日にちが過ぎた「予定」が${p}件あります。回数には入れていません。` : "");
+}
+function setYear() { const c = $("#count").value, v = { count: +c === countOf(log, year) ? "" : c, best: $("#best").value, word: $("#word").value }; if (v.count || v.best || v.word) st.years[year] = v; else delete st.years[year]; save(); later(); }
+const F1 = ["title", "date", "troupe", "theater", "note"], list = choices(log);
+function fillOne() {
+  F1.forEach((k) => ($("#" + k).value = st.one[k] || "")); const plan = !!st.one.plan;
+  document.querySelectorAll("[data-w]").forEach((b) => b.setAttribute("aria-pressed", (b.dataset.w === "plan") === plan));
+  $("#noteL").textContent = plan ? "楽しみなこと（なくてもよい）" : "感想（なくてもよい）"; $("#memoP").hidden = !list[$("#pick").value]?.memo;
+}
+function show(k) {
+  st.kind = k === "one" ? "one" : "year"; $("#year").hidden = st.kind !== "year"; $("#one").hidden = st.kind !== "one"; $("#msg").textContent = "";
+  document.querySelectorAll("[data-k]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === st.kind)); clearTimeout(timer); paint();
+}
+$("#y").innerHTML = allYears(log, today).map((y) => `<option${y === year ? " selected" : ""}>${y}</option>`).join("");
+$("#troupe").innerHTML = `<option value="">選ばない</option>` + Object.entries(TROUPES).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+$("#pickbox").hidden = !list.length;
+$("#pick").innerHTML = `<option value="">選ばずに書く</option>` + list.map((x, i) => `<option value="${i}">${esc(x.date)} ${x.plan ? "【予定】" : ""}${esc(x.title || "（公演名なし）")}</option>`).join("");
+$("#y").onchange = (e) => { year = e.target.value; fillYear(); paint(); };
+["count", "best", "word"].forEach((k) => ($("#" + k).oninput = setYear));
+F1.forEach((k) => ($("#" + k).oninput = (e) => { st.one[k] = e.target.value; save(); later(); }));
+$("#pick").onchange = (e) => { const x = list[e.target.value]; if (x) { const { memo, ...v } = x; st.one = { ...v, note: "" }; save(); } fillOne(); paint(); };
+$("#memo").onclick = () => { st.one.note = String(list[$("#pick").value].memo).slice(0, 200); save(); fillOne(); paint(); };
+document.querySelectorAll("[data-w]").forEach((b) => (b.onclick = () => { st.one.plan = b.dataset.w === "plan"; save(); fillOne(); paint(); }));
+document.querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => { show(b.dataset.k); save(); }));
+$("#save").onclick = async () => {
+  if (!blob) return; const file = new File([blob], name, { type: "image/png" });
+  if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  const a = document.createElement("a"); a.href = url; a.download = name; a.click(); $("#msg").textContent = "保存を始めました。保存されないときは、上の画像を長押ししてください。";
+};
+fillYear(); fillOne(); show(st.kind);
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5af334d95d7d4a189152cf5d3066f963"}'></script><!-- End Cloudflare Web Analytics --></body></html>
