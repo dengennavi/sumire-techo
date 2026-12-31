@@ -86,3 +86,16 @@ test('key は UUID の形で、文が同じなら同じ', () => {
   assert.equal(retryKey('2027-01-05', 'あ'), retryKey('2027-01-05', 'あ'));
   assert.notEqual(retryKey('2027-01-05', 'あ'), retryKey('2027-01-06', 'あ'));
 });
+
+test('集計日の7日前だけ、朝の1通に案内を入れる（ほかに何も無い日でも送り、2回は送らない）', async () => {
+  const M = await import('../scripts/line-queue.mjs');
+  const q = { news: [], attempt: null }, at = (s) => Date.parse(s + ':00+09:00');
+  const go = (s, sent = null) => M.decide({ now: at(s), queue: q, sent, events: [], calendarUrl: 'https://example.com/' });
+  assert.deepEqual(['2027-03-24', '2027-06-23', '2027-09-23', '2027-12-24', '2027-03-23', '2027-03-25'].map(M.aggregationIn7), ['2027-03-31', '2027-06-30', '2027-09-30', '2027-12-31', null, null]);
+  const m = go('2027-03-24T08:10');
+  assert.match(m.text, /集計日 3\/31（水）まで、あと7日/); assert.match(m.text, /3\/30（火）までに観劇/); assert.match(m.text, /今年度の最後/);
+  assert.equal(go('2027-03-24T07:50').text, undefined);
+  assert.equal(go('2027-03-24T10:00', { lastDate: '2027-03-24', sent: true }).text, undefined);
+  assert.equal(go('2027-03-23T08:10').text, undefined);
+  assert.doesNotMatch(go('2027-06-23T08:10').text, /今年度の最後/);
+});

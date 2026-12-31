@@ -1,6 +1,7 @@
 // LINEで送るお知らせの待ち行列と、「いつ・何を送るか」の判断。
 // 決まり：
 //   ・朝8時以降の最初の回で、「今日が締切」と前の日からの新しいお知らせを1通にまとめる（何も無い日は送らない）
+//   ・タカラットの集計日（3・6・9・12月の末日）の7日前は、その案内も朝の1通に入れる
 //   ・翌朝では申込開始・発売・締切に間に合わないお知らせだけ、すぐ送る（8:00〜21:59）
 //   ・送れたと確かめられるまで待ち行列から消さない
 //   ・一時的な失敗は、同じ文を同じ key で送り直す（LINE側で二重に届かない）
@@ -39,6 +40,12 @@ export function retryKey(day, text) {
 const ms = (iso, end) => Date.parse(iso.length > 10 ? iso : `${iso}T${end ? '23:59' : '00:00'}:00+09:00`);
 const nextDay = (day) => new Date(Date.parse(day + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10);
 
+// 集計日の7日前なら、その集計日 "YYYY-MM-DD"。違う日は null（集計日は公式：6・9・12・3月の末日）
+export function aggregationIn7(day) {
+  const d = new Date(Date.parse(day + 'T00:00:00Z') + 7 * 864e5).toISOString().slice(0, 10);
+  return ['03-31', '06-30', '09-30', '12-31'].includes(d.slice(5)) ? d : null;
+}
+
 // 何を送るか。{ text, key, day, ids, morning } か、送らないなら { skip, dayDone }
 export function decide({ now, queue, sent, events, calendarUrl }) {
   const day = jstDate(new Date(now));
@@ -53,14 +60,14 @@ export function decide({ now, queue, sent, events, calendarUrl }) {
   const expired = queue.news.filter((n) => !live.includes(n)).map((n) => n.id); // 締切を過ぎたものは送らずに片づける
   const morning = sent?.lastDate !== day;
   const make = (deadlines, news) => {
-    const text = buildDigest(day, deadlines, news, byId, calendarUrl);
+    const text = buildDigest(day, deadlines, news, byId, calendarUrl, morning ? aggregationIn7(day) : null);
     return { text, key: retryKey(day, text), day, ids: [...new Set([...[...deadlines, ...news].map((x) => x.id), ...expired])], morning };
   };
   if (morning) {
     const dl = deadlinesOn(day, events).filter((e) => ms(e.apply.end, true) > now);
     const dlIds = new Set(dl.map((e) => e.id));
     const news = live.filter((n) => !dlIds.has(n.id));
-    if (!dl.length && !news.length) return { skip: '今日が締切のものも、新しいお知らせもない', dayDone: true, expired };
+    if (!dl.length && !news.length && !aggregationIn7(day)) return { skip: '今日が締切のものも、新しいお知らせもない', dayDone: true, expired };
     return make(dl, news);
   }
   // 朝の便のあとに出たもの：翌朝9時より前に動きがあるものだけ、すぐ送る
@@ -87,7 +94,7 @@ const md = (iso) => { const x = new Date(iso.slice(0, 10) + 'T00:00:00Z'); retur
 const name = (e) => `${e.troupe ?? ''} ${e.show ?? e.title}`.trim();
 const MAX_NEWS = 8;
 
-export function buildDigest(day, deadlines, news, byId, calendarUrl) {
+export function buildDigest(day, deadlines, news, byId, calendarUrl, agg = null) {
   const L = [`【すみれ手帖】${md(day)}`, ''];
   if (deadlines.length) {
     L.push('⏰今日が申込締切', '');
@@ -106,6 +113,13 @@ export function buildDigest(day, deadlines, news, byId, calendarUrl) {
       L.push(`　${n.url}`, '');
     }
     if (news.length > MAX_NEWS) L.push(`ほか${news.length - MAX_NEWS}件は公式サイトのお知らせで`, '');
+  }
+  if (agg) {
+    const before = md(new Date(Date.parse(agg + 'T00:00:00Z') - 864e5).toISOString().slice(0, 10));
+    L.push(`💎タカラットの集計日 ${md(agg)}まで、あと7日`, '');
+    L.push(`・チケット：${before}までに観劇する分が目安`, `・キャトルレーヴの店舗：${before}までに買う分が目安（会員証の提示を忘れずに）`, '・オンライン：発送の1か月後以降に加算なので、今からの注文は間に合わない見込み');
+    if (agg.slice(5) === '03-31') L.push('・今年度の最後の集計です');
+    L.push('　あと何pt？ https://dengennavi.github.io/sumire-techo/#calc', '');
   }
   L.push('ほかの予定はカレンダーで', calendarUrl, '', '申込前に必ず公式ページで日時を確かめてください（すみれ手帖は非公式です）');
   return L.join('\n').slice(0, 4900);
