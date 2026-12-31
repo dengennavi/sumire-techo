@@ -1,0 +1,296 @@
+{
+ "checked": "2026-12-31",
+ "note": "公式の各公演のチケットページを1件ずつ開いて手で入れたもの（自動取得はしない）。sale=一般前売の開始（時刻は公式に書いてあるときだけ）。seller: web=宝塚歌劇Webチケットサービス / umegei=梅田芸術劇場・各プレイガイド / null=買い方は未掲載。resale: listed=公式リセール欄あり / none=前売の案内はあるがリセール欄なし / unknown=「詳細が決まり次第掲載」。applyTime=友の会抽選の申込開始と締切の時刻。webSoldOut=公式Webの取扱い予定枚数終了のお知らせの日。",
+ "shows": [
+  {
+   "troupe": "月組",
+   "show": "『天穹のアルテミス』『Belle Époque』",
+   "venue": "宝塚大劇場",
+   "run": {
+    "start": "2026-12-12",
+    "end": "2027-01-24"
+   },
+   "sale": "2026-11-21T10:00+09:00",
+   "seller": "web",
+   "resale": "listed",
+   "checked": "2026-12-31",
+   "source": "https://kageki.hankyu.co.jp/revue/2026/tenkyuunoartemis/ticket_takarazuka.html"
+  },
+  {
+   "troupe": "月組",
+   "show": "『天穹のアルテミス』『Belle Époque』",
+   "venue": "東京宝塚劇場",
+   "run": {
+    "start": "2027-02-13",
+    "end": "2027-03-28"
+   },
+   "sale": "2027-01-17T10:00+09:00",
+   "seller": "web",
+   "resale": "listed",
+   "checked": "2026-12-31",
+   "source": "https://kageki.hankyu.co.jp/revue/2026/tenkyuunoartemis/ticket_tokyo.html"
+  },
+  {
+   "troupe": "花組",
+   "show": "『エリザベート－愛と死の輪舞－』",
+   "venue": "東京宝塚劇場",
+   "run": {
+    "start": "2026-12-19",
+    "end": "2027-02-07"
+   },
+   "sale": "2026-11-15T10:00+09:00",
+   "seller": "web",
+   "resale": "listed",
+   "webSoldOut": "2026-11-15",
+   "webSoldOutSource": "https://kageki.hankyu.co.jp/news/20261114_001.html",
+   "checked": "2026-12-31",
+   "source": "https://kageki.hankyu.co.jp/revue/2026/elisabeth/ticket_tokyo.html"
+  },
+  {
+   "troupe": "雪組",
+   "show": "『Monte-Cristo －le spectacle musical－』",
+   "venue": "東京国際フォーラム ホールC",
+   "run": {
+    "start": "2027-01-07",
+    "end": "2027-01-20"
+   },
+   "sale": "2026-11-22T10:00+09:00",
+   "seller": "web",
+   "resale": "listed",
+   "webSoldOut": "2026-11-22",
+   "webSoldOutSource": "https://kageki.hankyu.co.jp/news/20261121_001.html",
+   "checked": "2026-12-31",
+   "source": "https://kageki.hankyu.co.jp/revue/2026/montecristo/ticket_forum.html"
+  },
+  {
+   "troupe": "雪組",
+   "show": "『Snowing!!』",
+   "venue": "宝塚バウホール",
+   "run": {
+    "start": "2027-01-05",
+    "end": "2027-01-21"
+   },
+   "sale": "2026-12-05T10:00+09:00",
+   "seller": "web",
+   "resale": "listed",
+   "checked": "2026-12-31",
+   "source": "https://kageki.hankyu.co.jp/revue/2027/snowing/ticket_bow.html"
+  },
+  {
+   "troupe": "星組",
+   "show": "『大奥』",
+   "venue": "東京国際フォーラム ホールC",
+   "run": {
+    "start": "2027-02-07",
+    "end": "2027-02-19"
+   },
+   "sale": "2026-12-13T10:00+09:00",
+   "seller": "web",
+   "resale": "listed",
+   "webSoldOut": "2026-12-13",
+   "webSoldOutSource": "https://kageki.hankyu.co.jp/news/20261212_001.html",
+   "checked": "2026-12-31",
+   "source": "https://kageki.hankyu.co.jp/revue/2027/ooku/ticket_forum.html"
+  },
+  {
+   "troupe": "星組",
+   "show": "『大奥』",
+   "venue": "梅田芸術劇場メインホール",
+   "run": {
+    "start": "2027-02-27",
+    "end": "2027-03-07"
+   },
+   "sale": "2027-01-23",
+   "seller": "umegei",
+   "resale": "listed",
+   "applyTime": [
+    "10:00",
+    "23:00"
+   ],
+   "checked": "2026-12-31",
+   "source": "https://kageki.hankyu.co.jp/revue/2027/ooku/ticket_umegei.html"
+  },
+  {
+   "troupe": "星組",
+   "show": "『I am Heathcliff』",
+   "venue": "東京建物 Brillia HALL",
+   "run": {
+    "start": "2027-02-09",
+    "end": "2027-02-18"
+   },
+   "sale": "2027-01-03T10:00+09:00",
+   "seller": "web",
+   "resale": "listed",
+   "checked": "2026-12-31",
+   "source": "https://kageki.hankyu.co.jp/revue/2027/iamheathcliff/ticket_brillia.html"
+  },
+  {
+   "troupe": "星組",
+   "show": "『I am Heathcliff』",
+   "venue": "梅田芸術劇場シアター・ドラマシティ",
+   "run": {
+    "start": "2027-02-25",
+    "end": "2027-03-06"
+   },
+   "sale": "2026-12-26",
+   "seller": "umegei",
+   "resale": "none",
+   "checked": "2026-12-31",
+   "source": "https://kageki.hankyu.co.jp/revue/2027/iamheathcliff/ticket_umegei.html"
+  },
+  {
+   "troupe": "宙組",
+   "show": "『The London Way』『Ivresse Vague』",
+   "venue": "宝塚大劇場",
+   "run": {
+    "start": "2027-01-30",
+    "end": "2027-03-14"
+   },
+   "sale": "2027-01-09T10:00+09:00",
+   "seller": "web",
+   "resale": "listed",
+   "checked": "2026-12-31",
+   "source": "https://kageki.hankyu.co.jp/revue/2027/thelondonway/ticket_takarazuka.html"
+  },
+  {
+   "troupe": "宙組",
+   "show": "『The London Way』『Ivresse Vague』",
+   "venue": "東京宝塚劇場",
+   "run": {
+    "start": "2027-04-03",
+    "end": "2027-05-16"
+   },
+   "sale": "2027-03-07T10:00+09:00",
+   "seller": "web",
+   "resale": "listed",
+   "applyTime": [
+    "10:00",
+    "23:00"
+   ],
+   "checked": "2026-12-31",
+   "source": "https://kageki.hankyu.co.jp/revue/2027/thelondonway/ticket_tokyo.html"
+  },
+  {
+   "troupe": "雪組",
+   "show": "『陽炎のごとく』－長州青春譜－『Buena Vista!!』",
+   "venue": "宝塚大劇場",
+   "run": {
+    "start": "2027-03-20",
+    "end": "2027-05-02"
+   },
+   "sale": "2027-02-27T10:00+09:00",
+   "seller": "web",
+   "resale": "listed",
+   "applyTime": [
+    "10:00",
+    "23:00"
+   ],
+   "checked": "2026-12-31",
+   "source": "https://kageki.hankyu.co.jp/revue/2027/kageronogotoku/ticket_takarazuka.html"
+  },
+  {
+   "troupe": "雪組",
+   "show": "『陽炎のごとく』－長州青春譜－『Buena Vista!!』",
+   "venue": "東京宝塚劇場",
+   "run": {
+    "start": "2027-05-22",
+    "end": "2027-07-04"
+   },
+   "sale": "2027-04-25T10:00+09:00",
+   "seller": "web",
+   "resale": "listed",
+   "checked": "2026-12-31",
+   "source": "https://kageki.hankyu.co.jp/revue/2027/kageronogotoku/ticket_tokyo.html"
+  },
+  {
+   "troupe": "星組",
+   "show": "『あぶない刑事』『PURE LOVE!!』－清らかなる愛の軌跡－",
+   "venue": "宝塚大劇場",
+   "run": {
+    "start": "2027-05-08",
+    "end": "2027-06-20"
+   },
+   "sale": "2027-04-10",
+   "seller": null,
+   "resale": "unknown",
+   "applyTime": [
+    "10:00",
+    "23:00"
+   ],
+   "checked": "2026-12-31",
+   "source": "https://kageki.hankyu.co.jp/revue/2027/abunaideka/ticket_takarazuka.html"
+  },
+  {
+   "troupe": "花組",
+   "show": "『Ave Mare!』－SEAからの輝き－",
+   "venue": "Kanadevia Hall",
+   "run": {
+    "start": "2027-04-11",
+    "end": "2027-04-17"
+   },
+   "sale": "2027-03-14",
+   "seller": null,
+   "resale": "unknown",
+   "applyTime": [
+    "10:00",
+    "23:00"
+   ],
+   "checked": "2026-12-31",
+   "source": "https://kageki.hankyu.co.jp/revue/2027/avemare/ticket_kanadeviahall.html"
+  },
+  {
+   "troupe": "花組",
+   "show": "『Ave Mare!』－SEAからの輝き－",
+   "venue": "梅田芸術劇場メインホール",
+   "run": {
+    "start": "2027-04-24",
+    "end": "2027-04-29"
+   },
+   "sale": "2027-04-03",
+   "seller": null,
+   "resale": "unknown",
+   "applyTime": [
+    "10:00",
+    "23:00"
+   ],
+   "checked": "2026-12-31",
+   "source": "https://kageki.hankyu.co.jp/revue/2027/avemare/ticket_umegei.html"
+  },
+  {
+   "troupe": "花組",
+   "show": "『にぎたつの海に月出づ』",
+   "venue": "日本青年館ホール",
+   "run": {
+    "start": "2027-04-05",
+    "end": "2027-04-14"
+   },
+   "sale": "2027-02-28",
+   "seller": null,
+   "resale": "unknown",
+   "applyTime": [
+    "10:00",
+    "23:00"
+   ],
+   "checked": "2026-12-31",
+   "source": "https://kageki.hankyu.co.jp/revue/2027/nigitatsunoumi/ticket_seinenkan.html"
+  },
+  {
+   "troupe": "花組",
+   "show": "『にぎたつの海に月出づ』",
+   "venue": "梅田芸術劇場シアター・ドラマシティ",
+   "run": {
+    "start": "2027-04-21",
+    "end": "2027-04-29"
+   },
+   "sale": "2027-03-27",
+   "seller": null,
+   "resale": "unknown",
+   "applyTime": [
+    "10:00",
+    "23:00"
+   ],
+   "checked": "2026-12-31",
+   "source": "https://kageki.hankyu.co.jp/revue/2027/nigitatsunoumi/ticket_umegei.html"
+  }
+ ]
+}

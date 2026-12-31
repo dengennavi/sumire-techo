@@ -121,11 +121,18 @@ export function mergePlanned(events, planned) {
   const key = (e) => `${e.troupe}|${String(e.venue ?? '').replace(/\s/g, '').slice(0, 4)}|${e.apply?.start?.slice(0, 10) ?? ''}|${e.sale?.slice(0, 10) ?? ''}`;
   const byKey = new Map(planned.map((p) => [key(p), p]));
   const used = new Set();
+  const name = (x) => String(x.show ?? '').normalize('NFKC').replace(/\s/g, '').match(/『[^』]+』/)?.[0];
+  const sameShow = (e) => {
+    const c = planned.filter((p) => p.troupe === e.troupe && name(p) && name(p) === name(e) && key({ ...p, venue: '' }) === key({ ...e, venue: '' }));
+    return c.length === 1 ? c[0] : undefined;
+  };
   // 友の会の当落（結果照会）は公式ニュースに載らないので、同じ回が PDF にあればその日を補う
   const out = events.map((e) => {
-    const p = byKey.get(key(e));
+    // ニュースに会場がない回（トークイベントなど）は、組・日付・演目名が同じ予定が1つだけなら同じ回とみなす
+    const p = byKey.get(key(e)) ?? (e.venue ? undefined : sameShow(e));
     if (!p) return e;
-    used.add(key(e));
+    used.add(key(p));
+    if (!e.venue) e = { ...e, venue: p.venue, run: e.run ?? p.run };
     return !e.result && p.result ? { ...e, result: p.result, resultFrom: 'friends-pdf' } : e;
   });
   return [...out, ...planned.filter((p) => !used.has(key(p)))];

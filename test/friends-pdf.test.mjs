@@ -71,3 +71,17 @@ test('ニュースから取った正式な日程と同じ回は、PDF の予定�
   assert.equal(star.resultFrom, 'friends-pdf');
   assert.equal(news[0].result, undefined); // 元のデータは変えない
 });
+
+test('会場のないニュース（トークイベント）と PDF の予定を二重に出さない', () => {
+  const news = { troupe: '宙組', venue: null, show: '『トークスペシャルin宝塚』', channel: '友の会 先行', apply: { start: '2027-01-02T10:00+09:00', end: '2027-01-03T23:00+09:00' }, result: null, sale: null, run: null };
+  const plan = { troupe: '宙組', venue: '宝塚ホテル', show: '『トークスペシャル in 宝塚』宙組', channel: '友の会 抽選', apply: { start: '2027-01-02', end: '2027-01-03' }, result: '2027-01-06', sale: null, run: { start: '2027-02-09', end: '2027-02-09' }, planned: true };
+  const m = mergePlanned([news], [plan]);
+  assert.equal(m.length, 1);
+  assert.equal(m[0].apply.end, '2027-01-03T23:00+09:00');
+  assert.equal(m[0].venue, '宝塚ホテル');
+  assert.equal(m[0].result, '2027-01-06');
+  // 別の演目・別の組・同じ日の候補が2つあるときは、まとめない
+  assert.equal(mergePlanned([news], [{ ...plan, show: '『別の催し』' }]).length, 2);
+  assert.equal(mergePlanned([news], [{ ...plan, troupe: '月組' }]).length, 2);
+  assert.equal(mergePlanned([news], [plan, { ...plan, venue: '別会場' }]).length, 3);
+});

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宝塚の抽選に外れたら｜これからの申込・販売｜すみれ手帖</title>
+<meta name="description" content="宝塚歌劇の抽選に外れた人へ。公演を選ぶと、同じ公演のこれからの抽選・先行・一般前売・公式リセールを日付順に出します。">
+<meta name="theme-color" content="#7b4fc9">
+<link rel="canonical" href="https://dengennavi.github.io/sumire-techo/hazure.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.pick{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0;cursor:pointer}
+.pick>span:last-child{min-width:0}
+.pick b,.pick .l,.step b{display:block;overflow-wrap:anywhere}
+h1{overflow-wrap:anywhere}
+h1:focus{outline:none}
+.sub{color:var(--muted);font-size:15px}
+.n{font-size:15px;font-weight:700;color:var(--accent-ink)}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--muted)}
+.dot.花組{background:#d6478a}.dot.月組{background:#f2c500}.dot.雪組{background:#2a9a66}.dot.星組{background:#2f6fd6}.dot.宙組{background:#7b4fc9}
+.step{border-left:4px solid var(--line);background:var(--card);border-radius:0 var(--r) var(--r) 0;padding:14px;margin:12px 0}
+.step.open{border-left-color:var(--accent)}
+.step b{font-size:18px}
+.step p{margin:6px 0 0;font-size:15px}
+.when{font-size:17px;font-weight:700}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--soft);color:var(--accent-ink)}
+.open .tag{background:var(--accent);color:var(--on-accent)}
+.note{background:var(--soft);border-radius:10px;padding:12px;font-size:15px;margin:12px 0}
+.chip{min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.who{padding:14px 16px}
+.who .chip{flex:1 1 120px;font-weight:700}
+.fine{font-size:14px;color:var(--muted)}
+@media (prefers-color-scheme:dark){:root{--accent-ink:#c3a6f5}}
+</style></head>
+<body style="padding-bottom:24px"><main>
+<p><a href="./">← すみれ手帖</a></p>
+<div id="app"><p class="muted">読み込み中…</p></div>
+<noscript><p>このページは、JavaScriptを使える設定で開いてください。</p></noscript>
+<p class="fine">個人が運営する非公式のまとめで、宝塚歌劇団・阪急電鉄とは関係ありません。日程は公式の情報から集めたものです。申し込む前に、必ず<a href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイト</a>で日時と条件をご確認ください。<span id="updated"></span></p>
+</main>
+<script type="module">
+const OFFICIAL = "https://kageki.hankyu.co.jp/"; // 公式サイトへのリンクはトップページだけにする
+const app = document.getElementById("app"), W = "日月火水木金土";
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const day = (s) => { const x = new Date(s.slice(0, 10) + "T00:00:00Z"); return `${x.getUTCMonth() + 1}/${x.getUTCDate()}（${W[x.getUTCDay()]}）`; };
+const dt = (s) => day(s) + (s.length > 10 ? s.slice(11, 16) : "");
+let N, shows = [], troupe = "", member = null, warn = "", listY = 0;
+try { const v = localStorage.getItem("sumire-tomonokai"); if (v === "1" || v === "0") member = v === "1"; } catch {}
+
+const whoBox = () => `<div class="card who"><b>宝塚友の会の会員ですか？</b><div class="row"><button class="chip" data-w="1" aria-pressed="${member === true}">会員です</button><button class="chip" data-w="0" aria-pressed="${member === false}">会員ではない</button></div>${member === null ? `<p class="sub" style="margin:8px 0 0">選ぶと、あなたが申し込めるものだけを出します。</p>` : ""}</div>`;
+const place = (s) => `${esc(s.venue ?? "")}　${s.run.start === s.run.end ? day(s.run.start) : `${day(s.run.start)}〜${day(s.run.end)}`}`;
+const state = (s) => { const r = N.nextChances(s, Date.now(), member), n = r.chances.length; return n ? `これからの申込・販売 ${n}件` : r.others ? (member ? "共通ID＋会員向けの申込だけ" : "友の会会員向けの申込だけ") : "公式でご確認ください"; };
+const btn = (s) => `<button class="pick" data-k="${esc(s.key)}"><span class="dot ${esc(s.troupe)}"></span><span><b>${esc(s.troupe)} ${esc(s.show)}</b><span class="l sub">${place(s)}</span>${member === null ? "" : `<span class="l n">${state(s)}</span>`}</span></button>`;
+
+function list() {
+  const now = Date.now(), all = N.openShows(shows, now), ts = [...new Set(all.map((s) => s.troupe))].filter((t) => /組$/.test(t));
+  if (troupe && !ts.includes(troupe)) troupe = "";
+  const l = all.filter((s) => !troupe || s.troupe === troupe), has = (s) => N.nextChances(s, now, member).chances.length > 0;
+  const yes = l.filter((s) => !N.isEvent(s) && has(s)), first = yes.filter((s) => N.begun(s, now)), later = yes.filter((s) => !N.begun(s, now));
+  const ev = l.filter((s) => N.isEvent(s) && has(s)), no = l.filter((s) => !has(s));
+  const sec = (t, x) => (x.length ? `<h2>${t}</h2>${x.map(btn).join("")}` : "");
+  app.innerHTML = `<h1 tabindex="-1">抽選に外れた方へ</h1><p>公演を選ぶと、これからの申込・販売を日付順に出します。</p>${warn}${whoBox()}${member === null ? "" : `
+    <div class="row" role="group" aria-label="組でしぼる">${["", ...ts].map((t) => `<button class="chip" data-t="${esc(t)}" aria-pressed="${t === troupe}">${esc(t || "すべて")}</button>`).join("")}</div>
+    ${sec("抽選・販売が始まっている公演", first)}
+    ${sec("これから始まる公演", later)}
+    ${sec("イベント・文化祭", ev)}
+    ${no.length ? `<details><summary>申し込める日程を確認できていない公演・イベント（${no.length}）</summary><p class="sub">もう買えないという意味ではありません。公式サイトでご確認ください。</p>${no.map(btn).join("")}</details>` : ""}`}`;
+}
+
+const official = (t) => `<p><a class="btn ghost" href="${OFFICIAL}" rel="nofollow">公式サイトを開く</a></p><p class="sub">${t}</p>`;
+function step(c) {
+  const today = N.jstDay(Date.now()), is = (s) => s.slice(0, 10) === today, noTime = `<p class="sub">時刻は公式でご確認ください。</p>`;
+  let tag, when, text;
+  if (c.kind === "apply") {
+    tag = c.open ? "受付中" : "これから";
+    when = c.open ? `${is(c.end) ? "本日 " : ""}${dt(c.end)} 締切` : `${dt(c.start)} 〜 ${dt(c.end)}`;
+    text = `${c.end.length > 10 ? "" : noTime}<p>${c.channel.startsWith("友の会") ? "宝塚友の会の会員向けです。" : "宝塚歌劇共通ID＋（プラス）の会員向けです。友の会とは同時に入れません。"}</p>${/第\d抽選/.test(c.channel) ? `<p class="sub">「カスタマープログラム対象公演」では、ステージによって申し込める回が違います。</p>` : ""}${official("「マイページログイン」または「チケット購入」から進めます。")}`;
+  } else if (c.kind === "sale") {
+    tag = c.open ? (is(c.start) && c.start.length === 10 ? "本日発売" : "発売中") : is(c.start) ? "本日発売" : "これから";
+    when = c.open && !is(c.start) ? `${day(c.start)}に発売済み` : `${dt(c.start)} 発売`;
+    text = `${c.open && !is(c.start) ? "<p>残席があるかは、公式でご確認ください。</p>" : c.start.length > 10 ? "" : noTime}${c.conflict ? "<p>日程が変わった可能性があります。発売日を公式でご確認ください。</p>" : ""}<p>${c.seller === "web" ? "先着順です。友の会の会員でなくても買えます。公式のWebチケットサービスで買うには、宝塚歌劇共通ID（無料）の登録とクレジットカードが必要です。" : c.seller === "umegei" ? "友の会の会員でなくても買えます。梅田芸術劇場と各プレイガイドでの販売です。" : "買い方は公式でご確認ください。"}</p>${official(c.seller === "umegei" ? "「チケット購入」から公演を選ぶと、梅田芸術劇場の案内へ進めます。" : "「チケット購入」から進めます。")}`;
+  } else {
+    tag = c.open ? "期間中" : "これから";
+    when = c.open ? `${day(c.end)}23:59まで` : `${day(c.start)}から`;
+    text = `<p>行けなくなった人が出したチケットを、定価で買えるしくみです。出品があるときだけ買えます。</p><p>${member ? "友の会の先行販売で買われたチケットも、友の会会員なら買えます。" : "友の会の会員でなくても買えます。ただし、友の会の先行販売で買われたチケットは、会員だけが買えます。"}</p><p class="sub">買えるのは、各公演日の前日23:59までです。宝塚歌劇共通ID（無料）の登録とクレジットカードが必要です。</p>${official("「チケット購入」にある、宝塚歌劇Webチケットサービスの「リセール」から探せます。")}<p><a href="watch.html">仲間と交代でリセールを見張る</a></p>`;
+  }
+  return `<div class="step${c.open ? " open" : ""}"><span class="tag">${tag}</span><b>${esc(c.channel)}</b><div class="when">${when}</div>${text}</div>`;
+}
+
+function detail(s) {
+  const now = Date.now(), r = N.nextChances(s, now, member), oth = N.otherVenues(shows, s.key, now), n = r.chances.length, ev = N.isEvent(s);
+  const notes = [];
+  if (r.soldOut) notes.push(`一般前売は、公式のWebチケットサービスで「取扱い予定枚数を終了」とお知らせが出ています（${day(r.soldOut)}）。`);
+  if (!ev && !r.saleKnown) notes.push("一般前売の日程は、まだ確認できていません。公式サイトでご確認ください。");
+  if (!ev && r.resale === "none") notes.push(`公式の公演ページに、公式リセールの記載がありませんでした（${day(s.extra.checked)}確認）。`);
+  if (!ev && r.resale === "unknown") notes.push("公式リセールがあるかは、まだ確認できていません。公式サイトでご確認ください。");
+  if (r.others) notes.push(member ? "このほかに、共通ID＋の会員だけが申し込める先行販売があります。" : `このほかに、友の会の会員だけが申し込める抽選が${r.others}回あります。`);
+  if (!ev && !member && /^(宝塚大劇場|東京宝塚劇場)$/.test(s.venue) && !N.begun(s, now) && !r.chances.some((c) => c.kind === "apply")) notes.push("共通ID＋の会員向けの先行販売が行われることもあります。");
+  app.innerHTML = `<p><button class="btn ghost sm" id="back">← 公演を選び直す</button></p>
+    <h1 tabindex="-1">${esc(s.troupe)} ${esc(s.show)}</h1><p class="sub">${place(s)}</p>${warn}${whoBox()}
+    ${member === null ? "" : `<h2>${n ? `これからの申込・販売 ${n}件` : "申し込める日程を確認できていません"}</h2>
+    ${r.chances.map(step).join("")}${notes.map((t) => `<div class="note">${t}</div>`).join("")}
+    ${n ? "" : official("最新の案内をご確認ください。")}
+    ${oth.length ? `<h2>同じ演目を、別の劇場で</h2>${oth.map(btn).join("")}` : ""}
+    <div class="card"><b>抽選・前売のお知らせを、LINEで受け取る</b><p style="margin:6px 0 12px;font-size:15px">宝塚公式にチケットのお知らせが出たら、LINEに送ります。申込締切の日は、朝8〜9時ごろにもお知らせします。</p><a class="btn" href="https://line.me/R/ti/p/@454lqgkx">LINEで友だち追加（無料）</a><p class="fine" style="margin:8px 0 0">全公演のお知らせが届きます（公演は選べません）。締切のお知らせは、公式のお知らせで日程がわかったものだけです。発売日当日の朝と、リセールのお知らせはありません。いつでも停止できます。</p></div>`}`;
+}
+
+const keyNow = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ""; } };
+function render() { const s = N.openShows(shows, Date.now()).find((x) => x.key === keyNow()); s ? detail(s) : list(); return !!s; }
+function go(key) {
+  if (!keyNow()) listY = scrollY;
+  history.pushState({ inner: true }, "", key ? "#" + encodeURIComponent(key) : location.pathname + location.search);
+  render(); scrollTo(0, 0); app.querySelector("h1").focus({ preventScroll: true });
+}
+// スマホの「戻る」で一覧の元の場所に戻る
+addEventListener("popstate", () => { if (N) scrollTo(0, render() ? 0 : listY); });
+app.addEventListener("click", (e) => {
+  if (e.target.closest("#reload")) return location.reload();
+  if (e.target.closest("#back")) return history.state?.inner ? history.back() : go("");
+  const w = e.target.closest("[data-w]"), t = e.target.closest("[data-t]"), b = e.target.closest("[data-k]");
+  if (w) { member = w.dataset.w === "1"; try { localStorage.setItem("sumire-tomonokai", w.dataset.w); } catch {} render(); app.querySelector(`[data-w="${w.dataset.w}"]`)?.focus({ preventScroll: true }); }
+  else if (t) { troupe = t.dataset.t; list(); app.querySelector(`[data-t="${troupe}"]`)?.focus({ preventScroll: true }); }
+  else if (b) go(b.dataset.k);
+});
+
+const load = async (f) => { const r = await fetch("data/" + f, { cache: "no-cache" }); if (!r.ok) throw new Error(f + " " + r.status); return r.json(); };
+try {
+  let sch;
+  [N, sch] = await Promise.all([import("./scripts/next-chance.mjs"), load("schedule.json")]);
+  let events = sch.events, plan = null, extra = null;
+  // 予定（友の会PDF）と、手で確認した前売日。どちらかが読めないときは、抜けていることを知らせる
+  try { const [p, m] = await Promise.all([load("friends-plan.json"), import("./scripts/friends-pdf-parse.mjs")]); events = m.mergePlanned(events, p.events ?? []); plan = p; } catch {}
+  try { extra = await load("ticket-extra.json"); } catch {}
+  shows = N.buildShows(events, extra?.shows ?? []);
+  const upd = [sch.updated, plan?.updated].filter(Boolean).map((x) => Date.parse(x)), last = upd.length ? Math.max(...upd) : 0;
+  const old = last ? Math.floor((Date.now() - last) / 864e5) : 0;
+  const box = (t) => `<div class="note">${t}</div>`;
+  if (!plan || !extra) warn += box(`一部の日程を読み込めませんでした。下の一覧には抜けがあります。<br><button class="btn ghost sm" id="reload" style="margin-top:8px">もう一度読み込む</button>`);
+  if (old >= 14) warn += box(`日程データが${old}日間変わっていません。新しい日程が抜けているおそれがあるので、公式サイトもご確認ください。`);
+  document.getElementById("updated").textContent = `（${last ? `日程データが最後に変わった日：${day(N.jstDay(last))}` : ""}${last && extra ? "、" : ""}${extra ? `前売日とリセールを公式で確認した日：${day(extra.checked)}` : ""}）`;
+  render();
+} catch (e) { console.error(e); app.innerHTML = `<h1>読み込めませんでした</h1><p>電波のよいところで、もう一度お試しください。</p><button class="btn" id="reload">もう一度読み込む</button>`; }
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5af334d95d7d4a189152cf5d3066f963"}'></script><!-- End Cloudflare Web Analytics --></body></html>
