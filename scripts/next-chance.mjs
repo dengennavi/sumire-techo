@@ -61,6 +61,33 @@ export function saleOf(s) {
   return { at: l.find((x) => x.length > 10 && x.startsWith(first)) ?? first, conflict: l.some((x) => !x.startsWith(first)) };
 }
 
+// 手で確認した一般前売日（ticket-extra.json）を日程に足す。カレンダー・.ics・LINEの朝の便で使う
+// 同じ公演の発売日がもうあれば、行は増やさず、その行に時刻などを補う（id はそのまま＝登録済みのカレンダーで二重にならない）
+// 発売日が食い違うときは saleOf と同じく早い方にし、conflict を付ける
+export function addSales(events, extra = []) {
+  let out = [...events];
+  for (const x of extra) {
+    if (!x.sale || !x.troupe || !x.venue) continue;
+    const day = x.sale.slice(0, 10);
+    const same = (e) => e.sale && e.troupe === x.troupe && (e.venue
+      ? place(e.venue) === place(x.venue) && (e.sale.slice(0, 10) === day || (!!e.run?.start && e.run.start === x.run?.start))
+      : title(e.show) === title(x.show) && e.sale.slice(0, 10) === day);
+    const more = { seller: x.seller ?? null, page: x.source, ...(x.webSoldOut ? { webSoldOut: x.webSoldOut } : {}) };
+    const l = out.filter(same);
+    if (!l.length) {
+      out.push({ id: `ticket-page:${place(x.venue)}:${x.troupe}:一般前売:${x.run?.start ?? day}`, url: x.source, troupe: x.troupe, show: x.show, venue: x.venue, run: x.run ?? null, channel: "一般前売", apply: null, result: null, sale: x.sale, fromPage: true, ...more });
+      continue;
+    }
+    // ニュースとPDFの両方にあればニュースの行だけ残す
+    const keep = l.find((e) => !e.planned) ?? l[0], cur = keep.sale.slice(0, 10);
+    let e = { ...keep, ...more };
+    if (cur !== day) e = { ...e, sale: day < cur ? x.sale : keep.sale, conflict: true };
+    else if (keep.sale.length === 10 && x.sale.length > 10) e = { ...e, sale: x.sale, ...(keep.planned ? { planned: false, fromPage: true, url: x.source } : {}) };
+    out = out.filter((o) => o === keep || !l.includes(o)).map((o) => (o === keep ? e : o));
+  }
+  return out;
+}
+
 // member = 友の会の会員か。chances = その人が申し込める・買えるもの（件数に数える）
 export function nextChances(s, now, member) {
   const today = jstDay(now), chances = [];

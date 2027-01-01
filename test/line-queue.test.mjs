@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { decide, settle, enqueue, retryKey } from '../scripts/line-queue.mjs';
+import { decide, settle, enqueue, retryKey, buildDigest } from '../scripts/line-queue.mjs';
 import { resultOf } from '../scripts/line-api.mjs';
 
 const at = (s) => Date.parse(s + ':00+09:00');
@@ -98,4 +98,35 @@ test('集計日の7日前だけ、朝の1通に案内を入れる（ほかに何
   assert.equal(go('2027-03-24T10:00', { lastDate: '2027-03-24', sent: true }).text, undefined);
   assert.equal(go('2027-03-23T08:10').text, undefined);
   assert.doesNotMatch(go('2027-06-23T08:10').text, /今年度の最後/);
+});
+
+const sale = (o) => ev('s', { channel: '一般前売', venue: '宝塚大劇場', sale: '2027-01-09T10:00+09:00', seller: 'web', page: 'https://page', ...o });
+test('発売日の朝：ほかに何も無くても1通だけ送る。発売の無い日は今までと同じ', () => {
+  const m = run('2027-01-09T08:10', { sales: [sale()] });
+  assert.match(m.text, /🎟今日が発売日（一般前売）\n\n■月組 『s』\n　宝塚大劇場 10:00発売\n　https:\/\/page\n/);
+  assert.equal(m.morning, true);
+  assert.equal(run('2027-01-09T08:30', { sales: [sale()], sent: { lastDate: '2027-01-09' } }).text, undefined);
+  assert.equal(run('2027-01-08T08:10', { sales: [sale()] }).dayDone, true);
+  const o = { queue: q('a'), events: [ev('a', { apply: apply('2027-01-08', '2027-01-10') })] };
+  assert.deepEqual(run('2027-01-08T08:10', { ...o, sales: [sale()] }), run('2027-01-08T08:10', o));
+});
+test('発売日の朝：買い方や時刻が未確認なら言い切らない。予定枚数終了も書く', () => {
+  const t = (o) => run('2027-01-09T08:10', { sales: [sale(o)] }).text;
+  for (const seller of ['umegei', null, undefined]) assert.match(t({ seller, sale: '2027-01-09' }), /時刻は公式で確認\n　買い方は公式で確認/);
+  assert.match(t({ webSoldOut: '2027-01-08' }), /予定枚数終了/);
+  assert.ok(!t({ troupe: null, venue: null }).includes('null'));
+});
+test('発売日の朝：前の日に出た発売のお知らせと二重に書かず、待ち行列から片づける', () => {
+  const n = sale({ id: '/news/a' }), m = run('2027-01-09T08:10', { queue: q('/news/a', 'b'), events: [n], sales: [n] });
+  assert.equal(m.text.split('『s』').length, 2);
+  assert.deepEqual(m.ids.sort(), ['/news/a', 'b']);
+});
+
+test('支払いの案内：友の会は口座引落し、支払期限は共通ID＋だけ', () => {
+  const e = (channel) => ({ troupe: '花組', show: '『A』', channel, apply: { end: '2027-01-05T23:00+09:00' }, url: 'u' });
+  const t = (...c) => buildDigest('2027-01-05', c.map(e), [], new Map(), 'cal');
+  assert.match(t('友の会 先行'), /友の会のマイページ.*口座引落し/); assert.doesNotMatch(t('友の会 先行'), /期限|ほかの先行/);
+  assert.match(t('共通ID＋ 先行'), /支払期限は共通ID＋/); assert.doesNotMatch(t('共通ID＋ 先行'), /友の会|ほかの先行/);
+  assert.match(t('友の会 先行', '共通ID＋ 先行'), /口座引落し[\s\S]*支払期限は共通ID＋/);
+  assert.match(t('カード会員先行'), /申込先で必ず/);
 });

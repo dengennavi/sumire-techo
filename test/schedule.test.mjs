@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseSchedule, channelOf, toIso, deadlinesOn, upsert, jstDate, resaleWindow } from '../scripts/schedule-parse.mjs';
+import { parseSchedule, channelOf, toIso, deadlinesOn, upsert, jstDate, resaleWindow, troupesOf, troupeName } from '../scripts/schedule-parse.mjs';
 
 // 公式ページの作りを最小限まねた見本（本文の書き方は実際のページに合わせている）
 const page = (body) => `<html><body><nav>ニュース</nav><p>Tweet</p><div class="txt">${body}</div><footer><p>サイトマップ</p></footer></body></html>`;
@@ -99,4 +99,23 @@ test('公演期間：年が無い終わりの月が始まりより前なら翌�
 test('公式リセール：一般前売開始日の3日後から、公演最終日の前日まで。発売日が無ければ出さない', () => {
   assert.deepEqual(resaleWindow(parseSchedule(general, generalHtml)), { start: '2026-11-24', end: '2027-01-23' });
   assert.equal(resaleWindow(parseSchedule(tomo, tomoHtml)), null);
+});
+
+test('文化祭：組の無い題名でも null にせず、友の会PDFの予定と二重にならない', async () => {
+  const { mergePlanned } = await import('../scripts/friends-pdf-parse.mjs');
+  const plan = { id: 'pdf', troupe: '宝塚音楽学校', venue: '宝塚バウホール', show: '『宝塚音楽学校 第113期生 文化祭』', channel: '友の会 抽選', apply: { start: '2027-01-09', end: '2027-01-10' }, result: '2027-01-13', sale: null, planned: true };
+  const body = page('<p>宝塚バウホール</p><p>申込期間：2027年1月9日（土）10:00～1月10日（日）23:00</p>');
+  for (const t of ['宝塚バウホール公演『宝塚音楽学校 第113期生 文化祭』', '『宝塚音楽学校 第113期生 文化祭』', '宝塚音楽学校 第113期生 文化祭']) {
+    const ev = parseSchedule({ ...tomo, date: '2027.01.06', title: '＜宝塚友の会 チケット先行販売「抽選方式」＞' + t }, body);
+    assert.equal(ev.troupe, '宝塚音楽学校', t);
+    assert.deepEqual(mergePlanned([ev], [plan]).map((e) => [e.id, e.result]), [[ev.id, '2027-01-13']], t);
+  }
+});
+
+test('組の名前：2組の題名は両方、演目名の中は見ない、無ければ空', () => {
+  assert.deepEqual(troupesOf({ troupe: '花組', title: '花組・月組『A』' }), ['花組', '月組']);
+  assert.deepEqual(troupesOf({ troupe: '花組', title: '花組『月組の歌』' }), ['花組']);
+  assert.deepEqual(troupesOf({ troupe: '花組・月組' }), ['花組', '月組']);
+  assert.equal(troupeName({ troupe: null, title: '『A』' }), '');
+  assert.equal(troupeName({ troupe: '宝塚音楽学校' }), '宝塚音楽学校');
 });

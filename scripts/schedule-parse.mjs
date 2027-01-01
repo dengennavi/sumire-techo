@@ -47,6 +47,16 @@ export function channelOf(title) {
   return null;
 }
 
+const SCHOOL = /宝塚音楽学校|文化祭/;
+
+// その予定に関わる組。題名に2つ以上の組があれば全部（演目名『』の中は見ない）
+export function troupesOf(e) {
+  const l = [...new Set(`${e.troupe ?? ''} ${String(e.title ?? '').replace(/『[^』]*』/g, '')}`.match(/[花月雪星宙]組/g) ?? [])];
+  return l.length > 1 ? l : e.troupe ? [e.troupe] : l;
+}
+// 画面や文に出す組の名前。無いときは空（null と書かない）
+export const troupeName = (e) => troupesOf(e).join('・');
+
 // item = news-parse.mjs の parseNews が返す1件、html = そのお知らせページ
 export function parseSchedule(item, html) {
   const channel = channelOf(item.title);
@@ -59,7 +69,7 @@ export function parseSchedule(item, html) {
     url: item.url,
     newsDate: item.date.replace(/\./g, '-'),
     title: t,
-    troupe: (t.match(/[花月雪星宙]組|専科/) || [])[0] ?? null,
+    troupe: (t.match(/[花月雪星宙]組|専科/) || [])[0] ?? (SCHOOL.test(t) ? '宝塚音楽学校' : null),
     venue: (t.match(/＞\s*(?:[花月雪星宙]組|専科)?\s*(.+?)公演/) || [])[1]?.trim() ?? null,
     show: (t.match(/『[\s\S]*』/) || [])[0] ?? null,
     channel,
@@ -69,6 +79,8 @@ export function parseSchedule(item, html) {
     run: null,    // { start, end } 公演期間（日付だけ）。公式リセールは公演日の前日まで
     missing: [],
   };
+  // 文化祭などは題名に「公演」が無く会場が取れない。会場があると、友の会PDFの同じ予定と1つにまとまる
+  if (ev.troupe === '宝塚音楽学校' && !ev.venue && (t + L.join('')).includes('宝塚バウホール')) ev.venue = '宝塚バウホール';
   // 見出しの行の後ろ、無ければ次の行から日付を読む
   const after = (re) => {
     const i = L.findIndex((l) => re.test(l));

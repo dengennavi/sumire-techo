@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-31",
- "note": "公式の各公演のチケットページを1件ずつ開いて手で入れたもの（自動取得はしない）。sale=一般前売の開始（時刻は公式に書いてあるときだけ）。seller: web=宝塚歌劇Webチケットサービス / umegei=梅田芸術劇場・各プレイガイド / null=買い方は未掲載。resale: listed=公式リセール欄あり / none=前売の案内はあるがリセール欄なし / unknown=「詳細が決まり次第掲載」。applyTime=友の会抽選の申込開始と締切の時刻。webSoldOut=公式Webの取扱い予定枚数終了のお知らせの日。",
+ "checked": "2027-01-01",
+ "note": "公式の各公演のチケットページ（まだ無い公演は、公演のトップページ）を1件ずつ開いて手で入れたもの（自動取得はしない）。sale=一般前売の開始（時刻は公式に書いてあるときだけ）。seller: web=宝塚歌劇Webチケットサービス / umegei=梅田芸術劇場・各プレイガイド / null=買い方は未掲載。resale: listed=公式リセール欄あり / none=前売の案内はあるがリセール欄なし / unknown=「詳細が決まり次第掲載」。applyTime=友の会抽選の申込開始と締切の時刻。webSoldOut=公式Webの取扱い予定枚数終了のお知らせの日。全国ツアーは会場ごとに前売日がちがうので入れていない。",
  "shows": [
   {
    "troupe": "月組",
@@ -13,7 +13,7 @@
    "sale": "2026-11-21T10:00+09:00",
    "seller": "web",
    "resale": "listed",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source": "https://kageki.hankyu.co.jp/revue/2026/tenkyuunoartemis/ticket_takarazuka.html"
   },
   {
@@ -27,7 +27,7 @@
    "sale": "2027-01-17T10:00+09:00",
    "seller": "web",
    "resale": "listed",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source": "https://kageki.hankyu.co.jp/revue/2026/tenkyuunoartemis/ticket_tokyo.html"
   },
   {
@@ -43,7 +43,7 @@
    "resale": "listed",
    "webSoldOut": "2026-11-15",
    "webSoldOutSource": "https://kageki.hankyu.co.jp/news/20261114_001.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source": "https://kageki.hankyu.co.jp/revue/2026/elisabeth/ticket_tokyo.html"
   },
   {
@@ -59,7 +59,7 @@
    "resale": "listed",
    "webSoldOut": "2026-11-22",
    "webSoldOutSource": "https://kageki.hankyu.co.jp/news/20261121_001.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source": "https://kageki.hankyu.co.jp/revue/2026/montecristo/ticket_forum.html"
   },
   {
@@ -73,7 +73,7 @@
    "sale": "2026-12-05T10:00+09:00",
    "seller": "web",
    "resale": "listed",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source": "https://kageki.hankyu.co.jp/revue/2027/snowing/ticket_bow.html"
   },
   {
@@ -89,7 +89,7 @@
    "resale": "listed",
    "webSoldOut": "2026-12-13",
    "webSoldOutSource": "https://kageki.hankyu.co.jp/news/20261212_001.html",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source": "https://kageki.hankyu.co.jp/revue/2027/ooku/ticket_forum.html"
   },
   {
@@ -107,7 +107,7 @@
     "10:00",
     "23:00"
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source": "https://kageki.hankyu.co.jp/revue/2027/ooku/ticket_umegei.html"
   },
   {
@@ -121,7 +121,7 @@
    "sale": "2027-01-03T10:00+09:00",
    "seller": "web",
    "resale": "listed",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source": "https://kageki.hankyu.co.jp/revue/2027/iamheathcliff/ticket_brillia.html"
   },
   {
@@ -135,7 +135,7 @@
    "sale": "2026-12-26",
    "seller": "umegei",
    "resale": "none",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source": "https://kageki.hankyu.co.jp/revue/2027/iamheathcliff/ticket_umegei.html"
   },
   {
@@ -149,7 +149,7 @@
    "sale": "2027-01-09T10:00+09:00",
    "seller": "web",
    "resale": "listed",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source": "https://kageki.hankyu.co.jp/revue/2027/thelondonway/ticket_takarazuka.html"
   },
   {
@@ -167,7 +167,7 @@
     "10:00",
     "23:00"
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source": "https://kageki.hankyu.co.jp/revue/2027/thelondonway/ticket_tokyo.html"
   },
   {
@@ -185,7 +185,7 @@
     "10:00",
     "23:00"
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source": "https://kageki.hankyu.co.jp/revue/2027/kageronogotoku/ticket_takarazuka.html"
   },
   {
@@ -199,7 +199,7 @@
    "sale": "2027-04-25T10:00+09:00",
    "seller": "web",
    "resale": "listed",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source": "https://kageki.hankyu.co.jp/revue/2027/kageronogotoku/ticket_tokyo.html"
   },
   {
@@ -217,7 +217,7 @@
     "10:00",
     "23:00"
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source": "https://kageki.hankyu.co.jp/revue/2027/abunaideka/ticket_takarazuka.html"
   },
   {
@@ -235,7 +235,7 @@
     "10:00",
     "23:00"
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source": "https://kageki.hankyu.co.jp/revue/2027/avemare/ticket_kanadeviahall.html"
   },
   {
@@ -253,7 +253,7 @@
     "10:00",
     "23:00"
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source": "https://kageki.hankyu.co.jp/revue/2027/avemare/ticket_umegei.html"
   },
   {
@@ -271,7 +271,7 @@
     "10:00",
     "23:00"
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source": "https://kageki.hankyu.co.jp/revue/2027/nigitatsunoumi/ticket_seinenkan.html"
   },
   {
@@ -289,8 +289,92 @@
     "10:00",
     "23:00"
    ],
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "source": "https://kageki.hankyu.co.jp/revue/2027/nigitatsunoumi/ticket_umegei.html"
+  },
+  {
+   "troupe": "月組",
+   "show": "『カナリア』",
+   "venue": "宝塚バウホール",
+   "run": {
+    "start": "2027-05-26",
+    "end": "2027-06-16"
+   },
+   "sale": "2027-05-01",
+   "seller": null,
+   "resale": "unknown",
+   "checked": "2027-01-01",
+   "source": "https://kageki.hankyu.co.jp/revue/2027/canaria/index.html"
+  },
+  {
+   "troupe": "花組",
+   "show": "『わたしの幸せな結婚』『MANHATTAN FOLLIES』－Seize The Day－",
+   "venue": "宝塚大劇場",
+   "run": {
+    "start": "2027-06-26",
+    "end": "2027-08-08"
+   },
+   "sale": "2027-06-05",
+   "seller": null,
+   "resale": "unknown",
+   "checked": "2027-01-01",
+   "source": "https://kageki.hankyu.co.jp/revue/2027/watashinoshiawasenakekkon/index.html"
+  },
+  {
+   "troupe": "星組",
+   "show": "『あぶない刑事』『PURE LOVE!!』－清らかなる愛の軌跡－",
+   "venue": "東京宝塚劇場",
+   "run": {
+    "start": "2027-07-10",
+    "end": "2027-08-22"
+   },
+   "sale": "2027-06-13",
+   "seller": null,
+   "resale": "unknown",
+   "checked": "2027-01-01",
+   "source": "https://kageki.hankyu.co.jp/revue/2027/abunaideka/index.html"
+  },
+  {
+   "troupe": "月組",
+   "show": "『泣くな道真－大宰府の詩－』『Ma Célébration!』－モン・パリ誕生100周年 新たな歴史へ－",
+   "venue": "宝塚大劇場",
+   "run": {
+    "start": "2027-08-14",
+    "end": "2027-09-26"
+   },
+   "sale": "2027-07-17",
+   "seller": null,
+   "resale": "unknown",
+   "checked": "2027-01-01",
+   "source": "https://kageki.hankyu.co.jp/revue/2027/nakunamichizane/index.html"
+  },
+  {
+   "troupe": "花組",
+   "show": "『わたしの幸せな結婚』『MANHATTAN FOLLIES』－Seize The Day－",
+   "venue": "東京宝塚劇場",
+   "run": {
+    "start": "2027-08-28",
+    "end": "2027-10-10"
+   },
+   "sale": "2027-08-01",
+   "seller": null,
+   "resale": "unknown",
+   "checked": "2027-01-01",
+   "source": "https://kageki.hankyu.co.jp/revue/2027/watashinoshiawasenakekkon/index.html"
+  },
+  {
+   "troupe": "月組",
+   "show": "『泣くな道真－大宰府の詩－』『Ma Célébration!』－モン・パリ誕生100周年 新たな歴史へ－",
+   "venue": "東京宝塚劇場",
+   "run": {
+    "start": "2027-10-16",
+    "end": "2027-11-28"
+   },
+   "sale": "2027-09-19",
+   "seller": null,
+   "resale": "unknown",
+   "checked": "2027-01-01",
+   "source": "https://kageki.hankyu.co.jp/revue/2027/nakunamichizane/index.html"
   }
  ]
 }

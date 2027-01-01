@@ -1,14 +1,19 @@
 // カレンダーアプリに登録できる iCalendar ファイル（data/calendar.ics）を作る。
-// 中身は calendar.html と同じ：公式ニュースの日程（data/schedule.json）＋ 友の会の公式スケジュールPDFの「予定」（data/friends-plan.json）。
+// 中身は calendar.html と同じ：公式ニュースの日程（data/schedule.json）＋ 友の会の公式スケジュールPDFの「予定」（data/friends-plan.json）
+// ＋ 公式のチケットページで手で確かめた一般前売日（data/ticket-extra.json）。
 // 20分ごとの見回り（news-watch.yml）の中で毎回呼ぶ。中身が変わらないときは書かない。
 // 通知（VALARM）：申込締切は当日の朝8時、一般前売は発売の10分前（時刻が無い回は当日の朝8時）、当落は発表の時刻。
 //   ※購読したカレンダーで通知が鳴るかは、アプリの設定による（iPhone の「通知を削除」など）
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { mergePlanned } from './friends-pdf-parse.mjs';
+import { addSales } from './next-chance.mjs';
+import { troupeName, troupesOf } from './schedule-parse.mjs';
 
 const OUT = new URL('../data/calendar.ics', import.meta.url);
 const CAL_PAGE = 'https://dengennavi.github.io/sumire-techo/calendar.html';
+// 組ごとのファイル（data/calendar-hana.ics など）。2組以上の予定は、それぞれの組に入る。5組以外（音楽学校など）は全組のファイルだけに入る
+export const TROUPES = { hana: '花組', tsuki: '月組', yuki: '雪組', hoshi: '星組', sora: '宙組' };
 const KEEP_DAYS = 30; // これより前に終わった予定は入れない
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -59,19 +64,21 @@ function vevent({ uid, at, summary, desc, url, alarm, stamp }) {
   return L;
 }
 
-export function buildIcs(events, nowMs) {
+export function buildIcs(events, nowMs, name = '宝塚 抽選・先行販売（すみれ手帖）') {
   const from = new Date(nowMs - KEEP_DAYS * 864e5).toISOString().slice(0, 10);
   const stamp = '20261204T000000Z'; // 中身が同じなら同じファイルになるよう固定（DTSTAMP は必須）
   const lines = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//sumire-techo//takarazuka-calendar//JA', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-    'X-WR-CALNAME:宝塚 抽選・先行販売（すみれ手帖）', 'X-WR-TIMEZONE:Asia/Tokyo',
+    `X-WR-CALNAME:${esc(name)}`, 'X-WR-TIMEZONE:Asia/Tokyo',
     `X-WR-CALDESC:${esc('宝塚友の会・共通ID＋・一般前売の申込開始・締切・当落。非公式のまとめです。申込の前に必ず公式ページでご確認ください。 ' + CAL_PAGE)}`,
     'REFRESH-INTERVAL;VALUE=DURATION:PT6H', 'X-PUBLISHED-TTL:PT6H',
   ];
   const sorted = [...events].sort((a, b) => (a.id < b.id ? -1 : 1));
   for (const e of sorted) {
-    const name = `${e.troupe}${e.show ?? e.title ?? ''}`;
-    const note = e.planned ? '\n※友の会の公式スケジュール（PDF）からの予定です。時刻は公式のお知らせが出たら載ります。' : '';
+    const name = `${troupeName(e)}${e.show ?? e.title ?? ''}`;
+    const note = (e.conflict ? '\n※公式の案内で発売日が分かれています。早い方の日を載せています。公式でご確認ください。' : '')
+      + (e.planned ? `\n※友の会の公式スケジュール（PDF）からの予定です。ここでは日付だけを載せています。時刻は${e.sale ? '公演のチケットページ' : '公式スケジュールの公演ごとのページ'}か、公式ニュースでご確認ください。`
+        : e.fromPage && e.sale.length === 10 ? '\n※時刻は公式のチケットページでご確認ください。' : '');
     const desc = `${e.channel}${e.venue ? '・' + e.venue : ''}\n${e.run ? `公演 ${e.run.start}〜${e.run.end}\n` : ''}公式: ${e.url}${note}\n\nすみれ手帖（非公式）${CAL_PAGE}`;
     const time = (at, suffix) => (at.length > 10 ? ` ${at.slice(11, 16)}${suffix}` : '');
     const plan = e.planned ? '（予定）' : '';
@@ -86,6 +93,8 @@ export function buildIcs(events, nowMs) {
       lines.push(...vevent({ uid, at: it.at, summary: it.summary, desc, url: e.url, alarm: it.alarm ?? null, stamp }));
     }
   }
+  // 予定が0件でも、部品が1つは要る（RFC 5545 3.6）。日本時間の決まりだけを入れる
+  if (!lines.includes('BEGIN:VEVENT')) lines.push('BEGIN:VTIMEZONE', 'TZID:Asia/Tokyo', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:+0900', 'TZOFFSETTO:+0900', 'TZNAME:JST', 'END:STANDARD', 'END:VTIMEZONE');
   lines.push('END:VCALENDAR');
   return lines.map(fold).join('\r\n') + '\r\n';
 }
@@ -94,8 +103,16 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const sch = JSON.parse(await readFile(new URL('../data/schedule.json', import.meta.url), 'utf8'));
   let planned = [];
   try { planned = JSON.parse(await readFile(new URL('../data/friends-plan.json', import.meta.url), 'utf8')).events ?? []; } catch {}
-  const ics = buildIcs(mergePlanned(sch.events, planned), Date.now());
-  let prev = '';
-  try { prev = await readFile(OUT, 'utf8'); } catch {}
-  if (prev !== ics) { await writeFile(OUT, ics); console.log(`カレンダー登録用ファイルを更新（予定 ${ics.split('BEGIN:VEVENT').length - 1} 件）`); }
+  let extra = [];
+  try { extra = JSON.parse(await readFile(new URL('../data/ticket-extra.json', import.meta.url), 'utf8')).shows ?? []; } catch (e) { console.log(`::warning::ticket-extra.json が読めないので、手で確かめた発売日なしで作る（${e.message}）`); }
+  const all = addSales(mergePlanned(sch.events, planned), extra), now = Date.now();
+  const save = async (url, ics) => {
+    let prev = '';
+    try { prev = await readFile(url, 'utf8'); } catch {}
+    if (prev !== ics) { await writeFile(url, ics); console.log(`カレンダー登録用ファイルを更新：${url.pathname.split('/').pop()}（予定 ${ics.split('BEGIN:VEVENT').length - 1} 件）`); }
+  };
+  await save(OUT, buildIcs(all, now));
+  for (const [key, troupe] of Object.entries(TROUPES)) {
+    await save(new URL(`../data/calendar-${key}.ics`, import.meta.url), buildIcs(all.filter((e) => troupesOf(e).includes(troupe)), now, `宝塚 ${troupe}の抽選・先行（すみれ手帖）`));
+  }
 }

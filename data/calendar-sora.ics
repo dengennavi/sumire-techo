@@ -1,0 +1,379 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//sumire-techo//takarazuka-calendar//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:宝塚 宙組の抽選・先行（すみれ手帖）
+X-WR-TIMEZONE:Asia/Tokyo
+X-WR-CALDESC:宝塚友の会・共通ID＋・一般前売の申込開始・
+ 締切・当落。非公式のまとめです。申込の前に必ず公
+ 式ページでご確認ください。 https://dengennavi.github.io/sumir
+ e-techo/calendar.html
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:5fca9add61c74c47fd15@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261215T010000Z
+DTEND:20261215T013000Z
+SUMMARY:申込開始 10:00〜｜宙組『The London Way』『Ivresse Vague
+ 』 共通ID＋ 先行
+DESCRIPTION:共通ID＋ 先行・宝塚大劇場\n公演 2027-01-30〜2027-
+ 03-14\n公式: https://kageki.hankyu.co.jp/news/20261201_001.html\n\nす
+ みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
+ dar.html
+URL:https://kageki.hankyu.co.jp/news/20261201_001.html
+END:VEVENT
+BEGIN:VEVENT
+UID:090b2022a38dd043a01c@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261216T140000Z
+DTEND:20261216T143000Z
+SUMMARY:【締切 23:00まで】宙組『The London Way』『Ivresse Vague
+ 』 共通ID＋ 先行
+DESCRIPTION:共通ID＋ 先行・宝塚大劇場\n公演 2027-01-30〜2027-
+ 03-14\n公式: https://kageki.hankyu.co.jp/news/20261201_001.html\n\nす
+ みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
+ dar.html
+URL:https://kageki.hankyu.co.jp/news/20261201_001.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】宙組『The London Way』『Ivresse Va
+ gue』 共通ID＋ 先行
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b88bcc7233152c36aa1@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261219T010000Z
+DTEND:20261219T013000Z
+SUMMARY:当落発表｜宙組『The London Way』『Ivresse Vague』 共通
+ ID＋ 先行
+DESCRIPTION:共通ID＋ 先行・宝塚大劇場\n公演 2027-01-30〜2027-
+ 03-14\n公式: https://kageki.hankyu.co.jp/news/20261201_001.html\n\nす
+ みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
+ dar.html
+URL:https://kageki.hankyu.co.jp/news/20261201_001.html
+END:VEVENT
+BEGIN:VEVENT
+UID:b742a25b9c8e7c92fe31@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261204T010000Z
+DTEND:20261204T013000Z
+SUMMARY:申込開始 10:00〜｜宙組『The London Way』『Ivresse Vague
+ 』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・宝塚大劇場\n公演 2027-01-30〜202
+ 7-03-14\n公式: https://kageki.hankyu.co.jp/news/20261202_003.html\n\nす
+ みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
+ dar.html
+URL:https://kageki.hankyu.co.jp/news/20261202_003.html
+END:VEVENT
+BEGIN:VEVENT
+UID:92b7f32cb32482d41304@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261205T140000Z
+DTEND:20261205T143000Z
+SUMMARY:【締切 23:00まで】宙組『The London Way』『Ivresse Vague
+ 』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・宝塚大劇場\n公演 2027-01-30〜202
+ 7-03-14\n公式: https://kageki.hankyu.co.jp/news/20261202_003.html\n\nす
+ みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
+ dar.html
+URL:https://kageki.hankyu.co.jp/news/20261202_003.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】宙組『The London Way』『Ivresse Va
+ gue』 友の会 第2抽選
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e855fbeea5c53812d55d@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261209T010000Z
+DTEND:20261209T013000Z
+SUMMARY:申込開始 10:00〜｜宙組『The London Way』『Ivresse Vague
+ 』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・宝塚大劇場\n公演 2027-01-30〜202
+ 7-03-14\n公式: https://kageki.hankyu.co.jp/news/20261208_005.html\n\nす
+ みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
+ dar.html
+URL:https://kageki.hankyu.co.jp/news/20261208_005.html
+END:VEVENT
+BEGIN:VEVENT
+UID:18681c294132d283dd78@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261210T140000Z
+DTEND:20261210T143000Z
+SUMMARY:【締切 23:00まで】宙組『The London Way』『Ivresse Vague
+ 』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・宝塚大劇場\n公演 2027-01-30〜202
+ 7-03-14\n公式: https://kageki.hankyu.co.jp/news/20261208_005.html\n\nす
+ みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
+ dar.html
+URL:https://kageki.hankyu.co.jp/news/20261208_005.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】宙組『The London Way』『Ivresse Va
+ gue』 友の会 第3抽選
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fd41623af82dd322a8f9@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20270102T010000Z
+DTEND:20270102T013000Z
+SUMMARY:申込開始 10:00〜｜宙組『トークスペシャルin宝塚
+ 』 友の会 先行
+DESCRIPTION:友の会 先行・宝塚ホテル\n公演 2027-02-09〜2027-02
+ -09\n公式: https://kageki.hankyu.co.jp/news/20261230_002.html\n\nすみ
+ れ手帖（非公式）https://dengennavi.github.io/sumire-techo/calendar
+ .html
+URL:https://kageki.hankyu.co.jp/news/20261230_002.html
+END:VEVENT
+BEGIN:VEVENT
+UID:ab3289b3598339bb3017@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20270103T140000Z
+DTEND:20270103T143000Z
+SUMMARY:【締切 23:00まで】宙組『トークスペシャルin宝塚
+ 』 友の会 先行
+DESCRIPTION:友の会 先行・宝塚ホテル\n公演 2027-02-09〜2027-02
+ -09\n公式: https://kageki.hankyu.co.jp/news/20261230_002.html\n\nすみ
+ れ手帖（非公式）https://dengennavi.github.io/sumire-techo/calendar
+ .html
+URL:https://kageki.hankyu.co.jp/news/20261230_002.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】宙組『トークスペシャルin宝
+ 塚』 友の会 先行
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:08c2eee5f433015b6866@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+TRANSP:TRANSPARENT
+SUMMARY:当落発表｜宙組『トークスペシャルin宝塚』 友の
+ 会 先行
+DESCRIPTION:友の会 先行・宝塚ホテル\n公演 2027-02-09〜2027-02
+ -09\n公式: https://kageki.hankyu.co.jp/news/20261230_002.html\n\nすみ
+ れ手帖（非公式）https://dengennavi.github.io/sumire-techo/calendar
+ .html
+URL:https://kageki.hankyu.co.jp/news/20261230_002.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2f61cab4a40144a68d8a@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20270307T010000Z
+DTEND:20270307T013000Z
+SUMMARY:一般前売 発売 10:00〜｜宙組『The London Way』『Ivresse
+  Vague』
+DESCRIPTION:一般前売・東京宝塚劇場\n公演 2027-04-03〜2027-05-
+ 16\n公式: https://kageki.hankyu.co.jp/revue/2027/thelondonway/ticket_tok
+ yo.html\n\nすみれ手帖（非公式）https://dengennavi.github.io/sumi
+ re-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/revue/2027/thelondonway/ticket_tokyo.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売 10:00〜｜宙組『The London Way』『Ivr
+ esse Vague』
+TRIGGER:-PT0H10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:9114a1c42016830909d4@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜宙組『The London Way』『Ivresse Vag
+ ue』 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・東京宝塚劇場\n公演 2027-04-03〜
+ 2027-05-16\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ ここでは日付だけを載せています。時刻は公式スケジ
+ ュールの公演ごとのページか、公式ニュースでご確認
+ ください。\n\nすみれ手帖（非公式）https://dengennavi.github
+ .io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:854e83e32475e47eb53b@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）宙組『The London Way』『Ivresse Vague
+ 』 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・東京宝塚劇場\n公演 2027-04-03〜
+ 2027-05-16\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ ここでは日付だけを載せています。時刻は公式スケジ
+ ュールの公演ごとのページか、公式ニュースでご確認
+ ください。\n\nすみれ手帖（非公式）https://dengennavi.github
+ .io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）宙組『The London Way』『Ivresse Va
+ gue』 友の会 第1抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:b285ab45d0440f00deb8@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜宙組『The London Way』『Ivresse Vag
+ ue』 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・東京宝塚劇場\n公演 2027-04-03〜
+ 2027-05-16\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ ここでは日付だけを載せています。時刻は公式スケジ
+ ュールの公演ごとのページか、公式ニュースでご確認
+ ください。\n\nすみれ手帖（非公式）https://dengennavi.github
+ .io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:bba5d20df44c2efbbbb2@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜宙組『The London Way』『Ivresse Vag
+ ue』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・東京宝塚劇場\n公演 2027-04-03〜
+ 2027-05-16\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ ここでは日付だけを載せています。時刻は公式スケジ
+ ュールの公演ごとのページか、公式ニュースでご確認
+ ください。\n\nすみれ手帖（非公式）https://dengennavi.github
+ .io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:2ddc71b897c450dddc7e@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）宙組『The London Way』『Ivresse Vague
+ 』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・東京宝塚劇場\n公演 2027-04-03〜
+ 2027-05-16\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ ここでは日付だけを載せています。時刻は公式スケジ
+ ュールの公演ごとのページか、公式ニュースでご確認
+ ください。\n\nすみれ手帖（非公式）https://dengennavi.github
+ .io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）宙組『The London Way』『Ivresse Va
+ gue』 友の会 第2抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:65173f551efee7592a58@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜宙組『The London Way』『Ivresse Vag
+ ue』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・東京宝塚劇場\n公演 2027-04-03〜
+ 2027-05-16\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ ここでは日付だけを載せています。時刻は公式スケジ
+ ュールの公演ごとのページか、公式ニュースでご確認
+ ください。\n\nすみれ手帖（非公式）https://dengennavi.github
+ .io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:a9de683d81441762d4a7@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜宙組『The London Way』『Ivresse Vag
+ ue』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・東京宝塚劇場\n公演 2027-04-03〜
+ 2027-05-16\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ ここでは日付だけを載せています。時刻は公式スケジ
+ ュールの公演ごとのページか、公式ニュースでご確認
+ ください。\n\nすみれ手帖（非公式）https://dengennavi.github
+ .io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:88634c66a541f6fc93a0@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）宙組『The London Way』『Ivresse Vague
+ 』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・東京宝塚劇場\n公演 2027-04-03〜
+ 2027-05-16\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ ここでは日付だけを載せています。時刻は公式スケジ
+ ュールの公演ごとのページか、公式ニュースでご確認
+ ください。\n\nすみれ手帖（非公式）https://dengennavi.github
+ .io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）宙組『The London Way』『Ivresse Va
+ gue』 友の会 第3抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:7e6fd34113ce24d651a1@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜宙組『The London Way』『Ivresse Vag
+ ue』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・東京宝塚劇場\n公演 2027-04-03〜
+ 2027-05-16\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n
+ ※友の会の公式スケジュール（PDF）からの予定です。
+ ここでは日付だけを載せています。時刻は公式スケジ
+ ュールの公演ごとのページか、公式ニュースでご確認
+ ください。\n\nすみれ手帖（非公式）https://dengennavi.github
+ .io/sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:1c47b6b128a2f831913b@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20270109T010000Z
+DTEND:20270109T013000Z
+SUMMARY:一般前売 発売 10:00〜｜宙組『The London Way』『Ivresse
+  Vague』
+DESCRIPTION:一般前売・宝塚大劇場\n公演 2027-01-30〜2027-03-14\
+ n公式: https://kageki.hankyu.co.jp/revue/2027/thelondonway/ticket_takara
+ zuka.html\n\nすみれ手帖（非公式）https://dengennavi.github.io/su
+ mire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/revue/2027/thelondonway/ticket_takarazuka.h
+ tml
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売 10:00〜｜宙組『The London Way』『Ivr
+ esse Vague』
+TRIGGER:-PT0H10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

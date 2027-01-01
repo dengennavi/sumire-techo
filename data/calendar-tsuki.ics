@@ -1,0 +1,328 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//sumire-techo//takarazuka-calendar//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:宝塚 月組の抽選・先行（すみれ手帖）
+X-WR-TIMEZONE:Asia/Tokyo
+X-WR-CALDESC:宝塚友の会・共通ID＋・一般前売の申込開始・
+ 締切・当落。非公式のまとめです。申込の前に必ず公
+ 式ページでご確認ください。 https://dengennavi.github.io/sumir
+ e-techo/calendar.html
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:7afd697534ed4255d4ff@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261205T010000Z
+DTEND:20261205T013000Z
+SUMMARY:申込開始 10:00〜｜月組『天穹のアルテミス』『Bell
+ e Époque』 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/news/20261202_004.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261202_004.html
+END:VEVENT
+BEGIN:VEVENT
+UID:6469fe1ddc493278dd72@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261206T140000Z
+DTEND:20261206T143000Z
+SUMMARY:【締切 23:00まで】月組『天穹のアルテミス』『Bell
+ e Époque』 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/news/20261202_004.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261202_004.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】月組『天穹のアルテミス』『
+ Belle Époque』 友の会 第1抽選
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ce9a1613170754e62a95@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+TRANSP:TRANSPARENT
+SUMMARY:当落発表｜月組『天穹のアルテミス』『Belle Époque
+ 』 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/news/20261202_004.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261202_004.html
+END:VEVENT
+BEGIN:VEVENT
+UID:b4ff1a7f7a68aa66182a@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261222T010000Z
+DTEND:20261222T013000Z
+SUMMARY:申込開始 10:00〜｜月組『天穹のアルテミス』『Bell
+ e Époque』 共通ID＋ 先行
+DESCRIPTION:共通ID＋ 先行・東京宝塚劇場\n公演 2027-02-13〜20
+ 27-03-28\n公式: https://kageki.hankyu.co.jp/news/20261208_004.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261208_004.html
+END:VEVENT
+BEGIN:VEVENT
+UID:7f07b89ea0d89e9a9a2e@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261223T140000Z
+DTEND:20261223T143000Z
+SUMMARY:【締切 23:00まで】月組『天穹のアルテミス』『Bell
+ e Époque』 共通ID＋ 先行
+DESCRIPTION:共通ID＋ 先行・東京宝塚劇場\n公演 2027-02-13〜20
+ 27-03-28\n公式: https://kageki.hankyu.co.jp/news/20261208_004.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261208_004.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】月組『天穹のアルテミス』『
+ Belle Époque』 共通ID＋ 先行
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:b9f786ba95ab78fcb630@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261226T010000Z
+DTEND:20261226T013000Z
+SUMMARY:当落発表｜月組『天穹のアルテミス』『Belle Époque
+ 』 共通ID＋ 先行
+DESCRIPTION:共通ID＋ 先行・東京宝塚劇場\n公演 2027-02-13〜20
+ 27-03-28\n公式: https://kageki.hankyu.co.jp/news/20261208_004.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261208_004.html
+END:VEVENT
+BEGIN:VEVENT
+UID:99fd3a14b6f433bdf557@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261211T010000Z
+DTEND:20261211T013000Z
+SUMMARY:申込開始 10:00〜｜月組『天穹のアルテミス』『Bell
+ e Époque』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/news/20261209_002.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261209_002.html
+END:VEVENT
+BEGIN:VEVENT
+UID:5e1c8a378e0f0e921460@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261212T140000Z
+DTEND:20261212T143000Z
+SUMMARY:【締切 23:00まで】月組『天穹のアルテミス』『Bell
+ e Époque』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/news/20261209_002.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261209_002.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】月組『天穹のアルテミス』『
+ Belle Époque』 友の会 第2抽選
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6b63091ee30c9396259a@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+TRANSP:TRANSPARENT
+SUMMARY:当落発表｜月組『天穹のアルテミス』『Belle Époque
+ 』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/news/20261209_002.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261209_002.html
+END:VEVENT
+BEGIN:VEVENT
+UID:d0a23cf3828e338c40c6@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261212T010000Z
+DTEND:20261212T013000Z
+SUMMARY:申込開始 10:00〜｜月組『トークスペシャルin宝塚
+ 』 友の会 先行
+DESCRIPTION:友の会 先行・宝塚ホテル\n公演 2027-01-12〜2027-01
+ -12\n公式: https://kageki.hankyu.co.jp/news/20261209_003.html\n\nすみ
+ れ手帖（非公式）https://dengennavi.github.io/sumire-techo/calendar
+ .html
+URL:https://kageki.hankyu.co.jp/news/20261209_003.html
+END:VEVENT
+BEGIN:VEVENT
+UID:3c9ff146bb70a3e20624@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261213T140000Z
+DTEND:20261213T143000Z
+SUMMARY:【締切 23:00まで】月組『トークスペシャルin宝塚
+ 』 友の会 先行
+DESCRIPTION:友の会 先行・宝塚ホテル\n公演 2027-01-12〜2027-01
+ -12\n公式: https://kageki.hankyu.co.jp/news/20261209_003.html\n\nすみ
+ れ手帖（非公式）https://dengennavi.github.io/sumire-techo/calendar
+ .html
+URL:https://kageki.hankyu.co.jp/news/20261209_003.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】月組『トークスペシャルin宝
+ 塚』 友の会 先行
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:370962970e3c7d12bf35@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+TRANSP:TRANSPARENT
+SUMMARY:当落発表｜月組『トークスペシャルin宝塚』 友の
+ 会 先行
+DESCRIPTION:友の会 先行・宝塚ホテル\n公演 2027-01-12〜2027-01
+ -12\n公式: https://kageki.hankyu.co.jp/news/20261209_003.html\n\nすみ
+ れ手帖（非公式）https://dengennavi.github.io/sumire-techo/calendar
+ .html
+URL:https://kageki.hankyu.co.jp/news/20261209_003.html
+END:VEVENT
+BEGIN:VEVENT
+UID:bb868ad87d076934a687@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261216T010000Z
+DTEND:20261216T013000Z
+SUMMARY:申込開始 10:00〜｜月組『天穹のアルテミス』『Bell
+ e Époque』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/news/20261215_001.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261215_001.html
+END:VEVENT
+BEGIN:VEVENT
+UID:710ec794603b5a9c4410@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261217T140000Z
+DTEND:20261217T143000Z
+SUMMARY:【締切 23:00まで】月組『天穹のアルテミス』『Bell
+ e Époque』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/news/20261215_001.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261215_001.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切 23:00まで】月組『天穹のアルテミス』『
+ Belle Époque』 友の会 第3抽選
+TRIGGER:-PT15H0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:29625848f0e81ea5f9ad@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+TRANSP:TRANSPARENT
+SUMMARY:当落発表｜月組『天穹のアルテミス』『Belle Époque
+ 』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・東京宝塚劇場\n公演 2027-02-13〜
+ 2027-03-28\n公式: https://kageki.hankyu.co.jp/news/20261215_001.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20261215_001.html
+END:VEVENT
+BEGIN:VEVENT
+UID:15e764f05397cab9ceaf@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20270117T010000Z
+DTEND:20270117T013000Z
+SUMMARY:一般前売 発売 10:00〜｜月組『天穹のアルテミス』
+ 『Belle Époque』
+DESCRIPTION:一般前売・東京宝塚劇場\n公演 2027-02-13〜2027-03-
+ 28\n公式: https://kageki.hankyu.co.jp/revue/2026/tenkyuunoartemis/ticket
+ _tokyo.html\n\nすみれ手帖（非公式）https://dengennavi.github.io/
+ sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/revue/2026/tenkyuunoartemis/ticket_tokyo.ht
+ ml
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売 10:00〜｜月組『天穹のアルテミ
+ ス』『Belle Époque』
+TRIGGER:-PT0H10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e372eaea65d4e299c92f@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+TRANSP:TRANSPARENT
+SUMMARY:一般前売 発売｜月組『カナリア』
+DESCRIPTION:一般前売・宝塚バウホール\n公演 2027-05-26〜2027-
+ 06-16\n公式: https://kageki.hankyu.co.jp/revue/2027/canaria/index.html\n
+ ※時刻は公式のチケットページでご確認ください。\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/revue/2027/canaria/index.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売｜月組『カナリア』
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:0a8da8b809e0352084a2@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+TRANSP:TRANSPARENT
+SUMMARY:一般前売 発売｜月組『泣くな道真－大宰府の詩－
+ 』『Ma Célébration!』－モン・パリ誕生100周年 新たな歴
+ 史へ－
+DESCRIPTION:一般前売・宝塚大劇場\n公演 2027-08-14〜2027-09-26\
+ n公式: https://kageki.hankyu.co.jp/revue/2027/nakunamichizane/index.html
+ \n※時刻は公式のチケットページでご確認ください。\n\
+ nすみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/c
+ alendar.html
+URL:https://kageki.hankyu.co.jp/revue/2027/nakunamichizane/index.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売｜月組『泣くな道真－大宰府の
+ 詩－』『Ma Célébration!』－モン・パリ誕生100周年 新た
+ な歴史へ－
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:0fea2b354b52948c742c@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270919
+DTEND;VALUE=DATE:20270920
+TRANSP:TRANSPARENT
+SUMMARY:一般前売 発売｜月組『泣くな道真－大宰府の詩－
+ 』『Ma Célébration!』－モン・パリ誕生100周年 新たな歴
+ 史へ－
+DESCRIPTION:一般前売・東京宝塚劇場\n公演 2027-10-16〜2027-11-
+ 28\n公式: https://kageki.hankyu.co.jp/revue/2027/nakunamichizane/index.h
+ tml\n※時刻は公式のチケットページでご確認ください。
+ \n\nすみれ手帖（非公式）https://dengennavi.github.io/sumire-tech
+ o/calendar.html
+URL:https://kageki.hankyu.co.jp/revue/2027/nakunamichizane/index.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売｜月組『泣くな道真－大宰府の
+ 詩－』『Ma Célébration!』－モン・パリ誕生100周年 新た
+ な歴史へ－
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

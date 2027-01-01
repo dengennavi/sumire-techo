@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildShows, openShows, nextChances, otherVenues, begun, saleOf, resaleRows } from "../scripts/next-chance.mjs";
+import { buildShows, openShows, nextChances, otherVenues, begun, saleOf, resaleRows, addSales } from "../scripts/next-chance.mjs";
 import { mergePlanned } from "../scripts/friends-pdf-parse.mjs";
 
 const at = (s) => Date.parse(s + "+09:00");
@@ -130,4 +130,44 @@ test("カレンダーの公式リセール：記載ありは開始日、記載�
   assert.deepEqual(rows.map((r) => [r.e.venue, r.at, r.sure]), [["甲", "2027-01-06", true], ["丙", "2027-02-02", false], ["丁", "2027-01-06", false], ["戊", "2027-01-06", false]]);
   assert.deepEqual(resaleRows([ev("甲", "2027-01-03")], [ex("甲", "listed")], at("2027-02-18T00:00")), []); // 期間が終わった
   assert.deepEqual(resaleRows([ev("丁", "2027-01-03", { show: "『トークスペシャル』" })], [], at("2027-01-01T00:00")), []);
+});
+test("発表されたばかりの公演（前売日だけ分かる）：発売日までは「これから」、買い方とリセールは未確認。東京は別の劇場として出る", () => {
+  const L = [["カナリア", "宝塚バウホール", "2027-05-01"], ["幸せな結婚", "宝塚大劇場", "2027-06-05"], ["幸せな結婚", "東京宝塚劇場", "2027-08-01"], ["あぶない刑事", "東京宝塚劇場", "2027-06-13"], ["泣くな道真", "宝塚大劇場", "2027-07-17"], ["泣くな道真", "東京宝塚劇場", "2027-09-19"]];
+  const all = buildShows(mergePlanned(json("schedule.json").events, json("friends-plan.json").events), real.shows);
+  for (const [t, v, sale] of L) {
+    const l = all.filter((s) => s.show.includes(t) && s.venue === v); assert.equal(l.length, 1, t + v);
+    if (real.shows.find((x) => x.show.includes(t) && x.venue === v).checked !== "2027-01-01") continue; // 確認し直したら中身は変わる
+    for (const member of [true, false]) {
+      const r = nextChances(l[0], at("2027-01-01T12:00"), member), c = r.chances.filter((x) => x.kind === "sale");
+      assert.deepEqual(c.map((x) => [x.open, x.at.slice(0, 10), x.seller]), [[false, sale, null]]); assert.equal(r.resale, "unknown"); assert.ok(!r.chances.some((x) => x.kind === "resale"));
+    }
+  }
+});
+
+const sale = (o) => ({ id: "p", troupe: "宙組", show: "『A』－副題－", venue: "梅田芸術劇場シアター･ドラマシティ", run: { start: "2027-02-01", end: "2027-02-10" }, channel: "一般前売", sale: "2027-01-09", planned: true, url: "pdf", ...o });
+const page = (o) => ({ troupe: "宙組", show: "『A』", venue: "梅田芸術劇場シアター・ドラマシティ", run: { start: "2027-02-01", end: "2027-02-10" }, sale: "2027-01-09T10:00+09:00", seller: "web", source: "https://page", ...o });
+test("発売日を足す：無ければ1行ふえ、同じ公演があれば id を変えずに時刻だけ補う", () => {
+  const [n, ...no] = addSales([], [page()]);
+  assert.equal(no.length, 0);
+  assert.deepEqual([n.sale, n.channel, n.url, n.planned], ["2027-01-09T10:00+09:00", "一般前売", "https://page", undefined]);
+  const l = addSales([sale()], [page()]);
+  assert.deepEqual(l.map((e) => [e.id, e.sale, e.planned, e.url]), [["p", "2027-01-09T10:00+09:00", false, "https://page"]]);
+  // 時刻が無ければ「予定」のまま。ニュースの行は出典もそのまま
+  assert.deepEqual(addSales([sale()], [page({ sale: "2027-01-09" })]).map((e) => [e.id, e.sale, e.planned]), [["p", "2027-01-09", true]]);
+  assert.deepEqual(addSales([sale({ id: "/news/a", planned: undefined, url: "news" }), sale()], [page()]).map((e) => [e.id, e.sale, e.url]), [["/news/a", "2027-01-09T10:00+09:00", "news"]]);
+  assert.equal(addSales([], [page(), page()]).length, 1);
+  assert.equal(addSales([sale()], [page({ venue: "梅田芸術劇場メインホール" })]).length, 2); // 劇場が違えば別
+  assert.equal(addSales([sale()], [page({ sale: null })]).length, 1);
+});
+test("発売日が食い違うときは、早い方の1行だけにして印を付ける", () => {
+  assert.deepEqual(addSales([sale()], [page({ sale: "2027-01-10T10:00+09:00" })]).map((e) => [e.sale, e.conflict]), [["2027-01-09", true]]);
+  assert.deepEqual(addSales([sale()], [page({ sale: "2027-01-08T10:00+09:00" })]).map((e) => [e.sale, e.conflict]), [["2027-01-08T10:00+09:00", true]]);
+});
+test("本物のデータ：手で確かめた発売日が全部1回ずつ入り、リセールの行は hazure.html と同じ", () => {
+  const base = mergePlanned(json("schedule.json").events, json("friends-plan.json").events), all = addSales(base, real.shows), now = at("2027-01-01T09:00");
+  for (const x of real.shows) assert.equal(all.filter((e) => e.sale?.slice(0, 10) === x.sale.slice(0, 10) && e.troupe === x.troupe && e.run?.start === x.run.start).length, 1, x.source);
+  const ids = new Set(all.map((e) => e.id));
+  assert.equal(ids.size, all.length);
+  const rows = resaleRows(all, real.shows, now), hazure = openShows(buildShows(base, real.shows), now).map((s) => [s.key, nextChances(s, now, true).chances.find((c) => c.kind === "resale")?.start]).filter((x) => x[1]);
+  assert.deepEqual(rows.filter((r) => r.sure).map((r) => [r.key, r.at]).sort(), hazure.sort());
 });

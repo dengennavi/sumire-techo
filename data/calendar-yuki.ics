@@ -1,0 +1,241 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//sumire-techo//takarazuka-calendar//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:宝塚 雪組の抽選・先行（すみれ手帖）
+X-WR-TIMEZONE:Asia/Tokyo
+X-WR-CALDESC:宝塚友の会・共通ID＋・一般前売の申込開始・
+ 締切・当落。非公式のまとめです。申込の前に必ず公
+ 式ページでご確認ください。 https://dengennavi.github.io/sumir
+ e-techo/calendar.html
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:1120c110fff84230a798@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20261205T010000Z
+DTEND:20261205T013000Z
+SUMMARY:一般前売 発売 10:00〜｜雪組『Snowing!!』
+DESCRIPTION:一般前売・宝塚バウホール\n公演 2027-01-05〜2027-
+ 01-21\n公式: https://kageki.hankyu.co.jp/news/20261204_001.html\n\nす
+ みれ手帖（非公式）https://dengennavi.github.io/sumire-techo/calen
+ dar.html
+URL:https://kageki.hankyu.co.jp/news/20261204_001.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売 10:00〜｜雪組『Snowing!!』
+TRIGGER:-PT0H10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d1703b08b248df5a314b@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20270227T010000Z
+DTEND:20270227T013000Z
+SUMMARY:一般前売 発売 10:00〜｜雪組『陽炎のごとく』－長
+ 州青春譜－『Buena Vista!!』
+DESCRIPTION:一般前売・宝塚大劇場\n公演 2027-03-20〜2027-05-02\
+ n公式: https://kageki.hankyu.co.jp/revue/2027/kageronogotoku/ticket_taka
+ razuka.html\n\nすみれ手帖（非公式）https://dengennavi.github.io/
+ sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/revue/2027/kageronogotoku/ticket_takarazuka
+ .html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売 10:00〜｜雪組『陽炎のごとく』
+ －長州青春譜－『Buena Vista!!』
+TRIGGER:-PT0H10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:4b82e95e8b32baae4e03@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜雪組『陽炎のごとく』－長州
+ 青春譜－『Buena Vista!!』 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・宝塚大劇場\n公演 2027-03-20〜202
+ 7-05-02\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。こ
+ こでは日付だけを載せています。時刻は公式スケジュ
+ ールの公演ごとのページか、公式ニュースでご確認く
+ ださい。\n\nすみれ手帖（非公式）https://dengennavi.github.io
+ /sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:8a3d85a8e4073e5bae78@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）雪組『陽炎のごとく』－長州青
+ 春譜－『Buena Vista!!』 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・宝塚大劇場\n公演 2027-03-20〜202
+ 7-05-02\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。こ
+ こでは日付だけを載せています。時刻は公式スケジュ
+ ールの公演ごとのページか、公式ニュースでご確認く
+ ださい。\n\nすみれ手帖（非公式）https://dengennavi.github.io
+ /sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）雪組『陽炎のごとく』－長州
+ 青春譜－『Buena Vista!!』 友の会 第1抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:966d078b5fc2746e3f8a@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜雪組『陽炎のごとく』－長州
+ 青春譜－『Buena Vista!!』 友の会 第1抽選
+DESCRIPTION:友の会 第1抽選・宝塚大劇場\n公演 2027-03-20〜202
+ 7-05-02\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。こ
+ こでは日付だけを載せています。時刻は公式スケジュ
+ ールの公演ごとのページか、公式ニュースでご確認く
+ ださい。\n\nすみれ手帖（非公式）https://dengennavi.github.io
+ /sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:19c8ece8842170077bfc@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜雪組『陽炎のごとく』－長州
+ 青春譜－『Buena Vista!!』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・宝塚大劇場\n公演 2027-03-20〜202
+ 7-05-02\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。こ
+ こでは日付だけを載せています。時刻は公式スケジュ
+ ールの公演ごとのページか、公式ニュースでご確認く
+ ださい。\n\nすみれ手帖（非公式）https://dengennavi.github.io
+ /sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:2d85e44a7ab3e547c914@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）雪組『陽炎のごとく』－長州青
+ 春譜－『Buena Vista!!』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・宝塚大劇場\n公演 2027-03-20〜202
+ 7-05-02\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。こ
+ こでは日付だけを載せています。時刻は公式スケジュ
+ ールの公演ごとのページか、公式ニュースでご確認く
+ ださい。\n\nすみれ手帖（非公式）https://dengennavi.github.io
+ /sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）雪組『陽炎のごとく』－長州
+ 青春譜－『Buena Vista!!』 友の会 第2抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:dd829ea54b2fbb62662e@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜雪組『陽炎のごとく』－長州
+ 青春譜－『Buena Vista!!』 友の会 第2抽選
+DESCRIPTION:友の会 第2抽選・宝塚大劇場\n公演 2027-03-20〜202
+ 7-05-02\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。こ
+ こでは日付だけを載せています。時刻は公式スケジュ
+ ールの公演ごとのページか、公式ニュースでご確認く
+ ださい。\n\nすみれ手帖（非公式）https://dengennavi.github.io
+ /sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:798cb0c346dfab600ba4@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+TRANSP:TRANSPARENT
+SUMMARY:申込開始（予定）｜雪組『陽炎のごとく』－長州
+ 青春譜－『Buena Vista!!』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・宝塚大劇場\n公演 2027-03-20〜202
+ 7-05-02\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。こ
+ こでは日付だけを載せています。時刻は公式スケジュ
+ ールの公演ごとのページか、公式ニュースでご確認く
+ ださい。\n\nすみれ手帖（非公式）https://dengennavi.github.io
+ /sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:34da924fb8b67fbd8dd9@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+TRANSP:TRANSPARENT
+SUMMARY:【締切】（予定）雪組『陽炎のごとく』－長州青
+ 春譜－『Buena Vista!!』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・宝塚大劇場\n公演 2027-03-20〜202
+ 7-05-02\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。こ
+ こでは日付だけを載せています。時刻は公式スケジュ
+ ールの公演ごとのページか、公式ニュースでご確認く
+ ださい。\n\nすみれ手帖（非公式）https://dengennavi.github.io
+ /sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【締切】（予定）雪組『陽炎のごとく』－長州
+ 青春譜－『Buena Vista!!』 友の会 第3抽選
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d41c3cabf4e8a4238b30@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+TRANSP:TRANSPARENT
+SUMMARY:当落発表（予定）｜雪組『陽炎のごとく』－長州
+ 青春譜－『Buena Vista!!』 友の会 第3抽選
+DESCRIPTION:友の会 第3抽選・宝塚大劇場\n公演 2027-03-20〜202
+ 7-05-02\n公式: https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf\n※
+ 友の会の公式スケジュール（PDF）からの予定です。こ
+ こでは日付だけを載せています。時刻は公式スケジュ
+ ールの公演ごとのページか、公式ニュースでご確認く
+ ださい。\n\nすみれ手帖（非公式）https://dengennavi.github.io
+ /sumire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:4f06b593c28ca9f8d394@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20270425T010000Z
+DTEND:20270425T013000Z
+SUMMARY:一般前売 発売 10:00〜｜雪組『陽炎のごとく』－長
+ 州青春譜－『Buena Vista!!』
+DESCRIPTION:一般前売・東京宝塚劇場\n公演 2027-05-22〜2027-07-
+ 04\n公式: https://kageki.hankyu.co.jp/revue/2027/kageronogotoku/ticket_t
+ okyo.html\n\nすみれ手帖（非公式）https://dengennavi.github.io/su
+ mire-techo/calendar.html
+URL:https://kageki.hankyu.co.jp/revue/2027/kageronogotoku/ticket_tokyo.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売 10:00〜｜雪組『陽炎のごとく』
+ －長州青春譜－『Buena Vista!!』
+TRIGGER:-PT0H10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

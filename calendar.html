@@ -22,19 +22,26 @@
 .ev .s{font-size:13px;color:var(--muted)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px;background:var(--muted)}
 .dot.花組{background:#d6478a}.dot.月組{background:#f2c500}.dot.雪組{background:#2a9a66}.dot.星組{background:#2f6fd6}.dot.宙組{background:#7b4fc9}
+.kumi .chip{min-height:44px;font-size:15px;padding:6px 14px}
+.kumi .chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 </style>
 </head>
 <body style="padding-bottom:24px"><main>
-<p><a href="./">← すみれ手帖（試算ツール）</a></p>
+<p><a href="./" style="display:inline-block;padding:9px 0">← すみれ手帖（試算ツール）</a></p>
 <h1>宝塚 チケット抽選・先行販売カレンダー</h1>
 <p class="muted small">公式のお知らせから自動で更新しています。<span id="updated"></span></p>
 
 <div class="card">
 <b>スマホのカレンダーに入れる</b>
 <p class="small muted" style="margin:4px 0 10px">一度登録すると、新しい日程も自動で増えます。申込締切の日は朝8時に通知が出るように設定しています（通知が出るかは、お使いのカレンダーアプリの設定によります）。</p>
-<a class="btn" href="webcal://dengennavi.github.io/sumire-techo/data/calendar.ics">iPhoneのカレンダーに登録</a>
+<p class="small" style="margin:0"><b>どの組の予定を入れますか？</b></p>
+<div class="row kumi" id="kumi" role="group" aria-label="登録する組"><button class="chip" type="button" data-f="calendar" aria-pressed="true">全部の組</button><button class="chip" type="button" data-f="calendar-hana" aria-pressed="false">花組</button><button class="chip" type="button" data-f="calendar-tsuki" aria-pressed="false">月組</button><button class="chip" type="button" data-f="calendar-yuki" aria-pressed="false">雪組</button><button class="chip" type="button" data-f="calendar-hoshi" aria-pressed="false">星組</button><button class="chip" type="button" data-f="calendar-sora" aria-pressed="false">宙組</button></div>
+<p class="small" style="margin:10px 0"><b>「全部の組」を登録するか、好きな組だけを登録します。</b>組は2つ以上でも大丈夫です（1つずつ、くり返します）。「全部の組」と組ごとの両方を入れると、同じ予定が二重に見えます。もう「全部の組」を登録している方は、そのままで大丈夫です。組ごとに変えるときは、「全部の組」の登録をカレンダーアプリで消してからにしてください。</p>
+<p class="small muted" style="margin:0 0 10px">5組のほかの予定（宝塚音楽学校など）は、「全部の組」だけに入ります。2つ以上の組が出る予定は、それぞれの組に入ります。</p>
+<a class="btn" id="icsAdd" href="webcal://dengennavi.github.io/sumire-techo/data/calendar.ics">iPhoneのカレンダーに登録<span id="icsName">（全部の組）</span></a>
 <p class="small muted" style="margin:10px 0 4px">Googleカレンダーは、パソコンで「他のカレンダーを追加」→「URLで追加」に、このURLを貼ってください。</p>
-<div style="display:flex;gap:6px;align-items:center"><input id="icsUrl" readonly value="https://dengennavi.github.io/sumire-techo/data/calendar.ics" style="flex:1;min-width:0;font-size:13px"><button class="btn ghost sm" id="icsCopy" type="button" style="white-space:nowrap">コピー</button></div>
+<div style="display:flex;gap:6px;align-items:center"><input id="icsUrl" aria-label="カレンダー登録用のURL" readonly value="https://dengennavi.github.io/sumire-techo/data/calendar.ics" style="flex:1;min-width:0;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:13px"><button class="btn ghost sm" id="icsCopy" type="button" style="white-space:nowrap;min-height:44px">コピー</button></div>
+<p class="small" id="icsMsg" role="status" style="margin:6px 0 0"></p>
 </div>
 
 <div id="list"><p class="muted">読み込み中…</p></div>
@@ -53,20 +60,33 @@
 
 <h2>このカレンダーについて</h2>
 <ul class="small">
-<li>載せているのは、公式ニュースのページと、宝塚友の会の公式スケジュール（PDF・毎月更新）に書いてある日時だけです。</li>
-<li>公式ニュースがまだ出ていない回は、友の会の公式スケジュールから<b>「予定」</b>として載せています。時刻は書かれていないため、公式ニュースが出たら時刻つきの日程に置き換わります。</li>
-<li>宝塚友の会の<b>当落（結果照会）</b>は、友の会の公式スケジュールに載っている回だけ出します。<b>入金期限</b>は載っていないため、会員サービス（マイページ）の「チケット先行販売のお知らせ」でご確認ください。</li>
-<li>共通ID＋の「当落」は、公式ページの<b>照会期間の開始日時</b>です。</li>
+<li>載せているのは、公式ニュースのページ、宝塚友の会の公式スケジュール（PDF・毎月更新）、公演ごとのチケットページに書いてある日時だけです。チケットページの一般前売の発売日は、人が開いて確かめています。</li>
+<li>公式ニュースがまだ出ていない回は、友の会の公式スケジュールから<b>「予定」</b>として載せています。この一覧では日付だけを載せています。申込の時刻は公式スケジュールの公演ごとのページか、公式ニュースで、一般前売の時刻は公演のチケットページでご確認ください。公式ニュースが出たら、その日程に置き換わります。</li>
+<li>宝塚友の会の<b>当落（結果照会）</b>は、友の会の公式スケジュールに載っている回だけ出します。友の会の先行で買ったチケットの支払いは、<b>口座引落し</b>です。</li>
+<li>共通ID＋の「当落」は、公式ページの<b>照会期間の開始日時</b>です。当選したら、<b>支払期限まで</b>に支払いが要ります。期限はこの一覧に載せていないので、公式でご確認ください。</li>
 <li>「公式リセール開始」は、公式の記載（一般前売開始日の3日後から、ご観劇日の前日まで）から計算した日付です。公式の公演ページにリセールの記載があると確認した公演だけに出します。</li>
 <li>「公式リセールは未確認」は、その公演に公式リセールがあるか、まだ確認できていないものです。日付は、行われる場合の見込みです。公式サイトでご確認ください。</li>
 </ul>
 <p class="muted small">本ページは個人が運営する非公式のまとめで、宝塚歌劇団・阪急電鉄とは関係ありません。申込の前に、必ずリンク先の公式ページで日時・条件をご確認ください。</p>
 </main>
 <script>
-document.getElementById('icsCopy').addEventListener('click', async (ev) => {
+// 組を選ぶと、登録ボタンとURLの行き先を変える（選ばなければ、これまでと同じ全組のファイル）
+document.getElementById('kumi').addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-f]');
+  if (!b) return;
+  for (const x of document.querySelectorAll('#kumi [data-f]')) x.setAttribute('aria-pressed', String(x === b));
+  const u = `dengennavi.github.io/sumire-techo/data/${b.dataset.f}.ics`;
+  document.getElementById('icsAdd').href = 'webcal://' + u;
+  document.getElementById('icsName').textContent = `（${b.textContent}）`;
+  document.getElementById('icsUrl').value = 'https://' + u;
+  document.getElementById('icsMsg').textContent = '';
+});
+document.getElementById('icsCopy').addEventListener('click', async () => {
   const v = document.getElementById('icsUrl');
-  try { await navigator.clipboard.writeText(v.value); } catch { v.select(); document.execCommand('copy'); }
-  ev.target.textContent = 'コピーしました';
+  const n = document.querySelector('#kumi [aria-pressed=true]').textContent;
+  let ok = true;
+  try { await navigator.clipboard.writeText(v.value); } catch { v.select(); ok = document.execCommand('copy'); }
+  document.getElementById('icsMsg').textContent = ok ? `${n}をコピーしました` : 'コピーできませんでした。URLを長押しして、コピーしてください。';
 });
 (async () => {
   const list = document.getElementById('list');
@@ -87,6 +107,15 @@ document.getElementById('icsCopy').addEventListener('click', async (ev) => {
     list.innerHTML = '<p class="muted">読み込めませんでした。時間をおいて開き直してください。</p>';
     return;
   }
+  // 公式のチケットページで確かめた一般前売日を足す。読めなくてもカレンダーは出す
+  let N = null, S = null, extra = [];
+  try {
+    [N, S] = await Promise.all([import('./scripts/next-chance.mjs'), import('./scripts/schedule-parse.mjs')]);
+    const r = await fetch('data/ticket-extra.json', { cache: 'no-cache' });
+    if (r.ok) extra = (await r.json()).shows ?? [];
+    data.events = N.addSales(data.events, extra);
+  } catch {}
+  const troupe = (e) => (S ? S.troupeName(e) : e.troupe ?? '');
   if (data.updated) {
     const u = new Date(data.updated);
     document.getElementById('updated').textContent = `最終確認：${u.getMonth() + 1}/${u.getDate()} ${String(u.getHours()).padStart(2, '0')}:${String(u.getMinutes()).padStart(2, '0')}`;
@@ -101,11 +130,8 @@ document.getElementById('icsCopy').addEventListener('click', async (ev) => {
   }
   // 公式リセール：一般前売開始日の3日後から（公式の記載）。公式の公演ページにリセール欄があると確認した公演だけ「開始」と書く
   try {
-    const [N, extra] = await Promise.all([
-      import('./scripts/next-chance.mjs'),
-      fetch('data/ticket-extra.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null), // 読めないときは、全部「未確認」として出す
-    ]);
-    for (const r of N.resaleRows(data.events, extra?.shows ?? [], Date.now())) rows.push({ at: r.at, k: r.sure ? '公式リセール開始' : '公式リセールは未確認', e: r.e, resale: true, unsure: !r.sure, key: r.key });
+    // ticket-extra.json が読めないときは、全部「未確認」として出す
+    for (const r of N.resaleRows(data.events, extra, Date.now())) rows.push({ at: r.at, k: r.sure ? '公式リセール開始' : '公式リセールは未確認', e: r.e, resale: true, unsure: !r.sure, key: r.key });
   } catch {}
   const upcoming = rows.filter((r) => r.at.slice(0, 10) >= today).sort((a, b) => (a.at < b.at ? -1 : 1));
   if (!upcoming.length) {
@@ -113,6 +139,9 @@ document.getElementById('icsCopy').addEventListener('click', async (ev) => {
     return;
   }
   const diff = (d) => Math.round((Date.parse(d + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 864e5);
+  const note = (r) => (r.e.conflict && r.e.sale ? '<br>公式の案内で発売日が分かれています。公式でご確認ください' : '')
+    + (r.resale ? '' : r.e.planned ? `<br>友の会の公式スケジュール（PDF）より。時刻は${r.e.sale ? '公演のチケットページ' : '公式スケジュールの公演ごとのページ'}か、公式ニュースで`
+      : r.e.fromPage ? `<br>公式のチケットページより${r.at.length > 10 ? '' : '。時刻はそのページで'}` : '');
   let html = '', cur = '';
   for (const r of upcoming) {
     const d = r.at.slice(0, 10);
@@ -126,8 +155,8 @@ document.getElementById('icsCopy').addEventListener('click', async (ev) => {
     const time = r.at.length > 10 ? r.at.slice(11, 16) + (r.end ? 'まで' : '〜') : '';
     html += `<a class="ev" href="${r.unsure ? 'hazure.html' + (r.key ? '#' + encodeURIComponent(r.key) : '') : r.resale ? 'watch.html' : esc(r.e.url)}" rel="nofollow">`
       + `<span class="k${r.end ? ' end' : r.unsure ? ' plan' : ''}">${r.k}</span>${r.e.planned && !r.unsure ? '<span class="k plan">予定</span>' : ''}<span class="s">${esc(time)}</span>`
-      + `<div class="t"><span class="dot ${esc(r.e.troupe)}"></span>${esc(r.e.troupe)} ${esc(r.e.show ?? r.e.title)}</div>`
-      + `<div class="s">${esc(r.e.channel)}${r.e.venue ? '・' + esc(r.e.venue) : ''}${r.unsure ? '<br>公式リセールがあるかは、まだ確認できていません。行われる場合は、この日からの見込みです' : r.e.planned ? '<br>友の会の公式スケジュール（PDF）より。時刻は公式のお知らせが出たら載ります' : ''}</div></a>`;
+      + `<div class="t"><span class="dot ${esc(r.e.troupe)}"></span>${esc(troupe(r.e))} ${esc(r.e.show ?? r.e.title)}</div>`
+      + `<div class="s">${esc(r.e.channel)}${r.e.venue ? '・' + esc(r.e.venue) : ''}${r.unsure ? '<br>公式リセールがあるかは、まだ確認できていません。行われる場合は、この日からの見込みです' : note(r)}</div></a>`;
   }
   list.innerHTML = html;
 })();
