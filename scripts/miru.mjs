@@ -24,4 +24,6 @@ export function stale(checked, now, limit = 14) {
   const n = Math.round((Date.parse(jst(now)) - Date.parse(checked)) / 864e5);
   return n >= limit ? n : null;
 }
+// 映画館の電話受付は、一般発売より早く終わる。発売期間が終わったら出さない
+export const telText = (it, now) => (!it.tel || ["closed", "ended"].includes(state(it, now)) ? "" : now < Date.parse(it.tel) ? `電話の受付は${mdw(it.tel)}${it.tel.slice(11, 16)}まで` : "電話の受付は終わりました");
 export const discText = (d, now) => `${mdw(d.date)}${jst(now) >= d.date ? "に発売" : "発売予定"}。${d.price}`;

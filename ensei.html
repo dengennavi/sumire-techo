@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>宝塚遠征の宿と費用｜取消期限のメモ・夜公演の帰り方｜すみれ手帖</title>
-<meta name="description" content="宝塚大劇場と東京宝塚劇場の遠征に。目的から宿を探し、無料で取り消せる期限をメモし、1回の費用を計算できます。夜公演の帰り方と、公演中止のときの順番も。">
+<meta name="description" content="宝塚大劇場と東京宝塚劇場の遠征に。目的から宿を探し、無料で取り消せる期限をメモし、1回の費用を計算できます。夜公演の帰り方と、公演中止のときの順番、1泊2日の例も。">
 <meta name="theme-color" content="#7b4fc9">
 <link rel="canonical" href="https://dengennavi.github.io/sumire-techo/ensei.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -31,18 +31,28 @@ li{margin:6px 0}
 .jump li{margin:0}
 .end{border-left:4px solid var(--accent);padding-left:12px}
 .end .l{font-size:24px}
+summary{min-height:44px;padding:9px 0!important}
+.nt{margin:8px 0;padding-left:10px;border-left:4px solid var(--line)}
+.nt.hot{border-color:var(--accent)}
+@media (max-width:359px){.one{grid-template-columns:1fr}}
+.plan{grid-template-columns:5.6em 1fr}
 @media (prefers-color-scheme:dark){:root{--accent-ink:#c3a6f5}}
 </style></head>
 <body style="padding-bottom:24px"><main>
 <p><a href="./">← すみれ手帖</a></p>
 <h1>遠征の宿と費用</h1>
-<ul class="jump"><li><a href="#yado">宿を選ぶ</a></li><li><a href="#kigen">無料で取り消せる期限をメモする</a></li><li><a href="#hiyou">1回いくらかかるか計算する</a></li><li><a href="#kaeri">東京の夜公演のあと、帰れるか確かめる</a></li><li><a href="#chushi">公演が中止になったとき</a></li></ul>
+<ul class="jump"><li><a href="#yado">宿を選ぶ</a></li><li><a href="#takai">宿が高くなりそうな夜を見る</a></li><li><a href="#kigen">無料で取り消せる期限をメモする</a></li><li><a href="#hiyou">1回いくらかかるか、あと何回行けるか計算する</a></li><li><a href="#kaeri">東京の夜公演のあと、帰れるか確かめる</a></li><li><a href="#rei">1泊2日の例を見る</a></li><li><a href="#chushi">公演が中止になったとき</a></li></ul>
 <noscript><p>計算には、JavaScriptを使える設定が必要です。</p></noscript>
 <h2 id="yado">宿を選ぶ</h2>
 <p>劇場と、大事にしたいことを選んでください。</p>
 <div class="row" id="th" role="group" aria-label="劇場"></div><div class="row" id="pu" role="group" aria-label="大事にしたいこと"></div>
 <div id="hotels" aria-live="polite"></div>
 <p class="fine">宿の公式サイトに書いてあることだけを、2027年1月1日に確かめて載せました。おすすめ順ではありません。ここにない宿もあります。料金は毎日変わるので載せていません。</p>
+<h2 id="takai">宿が高くなりそうな夜</h2>
+<p><b>とくに気をつけたいのは、千秋楽の前の夜です。</b>初日の前の夜・初日の夜・土曜・祝日の前の夜にも印をつけ、2つ重なる夜（初日の土曜など）も「とくに」に入れています。早めに料金を見ておきましょう。</p>
+<label for="run">公演</label><select id="run" disabled><option>読み込み中…</option></select>
+<div id="yoru" aria-live="polite"></div>
+<p class="sub">公演の日程・土曜・祝日から出した、<b>このサイトの推測の印</b>です。料金や空きを保証しません。印のない夜が高いことも、印のある夜が安いこともあります。年末年始・お盆・桜の時期や、ほかの催しは入っていません。大型連休は、祝日の前の夜としてだけ見ています。</p>
 <h2 id="kigen">無料で取り消せる期限のメモ</h2>
 <p>抽選の前に宿をおさえるなら、期限を先に書いておくと忘れにくくなります。</p>
 <form class="card" id="f"><label for="nm">宿の名前</label><input id="nm" type="text" maxlength="60" required autocomplete="off">
@@ -58,23 +68,30 @@ li{margin:6px 0}
 <label for="other">食事・グッズなど</label><input id="other" type="number" inputmode="numeric" min="0">
 <label class="check" style="margin-top:10px"><input type="checkbox" id="tokyo"><span>東京都内の宿に泊まる（宿泊税を足す）</span></label>
 <div id="sw" hidden><label for="stay">泊まる日（1泊目）</label><input id="stay" type="date"><p class="sub">東京都の宿泊税は、1人1泊の宿代で決まります。<br><b>2027年3月31日まで</b>：1万円から100円、1万5千円から200円<br><b>4月1日から</b>：1万3千円から3%<br>正しくは食事代と消費税を除いた額で決まるので、目安です。</p></div>
-<button type="button" class="btn ghost" id="clear" style="margin-top:14px">数字を全部消す</button></div></form>
+</div>
+<div class="card" id="nokori"><b>この費用で、あと何回遠征できる？</b><label for="budget">遠征に使える残りのお金</label><input id="budget" type="number" inputmode="numeric" min="0"><p class="sub">もう予約した分は、引いてから入れてください。どの回も同じ費用として数えます（東京都の宿泊税が変わる4月をまたぐときは、少しずれます）。</p><div class="end" id="left" aria-live="polite"></div></div>
+<button type="button" class="btn ghost" id="clear">費用と予算の数字を全部消す</button></form>
 <h2 id="kaeri">東京の夜公演のあと、帰れる？</h2>
 <p><b>終演の目安に、駅まで行く時間を足して、それより後の列車を鉄道会社の公式で探します。</b></p>
 <div class="card"><div class="two"><div><label for="op">開演</label><input id="op" type="time" value="18:00"></div><div><label for="du">上演時間（分）</label><input id="du" type="number" inputmode="numeric" min="1" max="400" value="180"></div></div><label for="ou">終演から、乗る駅のホームまで（分）</label><input id="ou" type="number" inputmode="numeric" min="0" max="300" value="60"><p class="sub">60分は、こちらで仮に入れた数字です。席の場所・荷物・お手洗い・乗る駅で変わるので、長めに入れてください。</p><div class="end" id="end" aria-live="polite"></div></div>
 <p class="sub">上演時間は、公式の案内で「約3時間」（休憩を入れて）です。公演ごとに違うので、公式サイトのお知らせで終演の予定をご確認ください。千秋楽やその前の日は、開演の時刻が変わったり、終演後に催しがあったりします。</p>
 <div class="card"><b>前の日までに</b><ol><li>公式サイトで、その公演の終演予定を見る。</li><li>鉄道会社の公式で、<b>乗る日の</b>列車と、家の最寄り駅までの乗り継ぎを見る。</li><li>乗りたい列車を逃したとき、次があるかを見る。</li><li>余裕がなければ、泊まるか、昼の公演にする。</li></ol></div>
 <p class="sub">このページは列車の時刻を載せていません。帰れるかどうかの判定もしません。</p>
+<h2 id="rei">1泊2日の例</h2>
+<p>1日目に1回観る例です。<b>開演の時刻を選ぶと、前後の目安が出ます。</b>行き先は、このサイトの提案です。</p>
+<div class="card"><div class="two one"><div><label for="mt">劇場</label><select id="mt"><option>宝塚大劇場</option><option>東京宝塚劇場</option></select></div><div><label for="ms">開演</label><input id="ms" type="time" value="13:00"></div></div><div id="model" aria-live="polite"></div><details><summary>2日目の例</summary><div id="day2"></div></details></div>
+<details><summary>時刻の決め方と、気をつけること</summary><ul class="sub"><li>開場は、公式の案内で宝塚大劇場が開演の30分前、東京宝塚劇場が60分前の予定です。</li><li>終演は、公式の案内の「休憩を含めて約3時間」を足した目安です。公演で変わり、詳しい時間は初日の前日か当日に決まります。</li><li>ほかの行き先は、このサイトの提案です。足がつらい日や雨の日は、2日目を1つ減らしてください。</li><li>電車の時刻は載せていません。帰りの列車は、鉄道会社の公式でご確認ください。</li></ul></details>
 <h2 id="chushi">公演が中止になったとき</h2>
 <p><b>まず公式サイトで、自分の公演の日付と開演時刻を確かめます。</b></p>
 <div class="card"><ol style="margin:0"><li>公式サイトのお知らせで、中止の公演と<b>払い戻しの案内</b>を見る。方法は、公演と買い方で違います。</li><li>チケットや予約番号を残しておく。</li><li>宿の取り消し期限と、列車・飛行機の払い戻しを、出発の前に確かめる。</li><li>「@takarazuka-ticket.com」からのメールを受け取れるようにする。</li><li>払い戻しに手続きや期限があれば、カレンダーに書く。</li></ol></div>
 <ul class="sub"><li>劇場の窓口では、払い戻しできません（公式の「よくあるご質問」）。</li><li>払い戻しの手続きを忘れたときは、急いで公式の問い合わせフォームへ。</li><li>宝塚ホテルの観劇チケット付きプランで、中止が決まる前に泊まった分は、返金から引かれます。</li><li>宿代と交通費が戻るかは、宿と交通の会社にご確認ください。</li></ul>
 <div class="card"><b>遠征する公演を、これから取る方へ</b><p style="margin:6px 0 12px;font-size:15px">抽選や前売が公式に出たら、LINEでお知らせします。ここに書いた宿や費用は届きません。</p><a class="btn ghost" href="https://line.me/R/ti/p/@454lqgkx">LINEで友だち追加（無料）</a><p class="fine" style="margin:8px 0 0">すみれ手帖（非公式）から、お知らせがある日の朝に1通（急ぐものは日中にも）。全公演分が届きます。ブロックでいつでも停止できます。</p></div>
-<p class="sub tsugi">つぎに：<a href="gohan.html" style="display:inline-block;padding:10px 0">ごはんの店</a>　<a href="nimotsu.html" style="display:inline-block;padding:10px 0">荷物とロッカー</a>　<a href="cannot-go.html" style="display:inline-block;padding:10px 0">行けなくなったとき</a></p>
-<p class="fine">個人が運営する非公式の案内で、宝塚歌劇団・阪急電鉄・各ホテルとは関係ありません。広告や紹介料のリンクはありません。2027年1月1日に、宿・東京都・宝塚歌劇の公式サイトで確認しました。変わることがあるので、公演のことは<a href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイト</a>、宿のことは宿の公式サイトでもご確認ください。入れた内容は、この端末の中だけに残ります。</p>
+<p class="sub tsugi">つぎに：<a href="gohan.html" style="display:inline-block;padding:10px 0">ごはんの店</a>　<a href="nimotsu.html" style="display:inline-block;padding:10px 0">荷物とロッカー</a>　<a href="cannot-go.html" style="display:inline-block;padding:10px 0">行けなくなったとき</a>　<a href="sanpo.html" style="display:inline-block;padding:10px 0">花のみち散歩</a></p>
+<p class="fine">個人が運営する非公式の案内で、宝塚歌劇団・阪急電鉄・各ホテルとは関係ありません。広告や紹介料のリンクはありません。2027年1月1日に、宿・東京都・宝塚歌劇・内閣府（祝日）などの公式サイトで確認しました。変わることがあるので、公演のことは<a href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイト</a>、宿のことは宿の公式サイトでもご確認ください。入れた内容は、この端末の中だけに残ります。</p>
 </main>
 <script type="module">
-import { PURPOSES, pick, notesOn, isDay, freeUntil, jstToday, cancelIcs, clockAdd, tripCost } from "./scripts/ensei.mjs";
+import { PURPOSES, pick, notesOn, isDay, freeUntil, jstToday, cancelIcs, clockAdd, tripCost, tripsLeft, busyNights, modelTrip } from "./scripts/ensei.mjs";
+import { lastDays } from "./scripts/shiro.mjs";
 const $ = (i) => document.getElementById(i), KEY = "sumire-ensei", today = jstToday(), W = "日月火水木金土";
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const day = (d) => `${+d.slice(0, 4)}年${+d.slice(5, 7)}月${+d.slice(8)}日（${W[new Date(d + "T00:00:00Z").getUTCDay()]}）`, yen = (n) => Math.round(n).toLocaleString("ja-JP") + "円";
@@ -92,8 +109,27 @@ function hotels() {
 document.addEventListener("click", (e) => {
   const d = e.target.closest(".chip")?.dataset; if (!d || !(d.t || d.p)) return;
   if (d.t) S.t = d.t; else S.p = d.p;
-  save(); hotels(); document.querySelector(d.t ? `[data-t="${d.t}"]` : `[data-p="${d.p}"]`)?.focus({ preventScroll: true });
+  save(); hotels(); if (d.t) near(); document.querySelector(d.t ? `[data-t="${d.t}"]` : `[data-p="${d.p}"]`)?.focus({ preventScroll: true });
 });
+
+const sd = (d) => `${+d.slice(5, 7)}月${+d.slice(8)}日（${W[new Date(d + "T00:00:00Z").getUTCDay()]}）`;
+let runs = [];
+// 上で選んだ劇場の、いちばん近い公演を出す
+function near() { const i = runs.findIndex((r) => r.venue === S.t); if (i >= 0) $("run").value = i; nights(); }
+function nights() {
+  const r = runs[$("run").value]; if (!r) return;
+  const { nights: n, unknown } = busyNights(r, today), row = (x) => `<p class="nt${x.hot ? " hot" : ""}"><b>${sd(x.date)}</b>　${x.why.join("・")}</p>`, hot = n.filter((x) => x.hot), etc = n.filter((x) => !x.hot);
+  $("yoru").innerHTML = `<div class="card"><b>とくに早めに見たい夜（このサイトの推測）</b>${hot.map(row).join("") || "<p>これからの夜にはありません。</p>"}${etc.length ? `<details><summary>ほかに印がついた夜（${etc.length}）</summary>${etc.map(row).join("")}</details>` : ""}<p class="sub" style="margin-bottom:0">日付は、泊まる日です。</p></div>${unknown.length ? `<p class="warn">${unknown.join("年・")}年の祝日は、まだ確かめていません。祝日の前夜は「判定なし」です。</p>` : ""}${r.conflict ? `<p class="warn">日程が変わった可能性があります。公式サイトでご確認ください。</p>` : ""}`;
+}
+(async () => {
+  const load = async (f) => { const r = await fetch("data/" + f, { cache: "no-cache" }); if (!r.ok) throw 0; const j = await r.json(); return j.events ?? j.shows ?? []; };
+  const got = await Promise.allSettled([load("schedule.json"), load("friends-plan.json"), load("ticket-extra.json")]);
+  runs = lastDays(got.flatMap((x) => x.value ?? []), today).sort((a, b) => (a.start < b.start ? -1 : 1));
+  if (!runs.length) { $("run").innerHTML = "<option>出せる日程がありません</option>"; $("yoru").innerHTML = "<p>公演の日程は、公式サイトでご確認ください。</p>"; return; }
+  $("run").innerHTML = runs.map((r, i) => `<option value="${i}">${esc(r.venue)} ${esc(r.troupe)} ${+r.start.slice(5, 7)}/${+r.start.slice(8)}〜${+r.end.slice(5, 7)}/${+r.end.slice(8)}</option>`).join("");
+  $("run").disabled = false; $("run").onchange = nights; near();
+  if (got.some((x) => x.status === "rejected")) $("yoru").insertAdjacentHTML("afterend", `<p class="fine">一部の日程を読み込めませんでした。抜けがあるかもしれません。</p>`);
+})();
 
 const cur = () => ($("dy").value === "" ? null : freeUntil($("st").value, Number($("dy").value)));
 $("f").addEventListener("input", () => { const l = cur(); $("pv").innerHTML = l ? `無料で取り消せるのは <b>${day(l)}</b> まで${l < today ? "。<b>もう過ぎています。</b>" : "。"}` : ""; });
@@ -113,22 +149,32 @@ $("list").addEventListener("click", (e) => {
   const u = URL.createObjectURL(new Blob([cancelIcs(S.memos)], { type: "text/calendar;charset=utf-8" })), a = document.createElement("a"); a.href = u; a.download = "yado-kigen.ics"; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1e4);
 });
 
-const ids = ["fare", "hotel", "nights", "ticket", "shows", "other", "stay"];
+const ids = ["fare", "hotel", "nights", "ticket", "shows", "other", "stay", "budget"];
 if (S.cost) { for (const i of ids) if (S.cost[i] != null) $(i).value = S.cost[i]; $("tokyo").checked = !!S.cost.tokyo; }
 function cost() {
   const v = Object.fromEntries(ids.map((i) => [i, $(i).value])); v.tokyo = $("tokyo").checked; $("sw").hidden = !v.tokyo;
   const r = tripCost(v); $("total").textContent = yen(r.total);
   $("parts").innerHTML = Object.entries(r.parts).filter((x) => x[1]).map(([k, n]) => `<div class="sub">${k}　${yen(n)}</div>`).join("") + (v.tokyo && !v.stay ? `<div class="sub">泊まる日を入れると、宿泊税を足します。</div>` : "");
+  const t = tripsLeft(v.budget, r.total);
+  $("left").innerHTML = !t ? (r.total ? "残りのお金を入れてください。" : "上の費用を入れると、回数が出ます。") : t.trips ? `<b class="l">遠征 あと${t.trips}回</b>${+v.shows > 1 ? `（観劇は${t.trips * Math.floor(+v.shows)}回）` : ""}<br><span class="sub">遠征1回${yen(r.total)}として。行ったあとの残りは${yen(t.left)}</span>` : `<b class="l">遠征 あと0回</b><br><span class="sub">遠征1回${yen(r.total)}には、${yen(t.short)}足りません。</span>`;
   S.cost = v; save();
 }
 $("c").addEventListener("input", cost); $("c").addEventListener("submit", (e) => e.preventDefault());
-$("clear").onclick = () => { if (!confirm("費用の数字を全部消しますか？")) return; $("c").reset(); cost(); };
+$("clear").onclick = () => { if (!confirm("費用と予算の数字を全部消しますか？")) return; $("c").reset(); cost(); };
 
 function end() {
   const du = +$("du").value, ou = $("ou").value === "" ? NaN : +$("ou").value, a = du > 0 ? clockAdd($("op").value, du) : null, b = a && clockAdd($("op").value, du + ou), t = (x) => `${x.next ? "翌日の" : ""}${x.time}`;
   $("end").innerHTML = b ? `終演の目安　<b>${t(a)}</b><br>ホームに着く目安　<b class="l">${t(b)}</b>` : "数字を入れてください。";
 }
 for (const i of ["op", "du", "ou"]) $(i).addEventListener("input", end);
-hotels(); memos(); cost(); end();
+
+function model() {
+  const m = modelTrip($("mt").value, $("ms").value), dl = (l) => `<dl class="plan">${l.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
+  $("model").innerHTML = m ? `<h3>1日目</h3>${dl(m.day1)}` : "<p>開演の時刻を、9時から20時の間で入れてください。</p>";
+  if (m) $("day2").innerHTML = dl(m.day2) + ($("mt").value === "東京宝塚劇場" ? `<p class="sub">日比谷公園は、一部で工事をしています（2027年1月1日確認）。</p>` : today < "2027-03-05" ? `<p class="warn">手塚治虫記念館は、工事のため2027年3月4日まで休館です。3月5日に再開の予定です。</p>` : "");
+  $("day2").parentElement.hidden = !m;
+}
+for (const i of ["mt", "ms"]) $(i).addEventListener("input", model);
+hotels(); memos(); cost(); end(); model();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5af334d95d7d4a189152cf5d3066f963"}'></script><!-- End Cloudflare Web Analytics --></body></html>

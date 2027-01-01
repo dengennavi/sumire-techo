@@ -18,3 +18,16 @@ test("案内の分かれ目", () => {
   assert.equal(advice([t], "2027-01-31"), "tokyo"); assert.equal(advice([t], "2027-02-01"), "soon"); assert.equal(advice([o], "2027-01-01"), "main");
   assert.equal(advice([t, o], "2027-01-01"), "both"); assert.equal(advice([], "2027-01-01"), "");
 });
+test("劇場名の書き方が違っても、同じ劇場は1つにまとめ、遅いほうの終わりを使う", () => {
+  const l = [ev("東京国際フォーラム ホールC", "2027-02-07", "2027-02-18"), ev("東京国際フォーラム", "2027-02-07", "2027-02-19"), ev("東京建物 Brillia HALL（豊島区立芸術文化劇場）", "2027-02-09", "2027-02-18"), ev("東京建物 Brillia HALL", "2027-02-09", "2027-02-18"), ev("梅田芸術劇場メインホール", "2027-02-10", "2027-02-20"), ev("梅田芸術劇場シアター・ドラマシティ", "2027-02-10", "2027-02-20")];
+  assert.deepEqual(runningNow(l, "花組", "2027-02-15").map((x) => x.end), ["2027-02-19", "2027-02-18", "2027-02-20", "2027-02-20"]);
+});
+test("今のデータ：1月7日の雪組は2劇場、2月15日の星組は2劇場", () => {
+  const j = (f) => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url))), l = [...j("schedule").events, ...j("friends-plan").events, ...j("ticket-extra").shows];
+  assert.equal(runningNow(l, "雪組", "2027-01-07").length, 2); assert.equal(runningNow(l, "星組", "2027-02-15").length, 2);
+});
+test("トークイベントや文化祭は、公演として出さない", () => {
+  const j = (f) => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url))), l = [...j("schedule").events, ...j("friends-plan").events, ...j("ticket-extra").shows], v = (t, d) => runningNow(l, t, d).map((x) => x.venue);
+  assert.deepEqual(v("花組", "2027-01-21"), ["東京宝塚劇場"]); assert.deepEqual(v("月組", "2027-01-12"), ["宝塚大劇場"]); assert.deepEqual(v("宙組", "2027-02-09"), ["宝塚大劇場"]);
+  assert.deepEqual(runningNow([{ ...ev("宝塚バウホール", "2027-02-19", "2027-02-21"), show: "『文化祭』" }], "花組", "2027-02-20"), []);
+});

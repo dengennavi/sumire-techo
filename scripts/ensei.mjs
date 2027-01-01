@@ -1,4 +1,5 @@
 // 遠征の宿と費用（画面は ensei.html）。日付は "YYYY-MM-DD"（日本の暦）
+import { dayPlan } from "./hajimete.mjs";
 const DAY = 864e5;
 export const isDay = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s ?? "") && !Number.isNaN(Date.parse(s + "T00:00:00Z")) && new Date(s + "T00:00:00Z").toISOString().slice(0, 10) === s;
 export const addDays = (d, n) => new Date(Date.parse(d + "T00:00:00Z") + n * DAY).toISOString().slice(0, 10);
@@ -74,4 +75,46 @@ export function tripCost(o) {
   const parts = { 交通: n0(o.fare), 宿: hotel * nights, チケット: n0(o.ticket) * Math.floor(n0(o.shows)), "食事・グッズなど": n0(o.other) };
   if (o.tokyo && isDay(o.stay)) { let tax = 0; for (let i = 0; i < nights; i++) tax += tokyoTax(hotel, addDays(o.stay, i)); if (tax) parts["東京都の宿泊税（目安）"] = tax; }
   return { parts, total: Object.values(parts).reduce((a, b) => a + b, 0) };
+}
+// 残りの予算で、同じ費用の遠征にあと何回行けるか。予算が空のときと、1回の費用が0円のときは null。short=1回分に足りない額
+export function tripsLeft(budget, cost) {
+  if (budget === "" || budget == null || !(+budget >= 0) || !(n0(cost) > 0)) return null;
+  const trips = Math.floor(+budget / +cost);
+  return { trips, left: +budget - trips * +cost, short: trips ? 0 : +cost - +budget };
+}
+
+// 内閣府「国民の祝日」CSV（2027-01-01確認）で確かめた年だけ。無い年は判定しない（null）
+export const HOLIDAYS = { 2027: ["01-01", "01-11", "02-11", "02-23", "03-21", "03-22", "04-29", "05-03", "05-04", "05-05", "07-19", "08-11", "09-20", "09-23", "10-11", "11-03", "11-23"] };
+export const isHoliday = (d) => HOLIDAYS[d.slice(0, 4)]?.includes(d.slice(5)) ?? null;
+// 宿が高くなりそうな夜（泊まる日）。このサイトの推測で、料金や空室ではない。run={start,end}
+// hot=千秋楽の前夜か、理由が2つ以上。unknown=祝日を判定できない夜がある年
+export function busyNights(run, today) {
+  const nights = [], unknown = new Set();
+  for (let d = addDays(run.start, -1); d < run.end; d = addDays(d, 1)) {
+    if (d < today) continue;
+    const next = addDays(d, 1), sat = new Date(d + "T00:00:00Z").getUTCDay() === 6, hol = isHoliday(next), last = next === run.end, why = [];
+    if (hol === null) unknown.add(next.slice(0, 4));
+    if (last) why.push("千秋楽の前夜");
+    if (next === run.start) why.push("初日の前夜");
+    if (d === run.start) why.push("初日の夜");
+    if (sat) why.push("土曜"); else if (hol) why.push("祝日の前夜");
+    if (why.length) nights.push({ date: d, why, hot: last || why.length > 1 });
+  }
+  return { nights, unknown: [...unknown] };
+}
+
+// 1泊2日の例。開場と上演時間は公式の案内（hajimete.mjs）、ほかはこのサイトの提案。[時刻か時間帯, すること]
+export function modelTrip(theater, start) {
+  const p = HOTELS[theater] && start >= "09:00" && start <= "20:00" ? dayPlan(theater, start) : null;
+  if (!p) return null;
+  const east = theater === "東京宝塚劇場", night = start >= "17:00", early = start < "12:00";
+  return {
+    day1: [
+      ["観る前", "宿に荷物を預ける（できるかは宿に確認）。" + (early ? "お昼は、終演のあとに。" : night ? "早めの夕食をすませる。" : "早めのお昼をすませる。")],
+      [p.open, "開場の予定"], [p.start, "開演"], [p.end + "ごろ", "終演の目安"],
+      ["終演のあと", night ? "そのまま宿へ。買い物は2日目に。" : early ? (east ? "有楽町か銀座で、遅めのお昼。" : "遅めのお昼のあと、花のみちを通って宿のほうへ。") : east ? "有楽町か銀座で夕食。店は先に決めておく。" : "花のみちを通って宿のほうへ。夕食の店は先に決めておく。"],
+    ],
+    day2: east ? [["朝", "日比谷公園か皇居外苑を散歩"], ["昼", "銀座で買い物と食事"], ["午後", "宿で荷物を受け取って、駅へ"]]
+      : [["朝", "武庫川のそばを散歩"], ["午前", "劇場の中の「宝塚歌劇の殿堂」（800円）。9時30分か10時から、17時まで（11時公演だけの日は15時30分まで）。入館券は閉まる15分前まで。劇場の休演日は休み。月曜はほとんど休演日なので、日曜に観るなら1日目" + (start >= "14:00" ? "の、観る前に" : "に")], ["昼", "食事とおみやげ。荷物を受け取って、駅へ"]],
+  };
 }

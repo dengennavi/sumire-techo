@@ -48,3 +48,33 @@ export function oneCard(v = {}) {
   return { plan: !!v.plan, date: ISO.test(v.date) ? v.date : "", troupe: TROUPES[v.troupe] || "", title: h("title"), theater: h("theater"), note: h("note"), hid: ["title", "theater", "note"].some((k) => h(k) !== t(k)) };
 }
 export const choices = (log) => entries(log).sort((a, b) => b.date.localeCompare(a.date)).map((x) => ({ title: x.title || "", date: x.date, troupe: x.troupe || "", theater: x.theater === "その他" ? "" : x.theater || "", plan: !!x.planned, memo: x.memo || "" }));
+
+// 節目のカード。観た記録だけを古い順に数える。予定と、まだ来ていない日は数えない
+export const STEPS = [10, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
+const seen = (log, today) => watched(log).filter((x) => x.date <= today);
+export function mileInfo(log, today) {
+  const count = seen(log, today).length, next = STEPS.find((n) => n > count) || 0;
+  return { count, reached: STEPS.filter((n) => n <= count), next, left: next ? next - count : 0, late: entries(log).filter((x) => x.planned && x.date < today).length };
+}
+// 手で直したときは、そのときの回数も一緒に残す。あとで記録が増えても、別の回のカードに出さないため
+export function editMile(log, today, v, key, value) {
+  const c = mileCard(log, today, v), out = { ...v };
+  if (c.n) out.n = c.n;
+  if (c.n && key !== "word") { out.title = out.title ?? c.title; out.date = out.date ?? c.date; } // 公演名と日にちは組で残す
+  return { ...out, [key]: value };
+}
+const hasN = (v) => Number(v.n) >= 1;
+// 開いたとき。回数の無い保存は、公演名と日にちが何回目の分か分からないので使わず、ひとことだけ残す
+export function openMile(v) {
+  const o = v && typeof v === "object" && !Array.isArray(v) ? v : {};
+  return hasN(o) ? o : o.word ? { word: o.word } : {};
+}
+// 回数を変える。公演名と日にちは手帖から入れ直す。keep は、回数より先に公演名を書いた人の文字を残すとき
+export const numMile = (v, n, keep) => (keep ? { ...v, n } : { n, word: v.word || "" });
+// v.n・v.title・v.date は手で直した分。title と date は、空の文字なら「出さない」、無ければ手帖から入れる
+export function mileCard(log, today, v) {
+  v = v || {};
+  const list = seen(log, today), typed = Math.floor(Number(v.n)), n = typed >= 1 ? Math.min(typed, 999) : STEPS.filter((s) => s <= list.length).at(-1) || 0;
+  const at = n ? list[n - 1] : null, raw = String(v.title ?? at?.title ?? "").trim(), day = v.date ?? at?.date ?? "", word = String(v.word ?? "").trim();
+  return { n, fromLog: !!at, title: hideSeatPrice(raw), date: ISO.test(day) ? day : "", word: hideSeatPrice(word), hid: hideSeatPrice(raw) !== raw || hideSeatPrice(word) !== word };
+}

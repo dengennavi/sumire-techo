@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>花のみち半日散歩｜宝塚大劇場の前後に歩く順番｜すみれ手帖</title>
+<meta name="description" content="宝塚大劇場の開演前と終演後に歩ける散歩。日にちと使える時間（1時間・2時間・半日）を選ぶと、休館日をよけて回る順番が出ます。開館時間と料金も。">
+<meta name="theme-color" content="#7b4fc9">
+<link rel="canonical" href="https://dengennavi.github.io/sumire-techo/sanpo.html">
+<meta property="og:type" content="website"><meta property="og:title" content="花のみち半日散歩"><meta property="og:description" content="日にちと使える時間を選ぶと、休館日をよけて回る順番が出ます。"><meta property="og:url" content="https://dengennavi.github.io/sumire-techo/sanpo.html"><meta property="og:image" content="https://dengennavi.github.io/sumire-techo/og.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+h1,h2,h3,b{overflow-wrap:anywhere}
+.sub{color:var(--muted);font-size:15px;margin:6px 0 0}
+.fine{font-size:14px;color:var(--muted)}
+.chip{min-height:44px;padding:8px 14px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.q{display:block;margin-top:14px;font-weight:700}.q:first-child{margin-top:0}
+.warn{font-size:15px;margin:10px 0}
+#walk{list-style:none;padding:0;margin:14px 0 0}
+#walk li{display:grid;grid-template-columns:3.6em 1fr;gap:0 10px;padding:12px 0;border-top:1px solid var(--line)}
+#walk li>div{min-width:0}
+#walk .t{font-weight:700;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+#walk p{margin:4px 0 0;font-size:15px}
+#walk a{display:inline-block;padding:10px 0}
+#skip p{margin:6px 0;font-size:15px}
+.place h3{margin:0;font-size:18px}
+.place dl{display:grid;grid-template-columns:4.6em 1fr;gap:4px 8px;font-size:15px;margin:10px 0}
+.place dl dt{margin:0;color:var(--muted);font-weight:400}
+.place dl dd{color:var(--ink);min-width:0}
+@media (prefers-color-scheme:dark){:root{--accent-ink:#c3a6f5}}
+</style></head>
+<body style="padding-bottom:24px"><main>
+<p><a href="./">← すみれ手帖</a></p>
+<h1>花のみち半日散歩</h1>
+<p>宝塚大劇場の前後に。日にちと時間を選ぶと、休みの場所をよけて、回る順番が出ます。</p>
+<div class="card">
+<label class="q" for="day">行く日</label><input type="date" id="day" style="min-width:0">
+<p class="sub" id="show"></p>
+<b class="q" id="q1">使える時間</b><div class="row" id="len" role="group" aria-labelledby="q1"></div>
+<b class="q" id="q2">歩き始め</b><div class="row" id="start" role="group" aria-labelledby="q2"></div>
+</div>
+<div id="out" aria-live="polite"><p class="muted">読み込み中…</p></div>
+<noscript><p>順番を出すには、JavaScriptを使える設定が必要です。</p></noscript>
+<p><a class="btn ghost" href="gohan.html">観劇の日のごはん（店をさがす）</a></p>
+<div id="newsbox"><h2>お知らせ</h2><div class="card" id="news"></div></div>
+<h2>開館時間と料金</h2>
+<div id="places"></div>
+<h2>歩く時間の目安</h2>
+<div class="card"><b>各施設の公式に書いてある時間</b>
+<ul style="padding-left:1.4em;margin:8px 0"><li>宝塚駅から宝塚大劇場：約10分</li><li>宝塚駅から花のみちを通って手塚治虫記念館：約10分</li><li>宝塚駅から文化芸術センター：11分</li><li>宝塚駅から文化創造館（すみれ♪ミュージアム）：約15分</li><li>宝塚南口駅から：手塚治虫記念館 約7分、文化芸術センター 6分、文化創造館 約10分</li></ul>
+<p class="sub">文化創造館へは、花のみちを東へ進み、手塚治虫記念館を過ぎて、さくら橋を渡ります。</p>
+<p class="sub">車いすやベビーカーでは、もっと長くかかることがあります。花のみちと橋の段差は、確かめていません。劇場の中の段差・お手洗いは<a href="gekijo.html" style="display:inline-block;padding:10px 0">段差・車いす・お手洗いの案内</a>へ。</p></div>
+<details class="card"><summary style="min-height:44px;display:flex;align-items:center">順番の決め方</summary>
+<p>順番と時刻は、<b>このサイトで組んだ例</b>です。公式のコースではありません。実際に歩いて計った時間でもありません。</p>
+<p>こちらで決めた目安：花のみち25分、殿堂40分、すみれ♪ミュージアム35分、手塚治虫記念館60分、庭園15分、橋10分、ごはん45分。場所のあいだは5〜15分です。</p>
+<p>終演は、公式の案内「休憩を含めて約3時間」に、客席を出る10分を足しています。公演ごとに違います。</p></details>
+<div class="card"><b>観る日がこれから決まる方へ</b><p style="margin:6px 0 12px;font-size:15px">抽選や前売のお知らせをLINEで受け取れます。日が決まったら、またここで順番を出してください。</p><a class="btn ghost" href="https://line.me/R/ti/p/@454lqgkx">LINEで友だち追加（無料）</a><p class="fine" style="margin:8px 0 0">すみれ手帖（非公式）から、お知らせがある日の朝に1通（急ぐものは日中にも）。全公演分が届きます。ブロックでいつでも停止できます。</p></div>
+<p class="sub tsugi">つぎに：<a href="gohan.html" style="display:inline-block;padding:10px 0">ごはんの店</a>　<a href="nimotsu.html" style="display:inline-block;padding:10px 0">荷物とロッカー</a>　<a href="ensei.html" style="display:inline-block;padding:10px 0">遠征の宿と費用</a></p>
+<p class="fine">個人が運営する非公式の案内で、宝塚歌劇団・阪急電鉄や、載せた施設とは関係ありません。広告や紹介料のリンクはありません。開館時間・休館日・料金・公演の日程は、2027年1月1日に各施設の公式ページで確認しました。変わることがあるので、行く前に公式でご確認ください。公演のことは<a href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイト</a>へ。選んだ内容は保存しません。</p>
+</main>
+<script type="module">
+import { PLACES, LENGTHS, LAST_DAY, course, startsOn, showDay, notesOn, staleDays, isDay, jstToday, jstMin, isPast, toStr } from "./scripts/sanpo.mjs";
+const $ = (i) => document.getElementById(i), today = jstToday(), W = "日月火水木金土";
+const jp = (d) => `${+d.slice(5, 7)}月${+d.slice(8)}日（${W[new Date(d).getUTCDay()]}）`, hm = (t) => t.replace(":00", "時").replace(/:(\d\d)$/, "時$1分");
+const s = { day: today, len: "h2", start: "am" };
+$("day").min = today; $("day").max = LAST_DAY; $("day").value = today <= LAST_DAY ? today : "";
+const chips = (list, k) => list.map((x) => `<button type="button" class="chip" data-k="${k}" data-v="${x.id}" aria-pressed="${x.id === s[k]}">${x.label}</button>`).join("");
+const long = (n) => `${n >= 60 ? `${Math.floor(n / 60)}時間` : ""}${n % 60 ? `${n % 60}分` : ""}`;
+
+function places(d) {
+  $("places").innerHTML = ["dendo", "sumire", "arts", "tezuka"].map((k) => { const p = PLACES[k], off = p.off(d); return `<div class="card place"><h3>${p.name}</h3>${off ? `<p class="warn">${jp(d)}：${off}</p>` : ""}<dl><dt>時間</dt><dd>${p.hours}</dd><dt>休み</dt><dd>${p.closed}</dd><dt>料金</dt><dd>${p.fee(d)}</dd>${p.access ? `<dt>設備</dt><dd>${p.access}</dd>` : ""}${p.note ? `<dt>注意</dt><dd>${p.note}</dd>` : ""}</dl><a class="btn ghost" href="${p.u}" rel="nofollow noopener">${p.link}</a></div>`; }).join("");
+}
+function draw() {
+  const ok = isDay(s.day) && s.day >= today && s.day <= LAST_DAY;
+  if (!ok) { $("show").textContent = ""; $("len").innerHTML = chips(LENGTHS, "len"); $("start").innerHTML = ""; $("out").innerHTML = `<p class="warn">${today > LAST_DAY ? "この案内は、情報が古くなったため順番を出していません。" : `行く日を、今日から${jp(LAST_DAY)}までの間で選んでください。`}</p>`; places(today); return; }
+  const day = showDay(s.day), starts = startsOn(s.day);
+  if (!starts.some((x) => x.id === s.start)) s.start = "am";
+  $("show").textContent = day.gap ? "公演の入れかえの期間です（大劇場の公演なし）。" : day.off ? "大劇場は休演日です。" : day.known ? `大劇場の開演：${day.label}${day.farewell ? `。${hm(day.farewell)}公演のあとにサヨナラショーがあり、終演が遅くなります。${day.farewell === "13:00" ? "そのため、終演後の順番は出していません。" : ""}` : ""}${day.times.includes("12:00") ? "。この日は、終演後の順番を用意していません。" : ""}` : "この日の大劇場の公演日程は、まだ確かめていません。公式でご確認ください。";
+  $("len").innerHTML = chips(LENGTHS, "len"); $("start").innerHTML = chips(starts, "start");
+  const r = course(s.day, s.start, s.len), n = r.end - r.start, max = LENGTHS.find((x) => x.id === s.len).min;
+  const li = r.stops.map((x) => { const p = PLACES[x.id]; return `<li><span class="t">${toStr(x.from)}</span><div><b>${p.name}</b>（${x.to - x.from}分）${x.walk ? `<p class="fine">前の場所から歩いて${x.walk}分ほど（目安）</p>` : ""}<p>${p.what}</p>${p.fee ? `<p class="fine">${p.fee(s.day)}</p>` : ""}${x.id === "rest" ? `<a href="gohan.html">店をさがす</a>` : ""}</div></li>`; }).join("");
+  const warn = r.next.late.length ? `<p class="warn">${r.next.late.map(hm).join("と")}の開演には間に合いません（開演30分前に劇場へ着く計算）。${r.next.ok.length ? `${r.next.ok.map(hm).join("と")}の開演には間に合います。` : s.len === "h1" ? "散歩は終演後にするか、別の日にしてください。" : "使える時間を短くするか、終演後にしてください。"}</p>` : "";
+  const past = isPast(s.day, s.start, today, jstMin()) ? `<p class="warn">今日の${toStr(r.start)}は、もう過ぎています。この順番は、これから歩く時刻に合っていません。別の歩き始めか、別の日を選んでください。</p>` : "";
+  const guess = starts.find((x) => x.id === s.start).guess ? `<p class="warn">この日の1回目は貸切公演で、開演の時刻は公表されていません。11時に始まるとして計算した目安です。</p>` : s.start === "am" && day.codes[0] === "k" ? `<p class="warn">この日の1回目は貸切公演で、時刻は公表されていません。観る方は、開演に間に合うかご自分でお確かめください。</p>` : "";
+  const shut = r.out.filter((x) => !x.time);
+  $("out").innerHTML = `<div class="card count"><b>${toStr(r.start)} ${r.startAt} → ${toStr(r.end)}ごろ ${r.endAt}</b><p class="sub">およそ${long(n)}。時刻はこのサイトで組んだ例です。</p>${past}${guess}${warn}${n < max - 45 ? `<p class="warn">この日のこの時間は、入れる場所が少なめです。残りは、ゆっくり歩く時間やお茶の時間に。</p>` : ""}<ol id="walk">${li}<li><span class="t">${toStr(r.end)}</span><div><b>${r.endAt}に着く</b>${r.back ? `<p class="fine">前の場所から歩いて${r.back}分ほど（目安）</p>` : ""}${r.endAt === "宝塚大劇場" ? `<p class="fine">宝塚駅へ戻るときは、歩いて約10分です（公式の案内）。</p>` : ""}</div></li></ol></div>`
+    + (s.start === "a13" ? `<p class="warn">夕方から歩く順番です。暗くなってきたら、駅へまっすぐ戻ってください。</p>` : "")
+    + (shut.length ? `<div class="card" id="skip"><b>今回は入れなかった場所</b>${shut.map((x) => `<p><b>${PLACES[x.id].name}</b>：${x.why}</p>`).join("")}</div>` : "");
+  places(s.day);
+}
+document.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; s[b.dataset.k] = b.dataset.v; draw(); document.querySelector(`[data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`)?.focus({ preventScroll: true }); });
+$("day").onchange = (e) => { s.day = e.target.value; draw(); };
+const news = notesOn(today), old = staleDays(today);
+if (old >= 45) news.unshift(`情報を確認してから${old}日たっています。変わっているおそれがあるので、公式でご確認ください。`);
+$("news").innerHTML = news.map((t) => `<p style="margin:8px 0;font-size:15px">・${t}</p>`).join(""); $("newsbox").hidden = !news.length;
+document.addEventListener("visibilitychange", () => { if (!document.hidden) draw(); });
+draw();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5af334d95d7d4a189152cf5d3066f963"}'></script><!-- End Cloudflare Web Analytics --></body></html>

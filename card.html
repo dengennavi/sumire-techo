@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>私の観劇を1枚の画像に｜すみれ手帖</title>
-<meta name="description" content="宝塚歌劇の観劇の思い出を、1枚の画像にします。1年のまとめと、1回分のカード。入力は端末の中だけで、座席や金額は使いません。">
+<meta name="description" content="宝塚歌劇の観劇の思い出を、1枚の画像にします。1年のまとめ、1回分のカード、10回・50回などの節目のカード。入力は端末の中だけで、座席や金額は使いません。">
 <meta name="theme-color" content="#7b4fc9">
 <link rel="canonical" href="https://dengennavi.github.io/sumire-techo/card.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -19,7 +19,7 @@
 <p><a href="./">← すみれ手帖</a></p>
 <h1>私の観劇を1枚の画像に</h1>
 <p>書いて、保存するだけ。<b>座席と金額の欄はありません。</b></p>
-<div class="row kinds"><button class="chip" data-k="year">1年のまとめ</button><button class="chip" data-k="one">1回分のカード</button></div>
+<div class="row kinds"><button class="chip" data-k="year">1年のまとめ</button><button class="chip" data-k="one">1回分のカード</button><button class="chip" data-k="mile">節目のカード</button></div>
 <div class="card" id="year">
 <label for="y" style="margin-top:0">年</label><select id="y"></select>
 <p class="fine" id="from" style="margin:6px 0 0"></p>
@@ -38,6 +38,15 @@
 <p class="fine" style="margin:4px 0 0">まだ観ていない人もいます。結末は書かないのがおすすめです。</p>
 <p id="memoP" hidden><button class="btn ghost sm" id="memo">手帖のメモを入れる</button></p>
 </div>
+<div class="card" id="mile" hidden>
+<p id="mfrom" style="margin:0"></p>
+<label for="mn">何回目のカード？</label><div class="row" id="steps" role="group" aria-label="節目の回数"></div>
+<input type="number" id="mn" min="1" max="999" inputmode="numeric" style="margin-top:8px">
+<p class="fine" style="margin:4px 0 0">公演名と日にちは、手帖の記録を古い順に数えて入れています（同じ日の2回は書いた順）。書いていない分があるときは、それも直してください。回数を変えると、直した公演名と日にちは手帖のものに戻ります。手帖の記録は変わりません。</p>
+<label for="mtitle">その回に観た公演（なくてもよい）</label><input type="text" id="mtitle" maxlength="80" autocomplete="off">
+<label for="mdate">日にち（なくてもよい）</label><input type="date" id="mdate">
+<label for="mword">ひとこと（なくてもよい）</label><input type="text" id="mword" maxlength="60" autocomplete="off">
+</div>
 <img id="pic" alt="" width="1080" height="1350">
 <p class="warn" id="hid" hidden>座席か金額のように見える文字を「〇〇」に変えました。</p>
 <p class="warn" id="cut" hidden>文字が入りきらず、終わりを「…」にしました。</p>
@@ -49,13 +58,15 @@
 <p class="fine">個人が運営する非公式のページで、宝塚歌劇団・阪急電鉄とは関係ありません。画面の動きの確認日：2027年1月1日。</p>
 </main>
 <script type="module">
-import { TROUPES, parseState, watched, allYears, defaultYear, yearCard, oneCard, choices, stillPlanned, countOf } from "./scripts/card.mjs";
+import { TROUPES, parseState, watched, allYears, defaultYear, yearCard, oneCard, choices, stillPlanned, countOf, STEPS, mileInfo, mileCard, editMile, openMile, numMile } from "./scripts/card.mjs";
 const $ = (s) => document.querySelector(s), esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const read = (k) => { try { return parseState(localStorage.getItem(k)); } catch { return {}; } };
 const log = read("sumire-techo-v1").log, KEY = "sumire-card", today = new Date().toLocaleDateString("sv-SE");
-const st = { kind: "year", years: {}, one: {}, ...read(KEY) };
+const st = { kind: "year", years: {}, one: {}, mile: {}, ...read(KEY) };
 if (!st.years || typeof st.years !== "object") st.years = {};
 if (!st.one || typeof st.one !== "object") st.one = {};
+st.mile = openMile(st.mile);
+let early = false; // 回数が決まる前に、公演名か日にちを書いた
 let year = defaultYear(log, today), name = "kangeki.png", blob = null, turn = 0, timer = 0, url = "";
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { $("#msg").textContent = "この端末に保存できませんでした。画面を閉じると、書いた内容は消えます。"; } };
 const jdate = (d) => { const [y, m, n] = String(d || "").split("-"); return n ? `${+y}年${+m}月${+n}日` : ""; };
@@ -120,10 +131,26 @@ function drawOne() {
   if (empty) sample();
   name = `kangeki-${c.date || "card"}.png`; return { ready: !empty, hid: c.hid, alt: empty ? "画像の見本" : `${c.plan ? "これから観ます" : "観ました"}。${c.title}。${c.note}` };
 }
+function drawMile() {
+  const c = mileCard(log, today, st.mile), empty = !c.n, n = String(c.n || 10); base();
+  txt("観劇", W / 2, 190, 64, 700, gold, "center");
+  // 数字と「回」をまとめて中央へ。両わきに電球の飾り（自作の図形）
+  g.font = `800 250px ${F}`; const nw = g.measureText(n).width; g.font = `700 80px ${F}`; const kw = g.measureText("回").width, x = (W - nw - 16 - kw) / 2;
+  txt(n, x, 430, 250, 800); txt("回", x + nw + 16, 430, 80);
+  for (const side of [-1, 1]) for (let i = 0; i < 7; i++) { const a = ((i - 3) * 15 * Math.PI) / 180; g.beginPath(); g.arc(W / 2 + side * Math.cos(a) * 420, 340 + Math.sin(a) * 220, i === 3 ? 13 : 8, 0, 7); g.fillStyle = i % 2 ? gold : "#ff9ec4"; g.fill(); }
+  g.fillStyle = "#d9b95b"; g.fillRect(100, 510, 880, 3);
+  let y = 580; const title = empty ? "公演名がここに入ります" : c.title;
+  if (title) { txt("この回に観た公演", 100, y, 32, 500, pale); y = wrap(title, y + 62, 46, 2) + 4; }
+  if (c.date) { txt(jdate(c.date), 100, y, 32, 500, pale); y += 62; }
+  if (c.word) y = wrap(c.word, y + (title || c.date ? 22 : 20), 44, 3, 500);
+  stairs(y - 30);
+  if (empty) sample();
+  name = `kangeki-${n}kai.png`; return { ready: !empty, hid: c.hid, alt: empty ? "画像の見本" : ["観劇" + n + "回", c.title, jdate(c.date), c.word].filter(Boolean).join("。") };
+}
 function paint() {
-  cut = false; const r = st.kind === "year" ? drawYear() : drawOne(), t = ++turn;
+  cut = false; const r = st.kind === "year" ? drawYear() : st.kind === "mile" ? drawMile() : drawOne(), t = ++turn;
   $("#hid").hidden = !r.hid; $("#cut").hidden = !cut; $("#pic").alt = r.alt; blob = null; $("#save").disabled = true;
-  $("#save").textContent = r.ready ? "画像を保存・送る" : st.kind === "year" ? "回数を入れると保存できます" : "公演名を入れると保存できます"; $("#save").style.opacity = r.ready ? 1 : 0.6;
+  $("#save").textContent = r.ready ? "画像を保存・送る" : st.kind !== "one" ? "回数を入れると保存できます" : "公演名を入れると保存できます"; $("#save").style.opacity = r.ready ? 1 : 0.6;
   cv.toBlob((b) => { if (t !== turn || !b) return; const old = url; $("#pic").src = url = URL.createObjectURL(b); if (old) URL.revokeObjectURL(old); if (r.ready) { blob = b; $("#save").disabled = false; } });
 }
 const later = () => { clearTimeout(timer); blob = null; $("#save").disabled = true; timer = setTimeout(paint, 200); };
@@ -140,8 +167,16 @@ function fillOne() {
   document.querySelectorAll("[data-w]").forEach((b) => b.setAttribute("aria-pressed", (b.dataset.w === "plan") === plan));
   $("#noteL").textContent = plan ? "楽しみなこと（なくてもよい）" : "感想（なくてもよい）"; $("#memoP").hidden = !list[$("#pick").value]?.memo;
 }
+function fillMile() {
+  const i = mileInfo(log, today), c = mileCard(log, today, st.mile);
+  $("#mfrom").innerHTML = (i.count ? `観劇手帖に、観た記録が<b>${i.count}回</b>あります。` : "観劇手帖に、観た記録はまだありません。下に回数を書けば作れます。") + (i.count && i.next ? `${i.next}回まで、あと${i.left}回です。` : "") + (i.late ? `<br><span class="fine">日にちが過ぎた「予定」が${i.late}件あります。回数には入れていません。</span>` : "");
+  $("#steps").innerHTML = [...new Set([...STEPS.slice(0, 3), ...i.reached])].map((n) => `<button class="chip" data-n="${n}" aria-pressed="${n === c.n}">${n}回</button>`).join("");
+  const at = document.activeElement, put = (k, v) => { if ($(k) !== at) $(k).value = v; };
+  put("#mn", c.n || ""); put("#mtitle", st.mile.title ?? (c.fromLog ? c.title : "")); put("#mdate", c.date); put("#mword", st.mile.word || "");
+}
+const setN = (n) => { st.mile = numMile(st.mile, n, early); save(); fillMile(); };
 function show(k) {
-  st.kind = k === "one" ? "one" : "year"; $("#year").hidden = st.kind !== "year"; $("#one").hidden = st.kind !== "one"; $("#msg").textContent = "";
+  st.kind = ["one", "mile"].includes(k) ? k : "year"; for (const x of ["year", "one", "mile"]) $("#" + x).hidden = st.kind !== x; $("#msg").textContent = "";
   document.querySelectorAll("[data-k]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === st.kind)); clearTimeout(timer); paint();
 }
 $("#y").innerHTML = allYears(log, today).map((y) => `<option${y === year ? " selected" : ""}>${y}</option>`).join("");
@@ -151,6 +186,10 @@ $("#pick").innerHTML = `<option value="">選ばずに書く</option>` + list.map
 $("#y").onchange = (e) => { year = e.target.value; fillYear(); paint(); };
 ["count", "best", "word"].forEach((k) => ($("#" + k).oninput = setYear));
 F1.forEach((k) => ($("#" + k).oninput = (e) => { st.one[k] = e.target.value; save(); later(); }));
+$("#steps").onclick = (e) => { const n = e.target.dataset.n; if (!n) return; setN(+n); early = false; paint(); $(`#steps [data-n="${n}"]`)?.focus(); };
+$("#mn").oninput = (e) => { setN(e.target.value); later(); };
+$("#mn").onchange = () => { if (+st.mile.n >= 1) early = false; }; // 「1」「10」と打つ途中では消さない
+for (const k of ["title", "date", "word"]) $("#m" + k).oninput = (e) => { st.mile = editMile(log, today, st.mile, k, e.target.value); if (k !== "word" && !(+st.mile.n >= 1)) early = true; save(); fillMile(); later(); };
 $("#pick").onchange = (e) => { const x = list[e.target.value]; if (x) { const { memo, ...v } = x; st.one = { ...v, note: "" }; save(); } fillOne(); paint(); };
 $("#memo").onclick = () => { st.one.note = String(list[$("#pick").value].memo).slice(0, 200); save(); fillOne(); paint(); };
 document.querySelectorAll("[data-w]").forEach((b) => (b.onclick = () => { st.one.plan = b.dataset.w === "plan"; save(); fillOne(); paint(); }));
@@ -160,6 +199,6 @@ $("#save").onclick = async () => {
   if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === "AbortError") return; } }
   const a = document.createElement("a"); a.href = url; a.download = name; a.click(); $("#msg").textContent = "保存を始めました。保存されないときは、上の画像を長押ししてください。";
 };
-fillYear(); fillOne(); show(st.kind);
+fillYear(); fillOne(); fillMile(); show(location.hash === "#mile" ? "mile" : st.kind);
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5af334d95d7d4a189152cf5d3066f963"}'></script><!-- End Cloudflare Web Analytics --></body></html>

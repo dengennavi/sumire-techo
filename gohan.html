@@ -48,6 +48,7 @@ summary::before{content:"＋";margin-right:6px;color:var(--accent-ink)}details[o
 <p>こちらで決めた目安：食べ終わりは開演の1時間前、客席を出るのに10分、食べる時間は店ごとに30〜80分、歩く時間、目的の分け方。平日と土日で時間が違う店は、短いほうで計算しています。混む日は、もっと余裕を見てください。</p>
 <p>12時開演や新人公演の日など、上にない時刻の日は使えません。</p></details>
 <div class="card"><b>観る日がこれから決まる方へ</b><p style="margin:6px 0 12px;font-size:15px">抽選や前売のお知らせをLINEで受け取れます。日が決まったら、またここで店をさがしてください。</p><a class="btn ghost" href="https://line.me/R/ti/p/@454lqgkx">LINEで友だち追加（無料）</a><p class="fine" style="margin:8px 0 0">すみれ手帖（非公式）から、お知らせがある日の朝に1通（急ぐものは日中にも）。全公演分が届きます。ブロックでいつでも停止できます。</p></div>
+<p class="sub tsugi">つぎに：<a href="sanpo.html" style="display:inline-block;padding:10px 0">花のみち散歩</a></p>
 <p class="fine">個人が運営する非公式のまとめで、宝塚歌劇団・阪急電鉄や、載せた店とは関係ありません。営業時間などは<span id="checked"></span>に公式ページで確認しました。変わることがあるので、行く前に店の公式ページでご確認ください。公演の情報は<a href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイト</a>へ。</p>
 </main>
 <script type="module">
@@ -66,8 +67,8 @@ function chips(box, list, cur, on) {
   }));
 }
 function card(x, when, guess) {
-  const c = el("div", null, "shop");
-  c.append(el("b", x.name), el("p", when, "when"));
+  const c = el("div", null, "shop"), ex = M.exceptOf(x, today);
+  c.append(el("b", x.name), el("p", when + (ex ? `（${ex}）` : ""), "when"));
   if (guess) c.append(el("p", `目安です。${guess}。`, "where"));
   c.append(el("p", x.place + (x.walk ? `（劇場から歩いて${x.walk}分ほど）` : ""), "where"), el("p", x.why));
   if (s.tag === "oya") c.append(el("p", `予約：${x.book}`));

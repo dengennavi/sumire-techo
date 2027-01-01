@@ -84,7 +84,7 @@ main{max-width:none;padding:0}
 <dt>チケットの入り方</dt><dd>QRコードは、観る日の0時から画面に出ます。案内メールを印刷した紙では入れません。何枚か買ったときは全員分がまとめて発券されるので、そろって入ります。<br>友の会の先行で買ったチケットは、会員本人の会員証カードで入ります。親御さんだけで観ることはできません。</dd>
 <dt>車いすのまま観たい</dt><dd>席を取ったあと、劇場の窓口に電話で伝えます。席を振り替えるため、差額がかかることがあります。電話番号と期限は、公式サイトの「バリアフリー情報」でご確認ください。</dd>
 <dt>耳が聞こえにくい</dt><dd>せりふや音楽を聞き取りやすくする機器を借りられます。500円と保証料5,000円（返すときに戻ります）で、現金のみ。障害者手帳を見せると、500円は無料になります。<br>予約はできません。数に限りがあるので、当日に劇場で相談してください。場所は、大劇場が改札内のインフォメーション、東京が1階のご案内カウンターです。</dd>
-<dt>せりふを文字で読みたい</dt><dd>聴覚に障がいのある方は、「鑑賞サポートタブレット」を無料で借りられます（一部の公演を除く）。観る日の2日前まで（定休日を除く）に、公式サイトの「劇場サービス」から予約します。障害者手帳の有無に関わらず、先着順です。当日は、開演の20分前までに劇場へ。</dd>
+<dt>せりふを文字で読みたい</dt><dd>聴覚に障がいのある方は、「鑑賞サポートタブレット」を無料で借りられます（一部の公演を除く）。観る日の2日前まで（定休日を除く）に、公式サイトの「劇場サービス」から予約します。障害者手帳の有無に関わらず、先着順です。当日は、開演の20分前までに劇場へ。<span data-until="2027-01-24">自動で文字が出る版の試験貸し出しもあります（<span data-until="2027-01-10">大劇場は2027年1月19日〜24日、</span>東京は2027年1月19日〜2月7日の公演）。締切は<b>観る日の2週間前の同じ曜日まで</b>。過ぎたら、自分で操作する版になります。</span></dd>
 <dt>長く座れるか心配</dt><dd>両劇場とも、休憩を含めて約3時間です（公演で変わります）。</dd>
 </dl>
 <div class="card"><b>チケットを取るご家族の方へ</b><p style="margin:6px 0 12px;font-size:15px">次もいっしょに行くときは、抽選や前売のお知らせをLINEで受け取れます。</p><a class="btn ghost" href="https://line.me/R/ti/p/@454lqgkx">LINEで友だち追加（無料）</a><p class="fine" style="margin:8px 0 0">すみれ手帖（非公式）から、お知らせがある日の朝に1通（急ぐものは日中にも）。全公演分が届きます。ブロックでいつでも停止できます。</p></div>
@@ -116,6 +116,8 @@ const today = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10); 
 try { const s = JSON.parse(localStorage.getItem(KEY)) ?? {}; for (const k of F) if (typeof s[k] === "string") $(k).value = s[k]; } catch {}
 for (const k of ["theater", "floor", "entry"]) if ($(k).selectedIndex < 0) $(k).selectedIndex = 0;
 
+// 試験貸し出しの案内は、最後の公演の2週間前（大劇場1月10日、東京1月24日）を過ぎたら消す
+document.querySelectorAll("[data-until]").forEach((e) => { e.hidden = today() > e.dataset.until; });
 function draw() {
   const v = Object.fromEntries(F.map((k) => [k, $(k).value.trim()])), t = T[v.theater];
   const set = (k, x) => { const e = document.querySelector(`[data-v=${k}]`); e.textContent = x; e.classList.toggle("line", !x); };

@@ -95,3 +95,11 @@ test("壊れた保存でも止まらない。正しい行は往復しても同�
   assert.deepEqual(P.cleanApps(JSON.parse(JSON.stringify([a]))), [a]);
   assert.equal(P.cleanApps([{ ...a, state: "?" }])[0].state, "plan");
 });
+
+test("友の会の席種：第1はSS席だけ。東京にS＋席は無い", () => {
+  const f = (n, venue) => P.lotteryRule({ kind: "friends", channel: `友の会 第${n}抽選`, venue }, "white").seats;
+  assert.match(f(1, "宝塚大劇場"), /^SS席だけ。1公演1枚/);
+  assert.match(f(2, "宝塚大劇場"), /^S＋・S・A・B席.*対象公演は1枚まで/);
+  assert.match(f(3, "東京宝塚劇場"), /^S・A・B席/);
+  assert.doesNotMatch(f(3, "東京宝塚劇場"), /1枚まで/);
+});

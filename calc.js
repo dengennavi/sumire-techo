@@ -4,6 +4,8 @@ const n = (v) => Math.max(0, Number(v) || 0);
 export function calc(input, rules, extra = {}) {
   const groups = {}; // key -> { yen, pt }
   const lines = [];
+  const shared = rules.sharedMonths;
+  let monthsLeft = shared?.max ?? 0; // 同じ月に両方は入れない組の、残りの月数
   for (const it of rules.items) {
     const key = it.capKey || it.id;
     let v = n(input[it.id]);
@@ -12,7 +14,11 @@ export function calc(input, rules, extra = {}) {
     const g = (groups[key] ||= { yen: 0, raw: 0, items: [] });
     g.items.push(it);
     if (it.type === "yen") g.yen += v;
-    else if (it.type === "count") g.raw += Math.min(v, it.max ?? Infinity) * it.ptPer;
+    else if (it.type === "count") {
+      let c = Math.min(v, it.max ?? Infinity);
+      if (shared?.ids.includes(it.id)) { c = Math.min(c, monthsLeft); monthsLeft -= c; }
+      g.raw += c * it.ptPer;
+    }
     else if (it.type === "flag") g.raw += input[it.id] ? it.pt : 0;
   }
   let total = 0;

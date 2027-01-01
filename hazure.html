@@ -36,6 +36,7 @@ h1:focus{outline:none}
 <div id="app"><p class="muted">読み込み中…</p></div>
 <noscript><p>このページは、JavaScriptを使える設定で開いてください。</p></noscript>
 <p><a href="cannot-go.html">→ チケットを買ったのに、行けなくなったとき</a></p>
+<p class="sub tsugi">つぎに：<a href="kashikiri.html" style="display:inline-block;padding:10px 0">貸切公演の探し方</a></p>
 <p class="fine">個人が運営する非公式のまとめで、宝塚歌劇団・阪急電鉄とは関係ありません。日程は公式の情報から集めたものです。申し込む前に、必ず<a href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイト</a>で日時と条件をご確認ください。<span id="updated"></span></p>
 </main>
 <script type="module">
@@ -68,13 +69,13 @@ function list() {
 }
 
 const official = (t) => `<p><a class="btn ghost" href="${OFFICIAL}" rel="nofollow">公式サイトを開く</a></p><p class="sub">${t}</p>`;
-function step(c) {
+function step(c, s) {
   const today = N.jstDay(Date.now()), is = (s) => s.slice(0, 10) === today, noTime = `<p class="sub">時刻は公式でご確認ください。</p>`;
   let tag, when, text;
   if (c.kind === "apply") {
     tag = c.open ? "受付中" : "これから";
     when = c.open ? `${is(c.end) ? "本日 " : ""}${dt(c.end)} 締切` : `${dt(c.start)} 〜 ${dt(c.end)}`;
-    text = `${c.end.length > 10 ? "" : noTime}<p>${c.channel.startsWith("友の会") ? "宝塚友の会の会員向けです。" : "宝塚歌劇共通ID＋（プラス）の会員向けです。友の会とは同時に入れません。"}</p>${/第\d抽選/.test(c.channel) ? `<p class="sub">「カスタマープログラム対象公演」では、ステージによって申し込める回が違います。</p>` : ""}${official("「マイページログイン」または「チケット購入」から進めます。")}`;
+    text = `${c.end.length > 10 ? "" : noTime}<p>${c.channel.startsWith("友の会") ? "宝塚友の会の会員向けです。" : "宝塚歌劇共通ID＋（プラス）の会員向けです。友の会とは同時に入れません。"}</p>${/第\d抽選/.test(c.channel) && /^(宝塚大劇場|東京宝塚劇場)$/.test(s.venue ?? "") ? `<p class="sub">「カスタマープログラム対象公演」では、ステージによって申し込める回が違います。</p>` : ""}${official("「マイページログイン」または「チケット購入」から進めます。")}`;
   } else if (c.kind === "sale") {
     tag = c.open ? (is(c.start) && c.start.length === 10 ? "本日発売" : "発売中") : is(c.start) ? "本日発売" : "これから";
     when = c.open && !is(c.start) ? `${day(c.start)}に発売済み` : `${dt(c.start)} 発売`;
@@ -90,7 +91,7 @@ function step(c) {
 function detail(s) {
   const now = Date.now(), r = N.nextChances(s, now, member), oth = N.otherVenues(shows, s.key, now), n = r.chances.length, ev = N.isEvent(s);
   const notes = [];
-  if (r.soldOut) notes.push(`一般前売は、公式のWebチケットサービスで「取扱い予定枚数を終了」とお知らせが出ています（${day(r.soldOut)}）。`);
+  if (r.soldOut) notes.push(`一般前売は、公式のWebチケットサービスで「取扱い予定枚数を終了」とお知らせが出ています（${day(r.soldOut)}）。そのあとも、買える席が変わることがあると、公式が案内しています。`);
   if (!ev && !r.saleKnown) notes.push("一般前売の日程は、まだ確認できていません。公式サイトでご確認ください。");
   if (!ev && r.resale === "none") notes.push(`公式の公演ページに、公式リセールの記載がありませんでした（${day(s.extra.checked)}確認）。`);
   if (!ev && r.resale === "unknown") notes.push("公式リセールがあるかは、まだ確認できていません。公式サイトでご確認ください。");
@@ -99,7 +100,7 @@ function detail(s) {
   app.innerHTML = `<p><button class="btn ghost sm" id="back">← 公演を選び直す</button></p>
     <h1 tabindex="-1">${esc(s.troupe)} ${esc(s.show)}</h1><p class="sub">${place(s)}</p>${warn}${whoBox()}
     ${member === null ? "" : `<h2>${n ? `これからの申込・販売 ${n}件` : "申し込める日程を確認できていません"}</h2>
-    ${r.chances.map(step).join("")}${notes.map((t) => `<div class="note">${t}</div>`).join("")}
+    ${r.chances.map((c) => step(c, s)).join("")}${notes.map((t) => `<div class="note">${t}</div>`).join("")}
     ${n ? "" : official("最新の案内をご確認ください。")}
     ${oth.length ? `<h2>同じ演目を、別の劇場で</h2>${oth.map(btn).join("")}` : ""}
     <div class="card"><b>抽選・前売のお知らせを、LINEで受け取る</b><p style="margin:6px 0 12px;font-size:15px">宝塚公式に出たチケットのお知らせと、その日の申込締切を、朝8〜9時ごろの1通にまとめて送ります。</p><a class="btn" href="https://line.me/R/ti/p/@454lqgkx">LINEで友だち追加（無料）</a><p class="fine" style="margin:8px 0 0">全公演のお知らせが届きます（公演は選べません）。締切のお知らせは、公式のお知らせで日程がわかったものだけです。発売日当日の朝と、リセールのお知らせはありません。いつでも停止できます。</p></div>`}`;

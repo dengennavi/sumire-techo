@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>観劇の記録に使える、印刷用の紙｜すみれ手帖</title>
+<meta name="description" content="観劇ノート、便箋、写真の背ラベルと仕切り、録画ディスクの目録を、A4の普通紙に印刷できます。色と名前を選んで印刷するだけです。">
+<meta name="theme-color" content="#7b4fc9">
+<link rel="canonical" href="https://dengennavi.github.io/sumire-techo/print.html">
+<meta property="og:title" content="観劇の記録に使える、印刷用の紙">
+<meta property="og:description" content="観劇ノート、便箋、写真の背ラベルと仕切り、録画ディスクの目録を、A4の普通紙に。">
+<meta property="og:image" content="https://dengennavi.github.io/sumire-techo/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.sub{color:var(--muted);font-size:15px}
+.fine{font-size:14px;color:var(--muted)}
+ul.fine{padding-left:1.4em}
+.chip,.btn.sm{min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+@media (prefers-color-scheme:dark){:root{--accent-ink:#c3a6f5}}
+.wrap{overflow:hidden;border:1px solid var(--line);margin:10px 0;background:#fff}
+.paper{width:210mm;height:297mm;padding:14mm;background:#fff;transform-origin:0 0}
+.sheet{width:182mm;height:268mm;margin:0 auto;background:#fff;color:#1f1a24;overflow:hidden;position:relative;font-size:11pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet *{box-sizing:border-box}
+.spines{display:flex;justify-content:center}
+.spine{width:12mm;height:150mm;flex:none;border:.2mm dashed #999;border-top:5mm solid var(--c);writing-mode:vertical-rl;display:flex;align-items:center;justify-content:flex-start;padding:4mm 0;font-size:12pt;font-weight:700;overflow:hidden;white-space:nowrap}
+.caps{display:grid;grid-template-columns:repeat(3,60mm);justify-content:center;margin-top:8mm}
+.cap{height:24mm;border:.2mm dashed #999;border-left:3mm solid var(--c);padding:2mm;font-size:10pt;overflow:hidden}
+.cap small,.div small{display:block;color:#666;font-size:8pt}
+.div{width:178mm;height:127mm;margin:0 auto 4mm;border:.2mm dashed #999;position:relative;overflow:hidden}
+.in{position:absolute;left:-.2mm;top:-.2mm;width:178mm;height:127mm;border-top:9mm solid var(--c);padding:4mm 6mm}
+.tall .in{width:127mm;height:178mm;transform-origin:0 0;transform:translateY(127mm) rotate(-90deg)}
+/* 回す前の箱が紙の下へ出ると、印刷で行が消える。2つ目は上へずらして紙の中に収める */
+.tall+.tall .in{top:-51.2mm;transform:translateY(178mm) rotate(-90deg)}
+.div b{display:block;white-space:nowrap;font-size:16pt;height:9mm;overflow:hidden}
+.ln{border-bottom:.2mm solid #aaa;height:8.6mm;font-size:8pt;color:#777;padding-top:1mm}
+.sheet table{width:182mm;font-size:8.5pt;table-layout:fixed;color:#1f1a24}
+.sheet td,.sheet th{border:.2mm solid #999;padding:.8mm 1mm;height:11mm;overflow:hidden;overflow-wrap:anywhere;line-height:1.2}
+.sheet tr{height:11mm}.cap div{max-height:14.8mm;overflow:hidden;overflow-wrap:anywhere}
+.cell{max-height:7.3mm;overflow:hidden}
+.sheet th{border-bottom:1mm solid var(--c);height:8mm}
+.nt{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm}
+.box{border:.3mm solid #999;border-radius:2mm;padding:2mm 3mm;margin-top:4mm;font-size:9pt;color:#555}
+.sheet h2{margin:0 0 3mm;font-size:15pt;border-bottom:1.2mm solid var(--c);padding-bottom:1mm}
+.letter{position:absolute;left:0;top:0;width:182mm;height:268mm}
+.ruler{position:absolute;left:0;bottom:.5mm;display:flex;align-items:flex-end;gap:2mm;font-size:8pt;line-height:1;color:#333}
+.ruler svg{width:54mm;height:6mm;flex:none}
+.sw{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:5px}
+input[type=file]{width:100%;min-height:44px;font-size:16px}
+/* iOS 18.2より前のSafariは @page を読まない。余白がなくても入るよう、紙の中身を182×268mmに収めてある */
+@page{size:A4 portrait;margin:14mm}
+@media print{html,body{background:#fff!important;margin:0!important;padding:0!important}main{max-width:none;padding:0;margin:0}main>:not(#out){display:none!important}.wrap{border:0;margin:0;height:auto!important;overflow:visible}.paper{width:auto;height:auto;padding:0;transform:none!important}.sheet{page-break-after:always;break-after:page;page-break-inside:avoid;break-inside:avoid}.wrap:last-child .sheet{page-break-after:auto;break-after:auto}}
+</style></head>
+<body style="padding-bottom:24px"><main>
+<p><a href="./">← すみれ手帖</a></p>
+<h1>印刷できる紙</h1>
+<p>紙と色を選んで、印刷するだけです。A4の普通紙で使えます。</p>
+<noscript><p>紙を作るには、JavaScriptを使える設定が必要です。</p></noscript>
+<div>
+<h2>1. 紙を選ぶ</h2><div class="row" id="kinds"></div>
+<h2>2. 色を選ぶ</h2><div class="row" id="colors"></div>
+<div id="opt"></div>
+<h2>3. 印刷する</h2>
+<label class="check"><input type="checkbox" id="ruler"><span>1枚目の下に、50mmの物差しを付ける</span></label>
+<div class="warn" style="margin:12px 0"><b>印刷の前に、3つだけ</b><ol style="margin:6px 0 0;padding-left:1.4em"><li>倍率は100%（実際のサイズ）</li><li>「ヘッダーとフッター」があれば外す</li><li>まず1枚だけ出して、物差しを測る</li></ol></div>
+<button class="btn" id="go">印刷する</button>
+<ul class="fine"><li>用紙は「A4」です。「用紙に合わせる」を選ぶと、大きさが変わります。</li><li>1枚だけ出すには、印刷の画面でページを「1」にします。</li><li>物差しが49.5〜50.5mmなら合っています。残りも同じ設定で印刷します。48.5mmなら、約97%に縮んでいます。</li><li>合わなければ、倍率を100%に直します。倍率を選ぶ所がないときは、倍率を選べるパソコンなどから印刷してください。</li><li>ヘッダーとフッターを付けたままだと、日時やページの名前が紙に入ります。</li></ul>
+<p class="fine">印刷の画面が出ないときは、このページをSafariかChromeで開いてください。</p>
+<h2>見本</h2></div>
+<div id="out"></div>
+<div class="card"><b>次に観る公演を、これから取る方へ</b><p style="margin:6px 0 12px;font-size:15px">抽選や前売が公式に出たら、LINEでお知らせします。印刷用の紙は届きません。</p><a class="btn ghost" href="https://line.me/R/ti/p/@454lqgkx">LINEで友だち追加（無料）</a><p class="fine" style="margin:8px 0 0">すみれ手帖（非公式）から、お知らせがある日の朝に1通（急ぐものは日中にも）。全公演分が届きます。ブロックでいつでも停止できます。</p></div>
+<p class="sub tsugi">つぎに：<a href="nokosu.html" style="display:inline-block;padding:10px 0">半券やプログラムの残し方</a>　<a href="tegami.html" style="display:inline-block;padding:10px 0">お手紙の書き方</a>　<a href="kaimono.html" style="display:inline-block;padding:10px 0">グッズの買い物メモ</a></p>
+<p class="fine">個人が運営する非公式のページで、宝塚歌劇団・阪急電鉄とは関係ありません。紙の形と項目は、このサイトが考えたものです。大きさは2027年1月1日に、画面から作ったPDFで確かめました。紙に印刷しての確認はしていません。公演のことは<a href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイト</a>でご確認ください。入れた名前と選んだ紙は、この端末の中だけに残ります。</p>
+</main>
+<script type="module">
+import { KINDS, COLORS, sheets, readDisc, limitLines, discTemplate, decode } from "./scripts/print.mjs";
+const KEY = "sumire-print", $ = (s) => document.querySelector(s);
+let st = { kind: "note", color: "ふじ色", lines: "", vertical: false, tall: true, ruler: true };
+let rows = [], msg = "", wait = 0, cut = 0; // wait：文字を入れている間は、見本の作り直しをまとめる。cut：上限で切った長さ。短くするまで知らせを消さない
+try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && Object.hasOwn(KINDS, v.kind) && Object.hasOwn(COLORS, v.color)) st = { ...st, ...v, lines: String(v.lines ?? "") }; } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+function draw() { clearTimeout(wait); wait = 0; const c = COLORS[st.color]; $("#out").innerHTML = sheets(st, rows).map((h) => `<div class="wrap"><div class="paper"><div class="sheet" style="--c:${c}">${h}</div></div></div>`).join(""); fit(); }
+function fit() { document.querySelectorAll(".wrap").forEach((w) => { const s = w.firstElementChild, k = w.clientWidth / s.offsetWidth; s.style.transform = `scale(${k})`; w.style.height = s.offsetHeight * k + "px"; }); }
+const two = (title, key, a, b) => `<h3>${title}</h3><div class="row" role="group" aria-label="${title}"><button class="chip" data-v="${key}" aria-pressed="${!st[key]}">${a}</button><button class="chip" data-v="${key}" data-on="1" aria-pressed="${!!st[key]}">${b}</button></div>`;
+function opt() {
+  const o = $("#opt"), names = `<label for="lines">書き込む名前（1行に1つ。空のままでもよい）</label><textarea id="lines" placeholder="例）春に観た舞台"></textarea><p class="fine" role="status" id="over"></p>`;
+  o.innerHTML = {
+    label: () => names + `<p class="fine">背ラベルは幅12mm、高さ150mm。ホルダーの背の幅と高さを測り、長ければ下を切ります。背の高さが140mm台の物もあります。</p><p class="fine">下の小ラベルは幅60mm、高さ24mm。表紙や箱に使えます。どちらも、のりかテープで貼ります。長い名前は途中で切れます。</p>`,
+    divider: () => two("仕切りの向き", "tall", "横長", "縦長") + names + `<p class="fine">舞台写真（2L判、178mm×127mm）と同じ大きさです。1枚に2つ入ります。スチール写真（127mm×89mm）用のホルダーには入りません。</p><p class="fine">縦長のポケットには「縦長」を選び、切ってから向きを変えて使います。厚めの紙が向いています。</p>`,
+    disc: () => `<p>手で書くなら、このまま印刷します。1枚に22行です。</p><p>パソコンの表計算で作るなら、ひな型に書き、「CSV（カンマ区切り）」で保存してから読み込みます。</p><button class="btn ghost" id="tpl">ひな型（CSV）を保存する</button><label for="csv">書いたCSVを読み込む</label><input type="file" id="csv" accept=".csv,text/csv"><p class="fine" role="status" id="msg"></p><p class="fine">読み込んだ中身は、どこにも送らず、保存もしません。長い文字は途中で切れます。放送を録画したディスクは、売ることも譲ることも禁止だと公式が案内しています（2027年1月1日に確認）。</p>`,
+    letter: () => two("書く向き", "vertical", "横書き", "縦書き") + `<p class="fine">物差しで大きさを確かめたら、手紙に使う分は、下の「物差しを付ける」を外して印刷します。</p>`,
+    note: () => "",
+  }[st.kind]();
+  o.querySelectorAll("[data-v]").forEach((b) => (b.onclick = () => { const k = b.dataset.v; st[k] = !!b.dataset.on; all(); $(`[data-v=${k}][aria-pressed=true]`).focus({ preventScroll: true }); }));
+  if ($("#lines")) { $("#lines").value = st.lines; $("#lines").oninput = (e) => { const r = limitLines(e.target.value); if (r.from) e.target.value = r.text; if (r.from) { cut = r.text.length; $("#over").textContent = `長すぎるため、${r.from}行目から後は入っていません。`; } else if (r.text.length < cut) { cut = 0; $("#over").textContent = ""; } st.lines = r.text; save(); clearTimeout(wait); wait = setTimeout(draw, 150); }; }
+  if ($("#csv")) {
+    $("#msg").textContent = msg;
+    $("#tpl").onclick = () => { const u = URL.createObjectURL(new Blob([discTemplate()], { type: "text/csv;charset=utf-8" })), a = document.createElement("a"); a.href = u; a.download = "disc-list.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1e4); };
+    $("#csv").onchange = async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      try { ({ rows, msg } = readDisc(decode(await f.arrayBuffer()))); } catch { rows = []; msg = "ファイルを開けませんでした。もう一度選んでください。目録は空に戻しました。"; }
+      msg = `「${f.name}」：${msg}`; e.target.value = ""; // 同じ名前のファイルを直して選び直せるように空へ戻す
+      if ($("#msg")) $("#msg").textContent = msg; draw();
+    };
+  }
+}
+function all() {
+  save();
+  $("#kinds").innerHTML = Object.entries(KINDS).map(([k, t]) => `<button class="chip" data-k="${k}" aria-pressed="${k === st.kind}">${t}</button>`).join("");
+  $("#colors").innerHTML = Object.entries(COLORS).map(([k, c]) => `<button class="chip" data-c="${k}" aria-pressed="${k === st.color}"><span class="sw" style="background:${c}"></span>${k}</button>`).join("");
+  document.querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => { st.kind = b.dataset.k; all(); $(`[data-k=${st.kind}]`).focus({ preventScroll: true }); }));
+  document.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => { st.color = b.dataset.c; all(); $(`[data-c="${st.color}"]`).focus({ preventScroll: true }); })); opt(); draw();
+}
+$("#ruler").checked = st.ruler !== false; $("#ruler").onchange = (e) => { st.ruler = e.target.checked; save(); draw(); };
+$("#go").onclick = () => print(); addEventListener("beforeprint", () => { if (wait) draw(); }); addEventListener("resize", fit); addEventListener("afterprint", fit); all();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5af334d95d7d4a189152cf5d3066f963"}'></script><!-- End Cloudflare Web Analytics --></body></html>

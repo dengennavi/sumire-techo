@@ -27,7 +27,7 @@ BASE = "https://dengennavi.github.io/sumire-techo/"  # 本番のURL（canonical 
 SITEMAP = BASE + "sitemap.xml"
 NOT_FOUND = BASE + "__url_check_404__"  # 404 か 410 を返すべきURL
 TIMEOUT = 10  # 1件あたりの秒数
-MAX_REQUESTS = 40  # 1回の点検で送る上限
+MAX_REQUESTS = 150  # 1回の点検で送る上限（1ページにつき約2件。70ページを超えたら上げる）
 TITLE = "URLの点検（重複URL・canonical・サイトマップ）"
 
 # 重複URL → 期待のしかた

@@ -43,11 +43,11 @@ dl.a dt{margin-top:12px}dl.a dd{color:var(--ink)}
 <div id="out" aria-live="polite"></div>
 <noscript><p>席を調べる部分は、JavaScriptを使える設定で開いてください。</p></noscript>
 <h2>席の場所は選べる？（公式）</h2>
-<dl class="a"><dt>友の会の先行販売（抽選）</dt><dd>選べるのは席種までです。席の場所も抽選で決まります。2枚で申し込むと、並んだ席になります。</dd><dt>一般前売（公式のWebチケットサービス）</dt><dd>「席位置こだわり予約」で席を選べます。公演によっては「おまかせ予約」だけのことがあります。</dd></dl>
+<dl class="a"><dt>友の会の先行販売（抽選）</dt><dd>選べるのは席種までです。席の場所も抽選で決まります。2枚で申し込むと、並んだ席になります。ただし、SS席の第1抽選は1公演1枚までです。</dd><dt>共通ID＋の先行販売</dt><dd>席の場所は選べません。</dd><dt>一般前売（公式のWebチケットサービス）</dt><dd>「席位置こだわり予約」で席を選べます。公演によっては「おまかせ予約」だけのことがあります。</dd></dl>
 <h2>料金（公式・一般公演・税込）</h2>
 <table><tr><th>席種</th><th class="num">大劇場</th><th class="num">東京</th></tr>
 <tr><td>SS席</td><td class="num">14,000円</td><td class="num">14,000円</td></tr><tr><td>S+席</td><td class="num">10,500円</td><td class="num">なし</td></tr><tr><td>S席</td><td class="num">8,000円</td><td class="num">11,000円</td></tr><tr><td>A席</td><td class="num">5,500円</td><td class="num">5,500円</td></tr><tr><td>B席</td><td class="num">3,500円</td><td class="num">3,500円</td></tr><tr><td>立見</td><td class="num">3,500円</td><td class="num">1,500円</td></tr></table>
-<p class="fine">S席は、両劇場とも1階と2階の両方にあります。立見は、大劇場が1階のいちばん後ろ、東京が2階のいちばん後ろです。友の会の「割引指定公演」は、先行販売で買うとSS席以外が500円引きです。</p>
+<p class="fine">S席は、両劇場とも1階と2階の両方にあります。立見は、大劇場が1階のいちばん後ろ、東京が2階のいちばん後ろです。<b>立見の前には柵があり</b>（大劇場は約115cm、東京は125cm）、見えにくいことがあります。友の会の「割引指定公演」（平日2回公演の日の2回目の予定）は、先行販売の抽選で買うとS+・S・A・B席が500円引きです。</p>
 <h2>1階と2階、どちらがいい？（感想から）</h2>
 <table><tr><th></th><th>1階</th><th>2階</th></tr><tr><th>よい所</th><td>近くて迫力がある。客席に降りる場面は1階が中心</td><td>全体と踊りの隊形が見える。前の人が気になりにくい</td></tr><tr><th>気になる所</th><td>傾きがゆるく、前の人の頭が重なることがある</td><td>顔は小さい。後ろの席は大階段の上が切れやすい</td></tr></table>
 <p>S席で「1階の後ろ」と「2階の前」に迷ったら、2階の前をすすめる人が多めでした。</p>
@@ -75,7 +75,7 @@ function rows() {
 function showPurpose() {
   const p = PURPOSES.find((x) => x.id === purpose); if (!p) return void ($("out").innerHTML = "");
   const a = p[t];
-  $("out").innerHTML = `<div class="card"><h2 style="margin-top:0">${p.name}<br><span class="fine">${THEATERS[t].name}</span></h2><dl class="a"><dt>合いそうな席</dt><dd><b>${a.good}</b></dd><dt>合いにくい席</dt><dd>${a.bad}</dd><dt>理由</dt><dd>${p.why}</dd></dl><p><span class="tag">もと：${p.kind}</span></p>${p.link ? `<p><a class="btn ghost" href="gekijo.html">段差・お手洗いの案内を見る</a></p>` : ""}${a.z.length ? `<div class="map">${diagram(t, { zones: a.z })}</div><p class="fine">色のついた所が、合いそうな範囲です。自作の略図で、形や大きさは正確ではありません。</p>` : ""}</div>`;
+  $("out").innerHTML = `<div class="card"><h2 style="margin-top:0">${p.name}<br><span class="fine">${THEATERS[t].name}</span></h2><dl class="a"><dt>合いそうな席</dt><dd><b>${a.good}</b></dd><dt>合いにくい席</dt><dd>${a.bad}</dd><dt>理由</dt><dd>${a.why ?? p.why}</dd></dl><p><span class="tag">もと：${p.kind}</span></p>${p.link ? `<p><a class="btn ghost" href="gekijo.html">段差・お手洗いの案内を見る</a></p>` : ""}${a.z.length ? `<div class="map">${diagram(t, { zones: a.z })}</div><p class="fine">色のついた所が、合いそうな範囲です。自作の略図で、形や大きさは正確ではありません。</p>` : ""}</div>`;
 }
 function showSeat() {
   const f = Number($("floor").value), r = Number($("row").value), s = findSeat(t, f, r, $("num").value);

@@ -36,3 +36,10 @@ test("データの形：日時が読め、前後が正しく、料金がある",
     if (i.from && i.to) assert.ok(i.from < i.to); if (i.from) assert.ok(i.from < i.at);
   }
 });
+test("映画館の電話受付：締切まで出し、過ぎたら終わりと書き、発売が終われば消す", () => {
+  const tel = all.filter((i) => i.tel); assert.equal(tel.length, 3);
+  for (const i of tel) { assert.equal(i.kind, "映画館"); assert.ok(i.from < i.tel && i.tel < i.to); }
+  const i = tel.find((x) => x.at.startsWith("2027-01-17"));
+  assert.equal(M.telText(i, at("2027-01-11T17:59")), "電話の受付は1月11日（月）18:00まで"); assert.equal(M.telText(i, at("2027-01-11T18:00")), "電話の受付は終わりました");
+  assert.equal(M.telText(i, at("2027-01-15T12:00")), ""); assert.equal(M.telText({ kind: "配信", at: i.at }, 0), "");
+});

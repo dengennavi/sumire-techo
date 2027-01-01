@@ -32,7 +32,7 @@ dl dd{color:var(--ink)}
 <noscript><p>この表は、JavaScriptを使える設定で開いてください。</p></noscript>
 <h2>4つの見方の違い</h2>
 <dl><dt>映画館（ライブ中継）</dt><dd>上演と同じ時間に、映画館で見ます。全席指定です。</dd>
-<dt>配信（ライブ配信）</dt><dd>上演と同じ時間に、自宅で見ます。Rakuten TV か U-NEXT で買います。<b>見逃し配信はなく、巻き戻しもできません。</b></dd>
+<dt>配信（ライブ配信）</dt><dd>上演と同じ時間に、自宅で見ます。Rakuten TV か U-NEXT で買います（マルチアングル配信はタカスク）。<b>見逃し配信はなく、巻き戻しもできません。</b></dd>
 <dt>CS放送</dt><dd>専門チャンネル「タカラヅカ・スカイ・ステージ」。過去の公演も流れます。スカパー！で見る場合は、基本料429円と合わせて月3,399円です。</dd>
 <dt>ブルーレイ・DVD</dt><dd>発売された後は、何度でも見られます。</dd></dl>
 <p class="sub">過去の公演を配信で見る「タカラヅカ・オン・デマンド」もあります。作品は入れ替わります。</p>
@@ -41,10 +41,10 @@ dl dd{color:var(--ink)}
 <p class="fine">個人が運営する非公式のページで、宝塚歌劇団・阪急電鉄とは関係ありません。日時と料金は、公式の「配信deタカラヅカ」と公演の特集ページで<span id="checked">確認した</span>内容です。ディナーショーの配信は載せていません。ここにない公演も、後から決まることがあります。買う前に<a href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイト</a>などの公式の案内でご確認ください。</p>
 </main>
 <script type="module">
-import { visible, state, label, stale, mdw, discText } from "./scripts/miru.mjs";
+import { visible, state, label, stale, mdw, discText, telText } from "./scripts/miru.mjs";
 const $ = (id) => document.getElementById(id); let k = "すべて", D;
 const dt = (s) => mdw(s) + s.slice(11, 16);
-const item = (i, now) => { const s = state(i, now); return `<div class="it"><span class="tag">${i.kind}</span><span class="tag${s === "open" || s === "pre" ? " on" : ""}">${label(i, now, stale(D.checked, now) !== null)}</span><div class="when">${dt(i.at)}</div>${i.name ? `<div>${i.name}</div>` : ""}<div>${i.price}</div>${s === "pre" ? `<div class="sub">先行抽選の申込 ${dt(i.pre.to)}まで</div>` : ""}${i.from ? `<div class="sub">${i.kind === "映画館" ? "一般発売" : "販売"} ${dt(i.from)}〜${i.to ? dt(i.to) : "当日（終わりの時刻は公式で）"}</div>` : ""}${s === "closed" ? `<div class="sub">席が残った映画館では、映画館での販売が行われることがあります。</div>` : ""}</div>`; };
+const item = (i, now) => { const s = state(i, now); return `<div class="it"><span class="tag">${i.kind}</span><span class="tag${s === "open" || s === "pre" ? " on" : ""}">${label(i, now, stale(D.checked, now) !== null)}</span><div class="when">${dt(i.at)}</div>${i.name ? `<div>${i.name}</div>` : ""}<div>${i.price}</div>${s === "pre" ? `<div class="sub">先行抽選の申込 ${dt(i.pre.to)}まで</div>` : ""}${i.from ? `<div class="sub">${i.kind === "映画館" ? "一般発売" : "販売"} ${dt(i.from)}〜${i.to ? dt(i.to) : "当日（終わりの時刻は公式で）"}</div>` : ""}${telText(i, now) ? `<div class="sub">${telText(i, now)}</div>` : ""}${s === "closed" ? `<div class="sub">席が残った映画館では、映画館での販売が行われることがあります。</div>` : ""}</div>`; };
 function draw() {
   const now = Date.now(), days = stale(D.checked, now), rows = visible(D.works, now, k);
   $("warn").innerHTML = days === null ? "" : `<div class="note"><b>この表は${days}日間、確かめ直していません。</b><br>新しい公演や発売日が抜けているおそれがあります。公式の「配信deタカラヅカ」でご確認ください。</div>`;

@@ -88,3 +88,22 @@ main:has(#mini){padding-bottom:64px}
 .ny-dots i{width:9px;height:9px;border-radius:50%;background:#f58fbd}
 .ny-dots i:nth-child(2){background:#ffd83d}.ny-dots i:nth-child(3){background:#6fd6a3}.ny-dots i:nth-child(4){background:#86b4ff}.ny-dots i:nth-child(5){background:#cfb3ff}
 .newyear .ny-sign{margin:14px 0 0;font-size:14px;color:#ffe49a}
+/* 観劇手帖：月の表と費用 */
+.calCard{padding:12px 6px}
+.calNote{margin:8px 8px 0}
+#calDay{padding:0 8px;overflow-wrap:anywhere}
+.log .entry{overflow-wrap:anywhere}
+.calNav{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 4px 6px}
+.calNav .chip{min-height:44px}
+.cal{table-layout:fixed}
+.cal th,.cal td{padding:1px;border:0;text-align:center}
+.cal button{display:block;width:100%;min-height:48px;padding:3px 0;border:1px solid transparent;border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:15px;line-height:1.3;cursor:pointer}
+.cal button b{display:block;min-height:16px;font-size:12px;line-height:16px;color:var(--accent-ink);white-space:nowrap}
+.cal .has{background:var(--soft)}
+.cal .today{border-color:var(--accent-ink);font-weight:700}
+.cal [aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px}
+.costTotal{font-size:32px}
+.saveErr{position:fixed;left:12px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:6;max-width:616px;margin:0 auto;padding:10px 14px;border-radius:12px;background:#a3122a;color:#fff;font-size:14px;line-height:1.5}
+body:has(#mini) .saveErr{bottom:calc(116px + env(safe-area-inset-bottom))}
+body:has(.saveErr){padding-bottom:calc(200px + env(safe-area-inset-bottom))}
+.more summary{min-height:44px;padding:10px 0;margin-top:6px}

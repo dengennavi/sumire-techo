@@ -97,3 +97,8 @@ test("席の図に印が出て、提案が1つ以上ある", () => {
   for (const a of [["taka", 1, 5, "45"], ["taka", 1, 16, "1"], ["taka", 2, 1, "L1"], ["tokyo", 1, 24, "15"], ["tokyo", 2, 12, "71"]]) { const s = findSeat(...a); assert.match(diagram(s.t, { seat: s }), /class="me"/); assert.ok(tips(s).length); }
   assert.equal(grade("taka", 2, 9, "C"), "A");
 });
+test("子どもと観る：東京には託児所がないと出し、大劇場の託児所をすすめない", () => {
+  const k = PURPOSES.find((p) => p.id === "kids");
+  assert.match(k.tokyo.why, /託児所はありません/); assert.doesNotMatch(k.tokyo.why, /向かい|選べます/); assert.match(k.taka.why, /チャイルドルーム/);
+  for (const w of [k.why, k.taka.why, k.tokyo.why]) assert.doesNotMatch(w, /大人と同じ/);
+});

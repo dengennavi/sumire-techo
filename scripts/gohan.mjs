@@ -47,6 +47,9 @@ export function giftPlan(gifts, th, dayId) {
   });
 }
 export const jstDay = (ms) => new Date(ms + 9 * 36e5).toISOString().slice(0, 10);
-// 日付つきのお知らせは、過ぎたら出さない
-export const activeNotes = (shop, today) => shop.notes.filter((n) => n.until >= today).map((n) => n.text);
+// 日付つきのお知らせは、until を過ぎたら出さない。from があれば、その日から出す
+const live = (n, today) => n.until >= today && (!n.from || n.from <= today);
+export const activeNotes = (shop, today) => shop.notes.filter((n) => live(n, today)).map((n) => n.text);
+// 大きな字の時刻に添える断り（貸切で早く閉まる日がある間だけ）
+export const exceptOf = (shop, today) => shop.notes.find((n) => n.except && live(n, today))?.except ?? "";
 export const daysSince = (day, today) => Math.round((Date.parse(today) - Date.parse(day)) / 864e5);

@@ -45,13 +45,14 @@ export const dataDates = (d) => `（${[d.updated && `日程データが最後に
 
 const STAGES = ["white", "bronze", "silver", "gold"], NAMES = { white: "ホワイト", bronze: "ブロンズ", silver: "シルバー", gold: "ゴールド" };
 const BIG = /^(宝塚大劇場|東京宝塚劇場)$/;
-// 友の会の抽選で、その回に申し込めるもの（会員ガイド p.10・13〜15）。
+// 友の会の抽選で、その回に申し込めるもの（会員ガイド p.8・10・13〜15）。
 // 通常公演は全ステージが第1〜第3抽選に申し込める。対象公演だけ、第1=ゴールド、第2=シルバー以上、第3=全員
 export function lotteryRule(r, stage) {
   const n = +(r.channel.match(/第(\d)抽選/) ?? [])[1];
   if (r.kind !== "friends" || !BIG.test(r.venue ?? "") || !(n >= 1 && n <= 3)) return null;
   const need = [3, 2, 0][n - 1], have = STAGES.indexOf(stage);
-  return { max: n === 3 ? 6 : 4, special: need === 0 ? true : have < 0 ? null : have >= need, who: ["ゴールドだけ", "シルバーとゴールドだけ", "どのステージでも"][n - 1], stage: NAMES[stage] ?? "" };
+  return { max: n === 3 ? 6 : 4, special: need === 0 ? true : have < 0 ? null : have >= need, who: ["ゴールドだけ", "シルバーとゴールドだけ", "どのステージでも"][n - 1], stage: NAMES[stage] ?? "",
+    seats: n === 1 ? "SS席だけ。1公演1枚まで。" : `${r.venue === "東京宝塚劇場" ? "S・A・B席" : "S＋・S・A・B席"}と、前の回で残った席。同じ席種で2枚まで${n === 2 ? "（対象公演は1枚まで）" : ""}。` };
 }
 export const canUse = (r, member) => r.kind === "sale" || r.kind === member;
 // これからの申込・発売。受付中が先、あとは日付順

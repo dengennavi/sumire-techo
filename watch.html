@@ -38,6 +38,7 @@ select,input[type=date],input[type=text]{width:100%;min-height:44px;padding:8px 
 <body style="padding-bottom:24px"><main>
 <p><a href="./">← すみれ手帖</a>｜<a href="calendar.html">抽選カレンダー</a></p>
 <h1>公式リセール 見張り当番表</h1>
+<p class="small" id="stop" hidden style="background:var(--soft);border-radius:10px;padding:12px">1/7（木）18:00〜22:00は、宝塚歌劇Webチケットサービスが止まる予定です（終わる時刻は前後することがあります）。リセールの画面も見られません。</p>
 <p class="muted small">公式リセールは、出品されたチケットが購入画面に出るまでの時間がランダムです（公式FAQ）。1人でずっと見るより、仲間で時間帯を分けて見張るほうが見つけやすくなります。</p>
 
 <div class="card">
@@ -48,6 +49,7 @@ select,input[type=date],input[type=text]{width:100%;min-height:44px;padding:8px 
 <input type="date" id="day">
 </div>
 
+<p class="small muted" id="noBoard" hidden>この公演は、公式のお知らせがまだ取れていないため「みんなの見張り」は使えません。下の当番表は使えます。</p>
 <div class="card" id="board" hidden>
 <b>みんなの見張り</b>
 <p class="small muted" style="margin:4px 0 8px">すみれ手帖を使っている人みんなで、時間帯を分けて見張ります。空いている時間（<span style="color:#d64545;font-weight:700">赤</span>）に入ってもらえると助かります。ニックネームはみんなに見えます（本名は書かないでください）。</p>
@@ -79,13 +81,14 @@ select,input[type=date],input[type=text]{width:100%;min-height:44px;padding:8px 
 <p class="small" style="margin:8px 0 0"><a href="https://kageki.hankyu.co.jp/ticket/" rel="nofollow">宝塚歌劇Webチケットサービス（公式）を開く</a></p>
 </div>
 
-<h2>公式リセールのきまり（公式FAQより）</h2>
+<h2>公式リセールのきまり（公式の案内より）</h2>
 <ul class="small">
 <li>買えるのは<b>一般前売開始日の3日後から、ご観劇日の前日23:59まで</b>。</li>
 <li>値段は<b>定価</b>で、購入する側の手数料はかかりません。</li>
 <li>出品されてから購入画面に出るまでの時間は<b>ランダム</b>です。</li>
 <li>「宝塚友の会 チケット先行販売」で買われて出品されたチケットは、<b>友の会会員だけ</b>が購入できます。</li>
-<li>購入には宝塚歌劇Webチケットサービス（宝塚歌劇共通ID）へのログインが必要です。</li>
+<li>システムメンテナンス中は使えません。毎週木曜の0:00〜6:00は、止まることがあります。</li>
+<li>購入には宝塚歌劇Webチケットサービス（宝塚歌劇共通ID）へのログインが必要です。支払いはクレジットカードです。</li>
 </ul>
 
 <div class="card">
@@ -96,7 +99,7 @@ select,input[type=date],input[type=text]{width:100%;min-height:44px;padding:8px 
 <p class="muted small">本ページは個人が運営する非公式のツールで、宝塚歌劇団・阪急電鉄とは関係ありません。すみれ手帖が公式サイトを自動で見に行くことはありません。購入の条件は必ず公式ページでご確認ください。</p>
 </main>
 <script type="module">
-import { resaleWindow } from './scripts/schedule-parse.mjs';
+import { watchShows, savedOf, firstIndex } from './scripts/watch.mjs';
 import { CONFIG } from './config.js';
 const $ = (s) => document.querySelector(s);
 const W = '日月火水木金土';
@@ -104,40 +107,29 @@ const SITE = 'https://dengennavi.github.io/sumire-techo/watch.html';
 const SLOTS = ['7〜10時', '10〜13時', '13〜16時', '16〜19時', '19〜22時', '22〜24時'];
 const jst = (d = new Date()) => new Date(d.getTime() + 9 * 3600e3).toISOString().slice(0, 10);
 const md = (day) => { const x = new Date(day + 'T00:00:00Z'); return `${x.getUTCMonth() + 1}/${x.getUTCDate()}（${W[x.getUTCDay()]}）`; };
+const BOARD = CONFIG.boardUrl;
+// 公式のお知らせ（2026-12-30）。終わったら自動で消える
+$('#stop').hidden = Date.now() >= Date.parse('2027-01-07T22:00:00+09:00');
 const today = jst();
-const store = JSON.parse(localStorage.getItem('sumire-watch') || '{}');
-const save = () => localStorage.setItem('sumire-watch', JSON.stringify(store));
+// 前の版の保存（公演の名前ごとの当番表・ニックネーム）をそのまま使う。壊れていても画面を止めない
+let store = {};
+try { const v = JSON.parse(localStorage.getItem('sumire-watch')); if (v && typeof v === 'object' && !Array.isArray(v)) store = v; } catch {}
+const save = () => { try { localStorage.setItem('sumire-watch', JSON.stringify(store)); } catch {} };
 
-let shows = [];
-try {
-  const data = await (await fetch('data/schedule.json', { cache: 'no-cache' })).json();
-  // 同じ組・劇場・演目のお知らせを1公演にまとめる
-  const map = new Map();
-  for (const e of data.events) {
-    if (!e.troupe || !e.show) continue;
-    const key = `${e.troupe}|${e.venue ?? ''}|${e.show}`;
-    const s = map.get(key) ?? { key, troupe: e.troupe, venue: e.venue, show: e.show, run: null, resale: null };
-    if (e.run?.end && (!s.run || e.run.end > s.run.end)) s.run = e.run;
-    const r = resaleWindow(e);
-    if (r) s.resale = r;
-    map.set(key, s);
-  }
-  shows = [...map.values()]
-    .map((s) => (s.resale && !s.resale.end && s.run?.end ? { ...s, resale: { ...s.resale, end: new Date(Date.parse(s.run.end + 'T00:00:00Z') - 864e5).toISOString().slice(0, 10) } } : s))
-    .filter((s) => !s.run?.end || s.run.end >= today)
-    .sort((a, b) => ((a.run?.start ?? '9') < (b.run?.start ?? '9') ? -1 : 1));
-  // 公式の公演ページにリセールの記載があるか（listed / none / unknown）。読めないときは「未確認」とする
-  for (const s of shows) s.has = 'unknown';
-  const [N, extra] = await Promise.all([import('./scripts/next-chance.mjs'), fetch('data/ticket-extra.json', { cache: 'no-cache' }).then((r) => r.json())]);
-  const has = new Map(extra.shows.map((x) => [N.showKey(x), x.resale]));
-  for (const s of shows) s.has = has.get(N.showKey(s)) ?? 'unknown';
-} catch {}
+let shows = [], missing = false;
+{
+  const load = (f) => fetch('data/' + f, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const [sch, plan, extra] = await Promise.all([load('schedule.json'), load('friends-plan.json'), load('ticket-extra.json')]);
+  missing = !(sch && plan && extra);
+  try { shows = watchShows(sch?.events ?? [], plan?.events, extra?.shows, Date.now()); } catch (e) { console.error(e); }
+}
 
+const escB = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const sel = $('#show');
 sel.innerHTML = shows.length
-  ? shows.map((s, i) => `<option value="${i}">${s.troupe} ${s.show}${s.venue ? '（' + s.venue + '）' : ''}</option>`).join('')
+  ? shows.map((s, i) => `<option value="${i}">${escB(`${s.troupe} ${s.show}${s.venue ? '（' + s.venue + '）' : ''}`)}</option>`).join('')
   : '<option>公演の情報を読み込めませんでした</option>';
-if (store.last != null && shows[store.last]) sel.value = store.last;
+if (shows.length) sel.value = firstIndex(shows, store);
 
 $('#slots').innerHTML = SLOTS.map((t, i) => `<label for="s${i}">${t}</label><input type="text" id="s${i}" placeholder="名前" maxlength="20">`).join('');
 
@@ -147,36 +139,39 @@ const label = (s) => `${s.troupe}${s.show}${s.venue ? ' ' + s.venue : ''}`;
 function render() {
   const s = cur();
   if (!s) return;
-  store.last = sel.value; save();
-  const st = store[s.key] ?? {};
+  store.lastKey = s.keys[0]; save();
+  const st = savedOf(store, s);
+  $('#board').hidden = !BOARD || !s.board;
+  $('#noBoard').hidden = !BOARD || !!s.board;
+  $('#foundBoardNote').hidden = !BOARD || !s.board;
   $('#day').value = st.day ?? '';
   SLOTS.forEach((_, i) => { $('#s' + i).value = st.names?.[i] ?? ''; });
-  let html = '';
+  let html = missing ? '日程の一部を読み込めませんでした。抜けがあります。時間をおいて開き直してください<br>' : '';
   if (s.run) html += `公演期間：${md(s.run.start)}〜${s.run.end ? md(s.run.end) : ''}<br>`;
   if (s.has === 'none') {
     html += '公式リセール：公式の公演ページに<b>案内がありません</b>でした。購入画面でもご確認ください';
   } else if (s.resale && s.has !== 'listed') {
     html += `公式リセール：<b>まだ確認できていません</b>。行われる場合は、${md(s.resale.start)}からの見込みです`;
   } else if (s.resale) {
-    const now = today >= s.resale.start && (!s.resale.end || today <= s.resale.end);
-    html += `公式リセール：<b>${md(s.resale.start)}から${s.resale.end ? '、' + md(s.resale.end) + 'まで' : ''}</b>${now ? '（<b>今、購入できる期間</b>）' : ''}<br><span class="muted">各公演日の前日23:59まで</span>`;
+    html += `公式リセール：<b>${md(s.resale.start)}から、${md(s.resale.end)}まで</b>${s.resale.open ? '（<b>今、購入できる期間</b>）' : ''}<br><span class="muted">各公演日の前日23:59まで。出品があるときだけ買えます</span>`;
   } else if (s.run && s.run.start <= today) {
-    html += '公式リセール：<b>公演中</b>です。一般前売の発売日がこちらでは取れていないため、期間は表示できません。購入画面でご確認ください（<span class="muted">ご観劇日の前日23:59まで</span>）';
+    html += '公式リセール：<b>まだ確認できていません</b>。購入画面でご確認ください';
   } else {
-    html += '公式リセール：一般前売の発売日が公式に出たら表示します（<span class="muted">一般前売開始日の3日後から</span>）';
+    html += '公式リセール：一般前売の発売日を<b>まだ確認できていません</b>。公式でご確認ください（<span class="muted">行われる場合は、一般前売開始日の3日後から</span>）';
   }
+  if (s.conflict) html += '<br>一般前売の日程が変わった可能性があります。公式でご確認ください';
   $('#info').innerHTML = html;
   update();
 }
 
 function planText() {
   const s = cur();
-  const st = store[s.key] ?? {};
+  const st = savedOf(store, s);
   const rows = SLOTS.map((t, i) => (st.names?.[i] ? `${t}　${st.names[i]}` : null)).filter(Boolean);
   return [
     `【見張り当番】${label(s)}`,
     st.day ? `観たい日：${md(st.day)}` : null,
-    s.resale && s.has === 'listed' ? `公式リセール：${md(s.resale.start)}〜${s.resale.end ? md(s.resale.end) : ''}（公演日の前日23:59まで）` : null,
+    s.resale && s.has === 'listed' ? `公式リセール：${md(s.resale.start)}〜${md(s.resale.end)}（公演日の前日23:59まで）` : null,
     '',
     ...(rows.length ? rows : ['（まだ当番が決まっていません）']),
     '',
@@ -187,7 +182,7 @@ function planText() {
 
 function foundText() {
   const s = cur();
-  const st = store[s.key] ?? {};
+  const st = savedOf(store, s);
   const d = new Date(Date.now() + 9 * 3600e3);
   const hm = `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
   return [
@@ -208,7 +203,7 @@ function update() {
 function keep() {
   const s = cur();
   if (!s) return;
-  store[s.key] = { day: $('#day').value || null, names: SLOTS.map((_, i) => $('#s' + i).value.trim()) };
+  store[s.keys[0]] = { day: $('#day').value || null, names: SLOTS.map((_, i) => $('#s' + i).value.trim()) };
   save(); update();
 }
 async function copy(text, el) {
@@ -217,7 +212,6 @@ async function copy(text, el) {
 }
 
 // ---------- みんなの見張り（gas/watch-board.gs） ----------
-const BOARD = CONFIG.boardUrl;
 const addDay = (n) => jst(new Date(Date.now() + n * 864e5));
 let bday = addDay(0);
 let board = null;
@@ -240,7 +234,6 @@ async function post(body) {
 }
 const nick = () => $('#nick').value.trim();
 const hmOf = (ms) => { const d = new Date(ms + 9 * 3600e3); return `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`; };
-const escB = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function drawBoard() {
   const s = cur();
   $('#days').innerHTML = [0, 1, 2].map((n) => { const d = addDay(n); return `<button type="button" data-day="${d}" aria-pressed="${d === bday}">${['今日', '明日', 'あさって'][n]} ${md(d).replace(/（.）/, '')}</button>`; }).join('');
@@ -254,19 +247,17 @@ function drawBoard() {
   }).join('');
   const label2 = (k) => { const [tr, ve, sh] = k.split('|'); return `${tr}${sh}${ve ? ' ' + ve : ''}`; };
   $('#flist').innerHTML = board.found?.length
-    ? board.found.map((f) => `<li class="${s && f.k === s.key ? 'mine' : ''}">${hmOf(f.t)}　${escB(label2(f.k))}（${escB(f.n)}）</li>`).join('')
+    ? board.found.map((f) => `<li class="${s && s.keys.includes(f.k) ? 'mine' : ''}">${hmOf(f.t)}　${escB(label2(f.k))}（${escB(f.n)}）</li>`).join('')
     : '<li class="muted">まだありません</li>';
 }
 async function loadBoard() {
   const s = cur();
-  if (!BOARD || !s) return;
-  try { board = await jsonp({ action: 'view', show: s.key }); $('#okBoard').textContent = ''; }
-  catch { $('#okBoard').textContent = 'みんなの見張りを読み込めませんでした。時間をおいて開き直してください'; }
+  if (!BOARD || !s?.board) return;
+  try { const b = await jsonp({ action: 'view', show: s.board }); if (cur() !== s) return; board = b; $('#okBoard').textContent = ''; } // 待つ間に公演を変えたら捨てる
+  catch { if (cur() !== s) return; $('#okBoard').textContent = 'みんなの見張りを読み込めませんでした。時間をおいて開き直してください'; }
   drawBoard();
 }
 if (BOARD) {
-  $('#board').hidden = false;
-  $('#foundBoardNote').hidden = false;
   $('#nick').value = store.nick ?? '';
   // 名前が変わっても一覧は作り直さない（作り直すと、入力のすぐ後に押した「入る」が空振りする）。ボタンの表示だけ変える
   $('#nick').addEventListener('change', () => {
@@ -284,7 +275,7 @@ if (BOARD) {
     if (!nick()) { $('#okBoard').textContent = '先にニックネームを入れてください'; $('#nick').focus(); return; }
     store.nick = nick(); save();
     b.disabled = true; $('#okBoard').textContent = '送っています…';
-    try { await post({ action: 'shift', show: cur().key, day: bday, slot: +b.dataset.slot, name: nick() }); } catch {}
+    try { await post({ action: 'shift', show: cur().board, day: bday, slot: +b.dataset.slot, name: nick() }); } catch {}
     await loadBoard();
     const inNow = (board?.shifts?.[bday]?.[+b.dataset.slot] ?? []).includes(nick());
     $('#okBoard').textContent = inNow ? `${SLOTS[+b.dataset.slot]}の当番に入りました` : '外れました（満員のときは入れません）';
@@ -298,8 +289,8 @@ $('#slots').addEventListener('input', keep);
 // 「出てた！」は押した瞬間の時刻を入れる
 $('#sendFound').addEventListener('click', () => {
   $('#sendFound').href = lineShare(foundText());
-  if (BOARD && cur()) {
-    post({ action: 'found', show: cur().key, name: nick() || store.nick || '' }).catch(() => {});
+  if (BOARD && cur()?.board) {
+    post({ action: 'found', show: cur().board, name: nick() || store.nick || '' }).catch(() => {});
     $('#okFound').textContent = '「みんなの見張り」にも出しました';
     setTimeout(loadBoard, 2000);
   }

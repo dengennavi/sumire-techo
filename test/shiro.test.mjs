@@ -36,3 +36,11 @@ test("実際のデータを読める", () => {
   assert.ok(r.length > 0);
   for (const x of r) { assert.ok(THEATERS.includes(x.venue)); assert.ok(x.start <= x.end); assert.ok(x.show); }
 });
+test("ticket-extra.json も足すと、手で確かめた公演が抜けず、遠征ページの夜の印も出る", async () => {
+  const j = (f) => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url))), extra = j("ticket-extra").shows;
+  const { busyNights } = await import("../scripts/ensei.mjs"), base = [...j("schedule").events, ...j("friends-plan").events];
+  const r = lastDays([...base, ...extra], "2000-01-01");
+  for (const e of extra.filter((x) => THEATERS.includes(x.venue))) assert.equal(r.filter((x) => x.troupe === e.troupe && x.venue === e.venue && x.start <= e.run.end && e.run.start <= x.end).length, 1, e.troupe + e.venue);
+  for (const x of lastDays(base, "2000-01-01")) assert.ok(r.some((y) => y.troupe === x.troupe && y.venue === x.venue && y.end === x.end));
+  for (const x of r) assert.ok(busyNights(x, "0000-01-01").nights.some((n) => n.why.includes("千秋楽の前夜")), x.troupe + x.start);
+});

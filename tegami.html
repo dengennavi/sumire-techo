@@ -37,7 +37,7 @@
 <p>手紙と花のほかの物は、今の決まりを確かめられませんでした。公式でご確認ください。</p>
 <p><a class="btn ghost" href="https://kageki.hankyu.co.jp/" rel="nofollow">公式サイトを開く</a></p>
 <div class="card"><b>次の公演も観に行きたい方へ</b><p style="margin:6px 0 12px;font-size:15px">手紙を書いた方の次の舞台も観たいときに。抽選や前売のお知らせをLINEで受け取れます。組は選べません。</p><a class="btn ghost" href="https://line.me/R/ti/p/@454lqgkx">LINEで友だち追加（無料）</a><p class="fine" style="margin:8px 0 0">すみれ手帖（非公式）から、お知らせがある日の朝に1通（急ぐものは日中にも）。全公演分が届きます。ブロックでいつでも停止できます。</p></div>
-<p class="sub tsugi">つぎに：<a href="calendar.html" style="display:inline-block;padding:10px 0">抽選カレンダー</a>　<a href="kaimono.html" style="display:inline-block;padding:10px 0">グッズの買い物メモ</a></p>
+<p class="sub tsugi">つぎに：<a href="calendar.html" style="display:inline-block;padding:10px 0">抽選カレンダー</a>　<a href="kaimono.html" style="display:inline-block;padding:10px 0">グッズの買い物メモ</a>　<a href="print.html" style="display:inline-block;padding:10px 0">印刷できる紙</a></p>
 <p class="fine">個人が運営する非公式のページで、宝塚歌劇団・阪急電鉄とは関係ありません。宛先は、2027年1月1日に公式の「よくあるご質問」と照合しました。変わることがあるので、出す前に公式でもご確認ください。手紙のお預かりや転送はしていません。</p>
 </main>
 <script type="module">
@@ -55,11 +55,11 @@ function draw() {
   const t = $("#tr").value; if (!t) return void ($("#now").innerHTML = "");
   if (!events) return void ($("#now").innerHTML = failed ? "<p>日程を読み込めませんでした。公式でご確認ください。</p>" : "<p>読み込み中…</p>");
   const run = runningNow(events, t, today), a = advice(run, today);
-  $("#now").innerHTML = run.length ? `<p>${run.map((r) => `<b>${esc(r.venue)}</b>（${md(r.end)}まで）`).join("<br>")}</p><p>${{ tokyo: "この公演に出ている人は、東京の宛先です。", soon: "この公演はもうすぐ終わります。着く日も考えて、公式で宛先をご確認ください。", main: "この公演に出ている人は、宝塚歌劇団の宛先です。", both: "出ている劇場によって宛先が変わります。" }[a]}</p><p class="fine" style="margin-bottom:0">組の全員が出ているとは限りません。出演者は公式でご確認ください。</p>` : `<p style="margin-bottom:0">手元の日程では、今日が期間に入る公演が見つかりません。公式でご確認ください。</p>`;
+  $("#now").innerHTML = run.length ? `<p>${run.map((r) => `<b>${esc(r.venue)}</b>（${md(r.end)}まで）`).join("<br>")}</p><p>${{ tokyo: "この公演に出ている人は、東京の宛先です。", soon: "この公演はもうすぐ終わります。着く日も考えて、公式で宛先をご確認ください。", main: "この公演に出ている人は、宝塚歌劇団の宛先です。", both: "出ている劇場によって宛先が変わります。" }[a]}</p><p class="fine" style="margin-bottom:0">組の全員が出ているとは限りません。全国ツアーなど、ここに出ない公演もあります。出演者は公式でご確認ください。</p>` : `<p style="margin-bottom:0">手元の日程では、今日が期間に入る公演が見つかりません。全国ツアーなど、ここに出ない公演もあります。公式でご確認ください。</p>`;
 }
 $("#tr").onchange = draw;
-const get = async (f) => { const r = await fetch("data/" + f, { cache: "no-cache" }); if (!r.ok) throw new Error(f); return (await r.json()).events || []; };
-const got = await Promise.allSettled([get("schedule.json"), get("friends-plan.json")]);
+const get = async (f) => { const r = await fetch("data/" + f, { cache: "no-cache" }); if (!r.ok) throw new Error(f); const j = await r.json(); return j.events || j.shows || []; };
+const got = await Promise.allSettled([get("schedule.json"), get("friends-plan.json"), get("ticket-extra.json")]);
 if (got.some((x) => x.status === "fulfilled")) events = got.flatMap((x) => x.value || []); else failed = true;
 draw();
 </script>

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>はじめての宝塚｜1日の流れ・拍手・費用｜すみれ手帖</title>
-<meta name="description" content="はじめて宝塚歌劇を観る人へ。当日の1日の流れ、お芝居とショーのちがい、拍手のタイミング、一人で行くとき、費用の目安を短くまとめました。">
+<title>はじめての宝塚｜公演の選び方・1日の流れ・拍手・費用｜すみれ手帖</title>
+<meta name="description" content="はじめて宝塚歌劇を観る人へ。行ける月と場所からの公演の選び方、当日の1日の流れ、お芝居とショーのちがい、拍手のタイミング、一人で行くとき、費用の目安を短くまとめました。">
 <meta name="theme-color" content="#7b4fc9">
 <link rel="canonical" href="https://dengennavi.github.io/sumire-techo/hajimete.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -15,6 +15,9 @@ ul{padding-left:22px;margin:6px 0}li{margin:6px 0}
 table{font-size:16px}td,th{vertical-align:top;overflow-wrap:anywhere}
 #plan td:first-child{white-space:nowrap;padding-right:12px;font-weight:700}
 input[type=time]{display:block;width:100%;min-width:0;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.jump a.wide{grid-column:1/-1}
+.show{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.show b{font-size:17px}.show p{margin:4px 0 0;font-size:15px}
+.note{background:var(--soft);border-radius:10px;padding:12px;font-size:15px;margin:0 0 12px}
 .src{font-size:14px;color:var(--muted)}
 .fine{font-size:14px;color:var(--muted)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -24,12 +27,19 @@ input[type=time]{display:block;width:100%;min-width:0;min-height:46px;padding:10
 <p><a href="./">← すみれ手帖</a></p>
 <h1>はじめての宝塚</h1>
 <p><b>特別な準備がなくても楽しめます。</b>知りたいところだけ読んでください。</p>
-<nav class="jump" aria-label="このページの中"><a href="#hi">1日の流れ</a><a href="#nihon">お芝居とショー</a><a href="#hakushu">拍手</a><a href="#hitori">一人で行く</a><a href="#hiyou">いくらかかる</a><a href="./#guide">持ち物・マナー</a></nav>
+<nav class="jump" aria-label="このページの中"><a class="wide" href="#erabu">どの公演にする？</a><a href="#hi">1日の流れ</a><a href="#nihon">お芝居とショー</a><a href="#hakushu">拍手</a><a href="#hitori">一人で行く</a><a href="#hiyou">いくらかかる</a><a href="./#guide">持ち物・マナー</a></nav>
+
+<section id="erabu"><h2>どの公演にする？</h2>
+<p><b>組で迷ったら、行ける月と場所から選んで大丈夫です</b>（すみれ手帖からの提案）。</p>
+<div class="card"><label for="ba" style="margin-top:0">場所</label><select id="ba"><option value="west">兵庫・大阪</option><option value="east">東京</option></select><label for="tsuki">行ける月</label><select id="tsuki" disabled><option>読み込み中</option></select>
+<div id="shows" role="status" style="margin-top:12px"></div></div>
+<p class="fine">始まる日の順です。おすすめの順ではありません。題名の副題は省いています。<b>全国ツアーはここに出ません。</b>公式でご確認ください。ほかにも、まだ載せていない公演があることがあります。「ひとこと予習」は、2027年1月1日に公式の作品紹介で確認しました。<span id="hiduke"></span></p>
+<p>公演が決まったら：<a href="start.html" style="display:inline-block;padding:10px 0">初めてのチケットの買い方</a></p></section>
 
 <section id="hi"><h2>1日の流れ</h2>
 <p><b>開演の30分前に着けば、あわてずにすみます</b>（すみれ手帖からの提案）。</p>
 <div class="card"><label for="ve" style="margin-top:0">劇場</label><select id="ve"><option>宝塚大劇場</option><option>東京宝塚劇場</option><option>宝塚バウホール</option></select><label for="ti">開演時刻（チケットに書いてあります）</label><input type="time" id="ti" value="13:00">
-<div id="plan" role="status" style="margin-top:12px"></div></div>
+<div id="plan" role="status" style="margin-top:12px"></div><p class="fine" style="margin-bottom:0">終わる時刻は、通常の公演の目安（宝塚大劇場と東京宝塚劇場は約3時間、バウホールは約2時間30分）で計算しています。<b>新人公演には使えません。</b>新人公演の時間は公式でご確認ください。</p></div>
 <ul><li><b>服装</b>：決まりはありません。ふだんのお出かけ着で大丈夫です。</li><li><b>双眼鏡</b>：この3つの劇場で借りられます。500円と、返すと戻る保証料5,000円。現金だけです。</li><li><b>寒いとき</b>：ひざかけを無料で借りられます。数に限りがあります。</li><li><b>お手洗い</b>：休憩中は混みます。開演前にも行っておくと楽です。</li></ul></section>
 
 <section id="nihon"><h2>お芝居とショーのちがい</h2>
@@ -56,16 +66,16 @@ input[type=time]{display:block;width:100%;min-width:0;min-height:46px;padding:10
 <p style="margin-bottom:0" role="status">1人分の目安<br><span class="big" id="sum"></span> 円<br><span id="dep"></span></p></div>
 <p class="fine">席の値段は税込です。立見と新人公演は値段がちがいます。公演で変わることがあり、チケットの手数料は入っていません。入力した金額は、この端末の中だけに残ります。</p></section>
 <p><a class="btn ghost" href="quiz.html">用語クイズをする</a></p>
-<noscript><p>時刻と費用の計算には、JavaScriptを使える設定が必要です。</p></noscript>
+<noscript><p>公演の一覧と、時刻と費用の計算には、JavaScriptを使える設定が必要です。</p></noscript>
 <div class="card"><b>観に行ってみたくなったら</b><p style="margin:6px 0 12px;font-size:15px">抽選や前売が公式に出たら、LINEでお知らせします。観たい公演がまだ決まっていなくても受け取れます。</p><a class="btn ghost" href="https://line.me/R/ti/p/@454lqgkx">LINEで友だち追加（無料）</a><p class="fine" style="margin:8px 0 0">すみれ手帖（非公式）から、お知らせがある日の朝に1通（急ぐものは日中にも）。全公演分が届きます。ブロックでいつでも停止できます。</p></div>
 <p class="fine">個人が運営する非公式のまとめで、宝塚歌劇団・阪急電鉄とは関係ありません。劇場・チケットの内容は、2027年1月1日に公式の案内で確認しました。行く前に<a href="https://kageki.hankyu.co.jp/" rel="nofollow">宝塚歌劇公式サイト</a>でご確認ください。</p>
 </main>
 <script type="module">
-import { dayPlan, SEATS, cost } from "./scripts/hajimete.mjs";
+import { dayPlan, SEATS, cost, areaOf, titlesOf, yoshu, monthsOf, pickShows } from "./scripts/hajimete.mjs";
 const $ = (s) => document.querySelector(s), KEY = "sumire-hajimete", ids = ["travel", "food", "goods"];
 let st = {}; try { st = JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch {}
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
-const plan = () => { const p = dayPlan($("#ve").value, $("#ti").value); $("#plan").innerHTML = p ? `<table>${[[p.open, "開場の予定。中に入れます"], [p.seat, "ここまでに席へ"], [p.start, "開演。途中で休憩があります"], ["約" + p.end, "終わるころ。公演で変わります"]].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table>` : "開演時刻を入れてください。"; };
+const plan = () => { const p = dayPlan($("#ve").value, $("#ti").value); $("#plan").innerHTML = p ? `<table>${[[p.open, "開場の予定。中に入れます"], [p.seat, "ここまでに席へ"], [p.start, "開演。途中で休憩があります"], ["約" + p.end, "終わるころ。通常の公演の目安です"]].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table>` : "開演時刻を入れてください。"; };
 if ([...$("#ve").options].some((o) => o.value === st.ve)) $("#ve").value = st.ve; if (st.ti) $("#ti").value = st.ti;
 $("#ve").onchange = $("#ti").oninput = () => { st.ve = $("#ve").value; st.ti = $("#ti").value; keep(); plan(); }; plan();
 const seats = (name) => { const l = SEATS[$("#hv").value]; $("#hs").innerHTML = l.map(([n, y]) => `<option value="${n}">${n} ${y.toLocaleString("ja-JP")}円</option>`).join(""); $("#hs").value = l.some(([n]) => n === name) ? name : "S席"; };
@@ -73,5 +83,34 @@ const sum = () => { const v = Object.fromEntries(ids.map((i) => [i, $("#" + i).v
   $("#sum").textContent = cost({ ...v, seat: SEATS[st.hv].find(([n]) => n === st.hs)[1] }).toLocaleString("ja-JP"); $("#dep").textContent = v.opera ? "ほかに、双眼鏡の保証料5,000円を現金で用意します（返すと戻ります）。" : ""; };
 if (SEATS[st.hv]) $("#hv").value = st.hv; seats(st.hs); ids.forEach((i) => { $("#" + i).value = st[i] ?? ""; }); $("#opera").checked = !!st.opera; sum();
 $("#money").addEventListener("input", (e) => { if (e.target.id === "hv") seats($("#hs").value); sum(); keep(); });
+
+// どの公演にする？（日程のデータを読めなくても、上の計算は動く）
+const OFFICIAL = `<a href="https://kageki.hankyu.co.jp/" rel="nofollow" style="display:inline-block;padding:14px 0">宝塚歌劇公式サイト</a>`;
+try {
+  const [N, F, P] = await Promise.all([import("./scripts/next-chance.mjs"), import("./scripts/friends-pdf-parse.mjs"), import("./scripts/planner.mjs")]), { esc, fmt } = P;
+  const j = async (f) => { const r = await fetch("data/" + f, { cache: "no-cache" }); if (!r.ok) throw new Error(f + " " + r.status); return r.json(); };
+  const [sch, pdf, extra] = await Promise.all([j("schedule.json"), j("friends-plan.json").catch(() => null), j("ticket-extra.json").catch(() => null)]);
+  const now = Date.now(), today = N.jstDay(now), all = N.openShows(N.buildShows(F.mergePlanned(sch.events, pdf?.events ?? []), extra?.shows ?? []), now).filter((s) => !N.isEvent(s));
+  const info = { updated: Math.max(0, ...[sch.updated, pdf?.updated].filter(Boolean).map((x) => Date.parse(x))), checked: extra?.checked ?? null, missing: !pdf || !extra };
+  const months = monthsOf(all, today), name = (m) => `${+m.slice(0, 4)}年${+m.slice(5)}月`;
+  if (!months.length) throw new Error("日程のある公演が0件");
+  if (all.some((s) => areaOf(s.venue) === "other")) $("#ba").add(new Option("そのほかの地域", "other"));
+  $("#tsuki").innerHTML = months.map((m) => `<option value="${m}">${name(m)}</option>`).join(""); $("#tsuki").disabled = false;
+  // 売り切れのお知らせと、まだ始まっていない前売だけを書く。残りがあるとは書かない
+  const ticket = (s) => {
+    const off = s.extra?.webSoldOut, sale = N.saleOf(s);
+    if (off) return `<p>公式Webは予定枚数終了（${fmt(off).replace(/^(\d+)\/(\d+).*$/, "$1月$2日")}のお知らせ）。<br><a href="hazure.html#${encodeURIComponent(s.key)}" style="display:inline-block;padding:10px 0">行けなくなった人のチケットを探す方法</a></p>`;
+    return sale && P.startMs(sale.at) > now ? `<p>一般前売はまだです（${fmt(sale.at)}から${sale.at.length > 10 ? "" : "。時刻は公式で"}）</p>` : sale ? `<p>一般前売は始まっています。残りがあるかは公式で</p>` : "";
+  };
+  const draw = () => {
+    const area = $("#ba").value, month = $("#tsuki").value, l = pickShows(all, { area, month }, today);
+    $("#shows").innerHTML = P.dataNote(info, now) + (l.length ? `<p style="margin:0 0 12px">${name(month)}に期間がかかる公演：${l.length}件</p>` + l.map((s) => { const y = yoshu(s.troupe, s.show); return `<div class="show"><b>${esc(s.troupe)} ${titlesOf(s.show).map((t) => `『${esc(t)}』`).join("")}</b><p>${esc(s.venue)}<br>${fmt(s.run.start)}〜${fmt(s.run.end)}</p>${ticket(s)}${y ? `<p>ひとこと予習『${esc(y.title)}』：${esc(y.text)}</p>` : ""}</div>`; }).join("") + `<p class="fine" style="margin-bottom:0">期間の中でも、公演のない日や、買えない貸切の日があることがあります。チケットの残りは、ここでは分かりません。${OFFICIAL}でご確認ください。</p>`
+      : `<p style="margin:0">この場所と月に当てはまる公演は、いまの日程データにありません。公演がないとは限りません。月か場所を変えるか、${OFFICIAL}の公演案内をご確認ください。</p>`);
+  };
+  $("#ba").onchange = $("#tsuki").onchange = draw; draw(); $("#hiduke").textContent = P.dataDates(info);
+} catch (e) {
+  console.error(e); $("#tsuki").innerHTML = "<option>選べません</option>"; $("#tsuki").disabled = $("#ba").disabled = true;
+  $("#shows").innerHTML = `<p style="margin:0">公演の日程を読み込めませんでした。時間をおいて開き直すか、${OFFICIAL}の公演案内をご確認ください。</p>`;
+}
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5af334d95d7d4a189152cf5d3066f963"}'></script><!-- End Cloudflare Web Analytics --></body></html>

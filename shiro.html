@@ -27,6 +27,7 @@ td,th{padding:10px 6px;font-size:15px;vertical-align:top}td:first-child{white-sp
 <p class="back"><a href="./">← すみれ手帖</a></p>
 <h1>千秋楽の白い服、着なくて大丈夫？</h1>
 <p><b>いつもの服で大丈夫です。</b>千秋楽の白い服は、公式の決まりではありません。退団する方を応援するファンの習慣です。</p>
+<p>ファンクラブなどから服の案内がある方は、その案内に合わせてください。</p>
 <div class="card"><ul>
 <li><span class="tag official">公式</span>ドレスコード（服装の決まり）はありません。</li>
 <li><span class="tag">声</span>退団する方を応援するファン以外は、白でない服の人がほとんど、という声があります。</li>
@@ -48,7 +49,8 @@ td,th{padding:10px 6px;font-size:15px;vertical-align:top}td:first-child{white-sp
 <h3>千秋楽ではない日に、白い服を着てもいい？</h3>
 <p><span class="tag">声</span>差し支えない、という声が多くあります。全身白だと退団を連想する人がいるかもしれない、という声もあります。</p>
 <h3>千秋楽の一つ前の公演（前楽）は？</h3>
-<p><span class="tag">声</span>公演によっては、前楽から白を着るファンもいるそうです。合わせなくても大丈夫です。</p>
+<p><span class="tag">声</span>公演によっては、前楽から白を着るファンもいるそうです。</p>
+<p><span class="tag">提案</span>合わせなくても大丈夫です。</p>
 <h3>白い服をそろえたほうがいい？</h3>
 <p><span class="tag">提案</span>買い足さなくても大丈夫です。気持ちを添えたいときは、手持ちの白いブラウスや小物でも。</p>
 <p><span class="tag">提案</span>一緒に行く方から服の案内を受けているときは、その方に確かめてください。</p>
@@ -61,8 +63,8 @@ td,th{padding:10px 6px;font-size:15px;vertical-align:top}td:first-child{white-sp
 import { lastDays, jstToday, jpDate, daysLeft, leftText } from "./scripts/shiro.mjs";
 const next = document.querySelector("#next"), rest = document.querySelector("#rest");
 const el = (tag, text, cls) => { const x = document.createElement(tag); x.textContent = text; if (cls) x.className = cls; return x; };
-const load = async (f) => { const r = await fetch("data/" + f, { cache: "no-cache" }); if (!r.ok) throw new Error(f + " " + r.status); return (await r.json()).events ?? []; };
-const got = await Promise.allSettled([load("schedule.json"), load("friends-plan.json")]);
+const load = async (f) => { const r = await fetch("data/" + f, { cache: "no-cache" }); if (!r.ok) throw new Error(f + " " + r.status); const j = await r.json(); return j.events ?? j.shows ?? []; };
+const got = await Promise.allSettled([load("schedule.json"), load("friends-plan.json"), load("ticket-extra.json")]);
 const events = got.flatMap((r) => (r.status === "fulfilled" ? r.value : [])), missing = got.some((r) => r.status === "rejected");
 const CHANGED = "日程が変わった可能性があります。公式サイトでご確認ください。";
 let shown = "";

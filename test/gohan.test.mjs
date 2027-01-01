@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { plan, giftPlan, toMin, toStr, DAYS, activeNotes, daysSince, guessOf, jstDay } from "../scripts/gohan.mjs";
+import { plan, giftPlan, toMin, toStr, DAYS, activeNotes, exceptOf, daysSince, guessOf, jstDay } from "../scripts/gohan.mjs";
 const D = JSON.parse(fs.readFileSync(new URL("../data/gohan.json", import.meta.url), "utf8"));
 const S = D.shops, ids = (a) => a.map((x) => x.shop.id);
 const has = (a, ...x) => x.forEach((i) => assert.ok(ids(a).includes(i), i + " が出ない"));
@@ -46,7 +46,19 @@ test("店の情報に抜けがなく、リンクは決めた公式だけ", () =>
     for (const k of ["id", "th", "name", "place", "off", "why", "url", "link"]) assert.ok(x[k], x.id + k);
     const u = new URL(x.url); assert.ok(ok.includes(u.hostname), u.hostname); assert.equal(u.search, ""); if (u.hostname === "kageki.hankyu.co.jp") assert.equal(u.pathname, "/");
     for (const ws of Object.values(x.w)) for (const [a, b] of ws) { assert.match(a + b, /^\d{1,2}:\d\d\d{1,2}:\d\d$/); assert.ok(toMin(a) < toMin(b)); }
-    assert.ok(x.hours.length); for (const n of x.notes) assert.match(n.until, /^\d{4}-\d\d-\d\d$/);
+    assert.ok(x.hours.length); for (const n of x.notes) { assert.match(n.until, /^\d{4}-\d\d-\d\d$/); if (n.from) { assert.match(n.from, /^\d{4}-\d\d-\d\d$/); assert.ok(n.from <= n.until); } }
   }
   for (const id of ["fleur", "ferie", "kusunoki"]) assert.ok(guessOf(S.find((x) => x.id === id), "two"), id);
+});
+test("劇場の中の店は、月組・公演の合間・宙組の休演日のお知らせが、期限まで出る", () => {
+  for (const id of ["fleur", "ferie", "kusunoki", "bright", "review"]) {
+    const x = [...S, ...D.gifts].find((y) => y.id === id), on = (d) => activeNotes(x, d).join("");
+    assert.match(on("2027-01-29"), /1月4・8・11・18日.*1月25〜29日/); assert.doesNotMatch(on("2027-01-30"), /1月4・8/);
+    assert.match(on("2027-03-08"), /2月1・8・15・22・26日と3月1・8日/); assert.doesNotMatch(on("2027-03-08"), /雪組/); assert.doesNotMatch(on("2027-03-09"), /宙組/);
+    assert.match(on("2027-03-09"), /3月15〜19日.*3月22・29日と4月5・12・16・19・26日/); assert.doesNotMatch(on("2027-03-20"), /3月15/); assert.match(on("2027-04-26"), /雪組/); assert.equal(on("2027-04-27"), "");
+  }
+});
+test("貸切の日がある間だけ、時刻に断りを添える", () => {
+  const r = S.find((x) => x.id === "rgc"); assert.equal(exceptOf(r, "2027-01-30"), "貸切の日を除く"); assert.equal(exceptOf(r, "2027-01-31"), "");
+  assert.equal(exceptOf(S.find((x) => x.id === "kanya"), "2027-01-01"), "");
 });

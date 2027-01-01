@@ -5,7 +5,7 @@ export const jpDate = (s) => { const x = new Date(s + "T00:00:00Z"); return `${x
 export const daysLeft = (end, today) => Math.round((Date.parse(end) - Date.parse(today)) / 864e5);
 export const leftText = (n) => (n === 0 ? "今日です" : n === 1 ? "明日です" : `あと${n}日`);
 
-// events: schedule.json と friends-plan.json の events をつないだもの。
+// events: schedule.json と friends-plan.json の events、ticket-extra.json の shows をつないだもの。
 // 同じ組・同じ劇場で期間が重なる行は同じ公演とみなし、公式のお知らせが新しい行を使う（予定だけの行は日付なし＝いちばん古い扱い）
 export function lastDays(events, today) {
   const rows = events

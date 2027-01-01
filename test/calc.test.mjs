@@ -89,3 +89,13 @@ test("次の集計日", () => {
   const c = nextAggregation(new Date(2026, 5, 30), RULES);
   assert.equal(c.days, 0);
 });
+
+test("共通ID＋とタカスク月額は、合わせて12か月まで（共通ID＋を先に数える）", () => {
+  const t = (idPlusMonths, squareMonths) => calc({ idPlusMonths, squareMonths }, RULES).total;
+  assert.equal(t(12, 0), 84);
+  assert.equal(t(0, 12), 60);
+  assert.equal(t(12, 12), 84);
+  assert.equal(t(6, 12), 72); // 42＋30
+  assert.equal(t("6", "6"), 72); // 画面の入力は文字で入る
+  assert.equal(t(3, 4), 41);
+});

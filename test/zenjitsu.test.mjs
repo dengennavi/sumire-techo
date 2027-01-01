@@ -27,3 +27,4 @@ test("カレンダー：前日19時の日本時間がUTCに直り、1行75バイ
   assert.match(x, /DTSTART:20270129T100000Z\r\n/); assert.ok(x.split("\r\n").every((l) => Buffer.byteLength(l) <= 75));
 });
 test("選べる買い方すべてに答えがある", () => { for (const b of Object.keys(Z.BUY)) assert.ok(Z.need(b, "宝塚大劇場").todo); });
+test("プレイガイドは、ほかの劇場の話として書く（宝塚・東京の通常公演では売っていない）", () => assert.match(Z.BUY.other, /ほかの劇場はプレイガイド/));

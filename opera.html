@@ -97,7 +97,7 @@ function show() {
 f.addEventListener("change", () => { const v = show(); try { localStorage.setItem(K, JSON.stringify(v)); } catch {} });
 f.addEventListener("submit", (e) => e.preventDefault());
 show();
-$("#models").innerHTML = MODELS.map((m) => `<div class="entry"><b>${m.name}</b>${m.mag}倍・${m.g}g・${m.price}${m.stab ? "・防振" : ""}<br><span class="fine">明るさ${m.bright}／見える広さ${m.fov}°／目の距離${m.eye}mm</span></div>`).join("");
+$("#models").innerHTML = MODELS.map((m) => `<div class="entry"><b>${m.name}</b>${m.mag}倍・${m.g}g${m.stab ? "（電池別）" : ""}・${m.price}${m.stab ? "・防振" : ""}<br><span class="fine">明るさ${m.bright}／見える広さ${m.fov}°／目の距離${m.eye}mm</span></div>`).join("");
 if (isOld(CHECKED, Date.now())) $("#old").insertAdjacentHTML("beforeend", "<br><b>確認から3か月以上たっています。値段も販売状況も、店で確かめてください。</b>");
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5af334d95d7d4a189152cf5d3066f963"}'></script><!-- End Cloudflare Web Analytics --></body></html>
