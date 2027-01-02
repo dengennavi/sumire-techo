@@ -161,6 +161,23 @@ DESCRIPTION:友の会 先行・東京建物 Brillia HALL（豊島区立芸
 URL:https://kageki.hankyu.co.jp/news/20261216_001.html
 END:VEVENT
 BEGIN:VEVENT
+UID:f99573d63497217a6be8@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20270103T010000Z
+DTEND:20270103T013000Z
+SUMMARY:一般前売 発売 10:00〜｜星組『I am Heathcliff』
+DESCRIPTION:一般前売・東京建物 Brillia HALL\n公演 2027-02-09〜2
+ 027-02-18\n公式: https://kageki.hankyu.co.jp/news/20270102_001.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20270102_001.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売 10:00〜｜星組『I am Heathcliff』
+TRIGGER:-PT0H10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:4a8668294d346fc7a636@sumire-techo
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20270410
@@ -352,24 +369,6 @@ DESCRIPTION:友の会 第3抽選・宝塚大劇場\n公演 2027-05-08〜202
  ださい。\n\nすみれ手帖（非公式）https://dengennavi.github.io
  /sumire-techo/calendar.html
 URL:https://kageki.hankyu.co.jp/friends/pdf/schedule.pdf
-END:VEVENT
-BEGIN:VEVENT
-UID:ae51230a44a96f9e84c4@sumire-techo
-DTSTAMP:20261204T000000Z
-DTSTART:20270103T010000Z
-DTEND:20270103T013000Z
-SUMMARY:一般前売 発売 10:00〜｜星組『I am Heathcliff』
-DESCRIPTION:一般前売・東京建物 Brillia HALL\n公演 2027-02-09〜2
- 027-02-18\n公式: https://kageki.hankyu.co.jp/revue/2027/iamheathcliff/ti
- cket_brillia.html\n\nすみれ手帖（非公式）https://dengennavi.gith
- ub.io/sumire-techo/calendar.html
-URL:https://kageki.hankyu.co.jp/revue/2027/iamheathcliff/ticket_brillia.htm
- l
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:一般前売 発売 10:00〜｜星組『I am Heathcliff』
-TRIGGER:-PT0H10M
-END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:320d5dbe2cc7950a4390@sumire-techo

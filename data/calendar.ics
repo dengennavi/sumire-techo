@@ -608,6 +608,23 @@ DESCRIPTION:友の会 先行・宝塚ホテル\n公演 2027-02-09〜2027-02
 URL:https://kageki.hankyu.co.jp/news/20261230_002.html
 END:VEVENT
 BEGIN:VEVENT
+UID:f99573d63497217a6be8@sumire-techo
+DTSTAMP:20261204T000000Z
+DTSTART:20270103T010000Z
+DTEND:20270103T013000Z
+SUMMARY:一般前売 発売 10:00〜｜星組『I am Heathcliff』
+DESCRIPTION:一般前売・東京建物 Brillia HALL\n公演 2027-02-09〜2
+ 027-02-18\n公式: https://kageki.hankyu.co.jp/news/20270102_001.html\n\n
+ すみれ手帖（非公式）https://dengennavi.github.io/sumire-techo/ca
+ lendar.html
+URL:https://kageki.hankyu.co.jp/news/20270102_001.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一般前売 発売 10:00〜｜星組『I am Heathcliff』
+TRIGGER:-PT0H10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:fddba00d566b9c934e0c@sumire-techo
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20270314
@@ -1471,24 +1488,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:一般前売 発売 10:00〜｜月組『天穹のアルテミ
  ス』『Belle Époque』
-TRIGGER:-PT0H10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ae51230a44a96f9e84c4@sumire-techo
-DTSTAMP:20261204T000000Z
-DTSTART:20270103T010000Z
-DTEND:20270103T013000Z
-SUMMARY:一般前売 発売 10:00〜｜星組『I am Heathcliff』
-DESCRIPTION:一般前売・東京建物 Brillia HALL\n公演 2027-02-09〜2
- 027-02-18\n公式: https://kageki.hankyu.co.jp/revue/2027/iamheathcliff/ti
- cket_brillia.html\n\nすみれ手帖（非公式）https://dengennavi.gith
- ub.io/sumire-techo/calendar.html
-URL:https://kageki.hankyu.co.jp/revue/2027/iamheathcliff/ticket_brillia.htm
- l
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:一般前売 発売 10:00〜｜星組『I am Heathcliff』
 TRIGGER:-PT0H10M
 END:VALARM
 END:VEVENT

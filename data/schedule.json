@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T01:06:54.575Z",
+ "updated": "2027-01-02T07:59:33.552Z",
  "events": [
   {
    "id": "/news/20260818_003.html",
@@ -387,6 +387,24 @@
    "missing": [
     "run"
    ]
+  },
+  {
+   "id": "/news/20270102_001.html",
+   "url": "https://kageki.hankyu.co.jp/news/20270102_001.html",
+   "newsDate": "2027-01-02",
+   "title": "＜一般前売＞星組 東京建物 Brillia HALL公演『I am Heathcliff』",
+   "troupe": "星組",
+   "venue": "東京建物 Brillia HALL",
+   "show": "『I am Heathcliff』",
+   "channel": "一般前売",
+   "apply": null,
+   "result": null,
+   "sale": "2027-01-03",
+   "run": {
+    "start": "2027-02-09",
+    "end": "2027-02-18"
+   },
+   "missing": []
   }
  ],
  "skipped": [
